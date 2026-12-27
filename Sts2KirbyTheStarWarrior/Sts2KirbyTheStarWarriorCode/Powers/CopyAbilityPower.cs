@@ -48,15 +48,17 @@ public class CopyAbilityPower : Sts2KirbyTheStarWarriorPower
         await PowerCmd.Apply<OuchPower>(choiceContext, Owner, 1, null, null);
     }
 
-    /// <summary>In multiplayer Kirby can be knocked out and come back: he keeps both.</summary>
+    /// <summary>In multiplayer Kirby can be knocked out and come back: he keeps them.</summary>
     public override bool ShouldPowerBeRemovedOnDeath(PowerModel power) =>
-        power.Owner != Owner || power is not (CopyAbilityPower or OuchPower);
+        power.Owner != Owner || power is not (CopyAbilityPower or OuchPower or WheelieRiderPower);
 
     public override async Task AfterRemoved(Creature oldOwner)
     {
         if (IsBeingReplaced || oldOwner.Player is not { } player || !CombatManager.Instance.IsInProgress) return;
         CopyAbilityState.AbilityId[player] = "";
         CopyAbilityState.Ouch[player] = 0;
+        if (oldOwner.GetPower<PowerComboPower>() is { } combo) combo.OtherAbility = null;
+        await PowerCmd.Remove<WheelieRiderPower>(oldOwner);
         await PowerCmd.Remove<OuchPower>(oldOwner);
         await AbilityCards.ChangeBack(player);
     }

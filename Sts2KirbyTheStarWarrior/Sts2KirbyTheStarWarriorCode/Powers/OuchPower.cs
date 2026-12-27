@@ -22,13 +22,14 @@ public class OuchPower : Sts2KirbyTheStarWarriorPower
         Creature? applier, CardModel? cardSource)
     {
         if (power != this || Owner.Player is not { } player) return;
-        CopyAbilityState.Ouch[player] = Amount;
-        if (Amount >= CopyAbilityState.MaxOuch) await PowerCmd.Remove<CopyAbilityPower>(Owner);
+        if (!CopyAbilityState.IsRiding(player)) CopyAbilityState.Ouch[player] = Amount;
+        if (Amount >= CopyAbilityState.MaxOuch) await CopyAbilityCmd.Lose(player);
     }
 
     public override Task AfterRemoved(Creature oldOwner)
     {
-        if (oldOwner.Player is { } player && CombatManager.Instance.IsInProgress) CopyAbilityState.Ouch[player] = 0;
+        if (oldOwner.Player is { } player && CombatManager.Instance.IsInProgress && !CopyAbilityState.IsRiding(player))
+            CopyAbilityState.Ouch[player] = 0;
         return Task.CompletedTask;
     }
 }

@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
@@ -44,6 +45,12 @@ public static class CopyAbilities
     public static readonly CopyAbility Wing = new("WING");
     public static readonly CopyAbility YoYo = new("YO_YO");
 
+    /// <summary>"?": what enemies without an ability of their own give. Kirby never has it: see <see cref="Roll"/>.</summary>
+    public static readonly CopyAbility Random = new("RANDOM");
+
+    /// <summary>Only from the card of that name, for a while: never rolled, saved or listed.</summary>
+    public static readonly CopyAbility WheelieRider = new("WHEELIE_RIDER", Wheel);
+
     // ── Characters' abilities: own cards, else those of the ability they're based on, else random ones of the character ──
     public static readonly CopyAbility DemonSword = new("DEMON_SWORD", Sword, "IRONCLAD");
     public static readonly CopyAbility PoisonNinja = new("POISON_NINJA", Ninja, "SILENT");
@@ -81,11 +88,36 @@ public static class CopyAbilities
         return ById.TryGetValue(id, out var ability) ? ability : AutomaticAbility.Get(id);
     }
 
-    /// <summary>The ability Kirby gets from that creature, or null.</summary>
+    /// <summary>
+    /// The ability Kirby really gets: for <see cref="Random"/>, any that isn't a character's, nor the one he has. Uses the
+    /// run's shared random numbers, so only when gaining it.
+    /// </summary>
+    public static CopyAbility Roll(CopyAbility ability, Player player)
+    {
+        if (ability != Random) return ability;
+        return RandomChoices(player, 1)[0];
+    }
+
+    /// <summary>Different abilities, none of them a character's or the one he has. Uses the run's shared random numbers.</summary>
+    public static IReadOnlyList<CopyAbility> RandomChoices(Player player, int count)
+    {
+        var options = All.Where(a => a.CharacterId == null && a.Id != CopyAbilityState.AbilityId[player]).ToList();
+        var choices = new List<CopyAbility>();
+        while (choices.Count < count && player.RunState.Rng.CombatCardGeneration.NextItem(options) is { } choice)
+        {
+            options.Remove(choice);
+            choices.Add(choice);
+        }
+        return choices;
+    }
+
+    /// <summary>The ability Kirby gets from that creature (<see cref="Random"/> for a random one), or null.</summary>
     public static CopyAbility? From(Creature creature)
     {
         if (creature.Player is { } player) return creature == player.Creature ? From(player) : null;
-        return creature.Monster is { } monster ? EnemyAbilities.ByMonster.GetValueOrDefault(monster.Id.Entry) : null;
+        if (creature.Monster is not { } monster) return null;
+        if (EnemyAbilities.ByMonster.TryGetValue(monster.Id.Entry, out var ability)) return ability;
+        return creature.Side == CombatSide.Enemy ? Random : null;
     }
 
     private static CopyAbility? From(Player player)

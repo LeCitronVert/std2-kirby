@@ -44,8 +44,21 @@
   "STS2KIRBYTHESTARWARRIOR-ABILITY_CYBORG_METAL.title": "Cyborg Metal",
   "STS2KIRBYTHESTARWARRIOR-ABILITY_DRAGON_SWORD.title": "Dragon Sword",
   "STS2KIRBYTHESTARWARRIOR-GIVES_ABILITY.title": "{Ability}",
-  "STS2KIRBYTHESTARWARRIOR-GIVES_ABILITY.description": "Gives the [gold]{Ability}[/gold] [gold]Copy Ability[/gold].",
+  "STS2KIRBYTHESTARWARRIOR-GIVES_ABILITY.description": "Gives the [gold]{Ability}[/gold] [gold]Copy Ability[/gold].\nClick to see what it changes in your deck.",
+  "STS2KIRBYTHESTARWARRIOR-GIVES_RANDOM_ABILITY.title": "Random Copy Ability",
+  "STS2KIRBYTHESTARWARRIOR-GIVES_RANDOM_ABILITY.description": "Gives a random [gold]Copy Ability[/gold].",
   "STS2KIRBYTHESTARWARRIOR-GIVES_NO_ABILITY.title": "No Copy Ability",
   "STS2KIRBYTHESTARWARRIOR-GIVES_NO_ABILITY.description": "Doesn't give any [gold]Copy Ability[/gold].",
-  "STS2KIRBYTHESTARWARRIOR-ABILITY_FILTER.title": "Copy Ability selection"
+  "STS2KIRBYTHESTARWARRIOR-ABILITY_FILTER.title": "Copy Ability selection",
+  "STS2KIRBYTHESTARWARRIOR-FORECAST_TITLE.title": "{Ability}: changes to your deck",
+  "STS2KIRBYTHESTARWARRIOR-FORECAST_EMPTY.title": "{Ability}: no Ability card in your deck",
+  "STS2KIRBYTHESTARWARRIOR-FORECAST_COPIES.title": "x{Count}",
+  "STS2KIRBYTHESTARWARRIOR-FORECAST_UNCHANGED.title": "Unchanged",
+  "STS2KIRBYTHESTARWARRIOR-FORECAST_ONE_OF.title": "One of {Count} cards",
+  "STS2KIRBYTHESTARWARRIOR-FORECAST_RANDOM_CHARACTER.title": "Random {Character} card",
+  "STS2KIRBYTHESTARWARRIOR-FORECAST_RANDOM_ANY.title": "Random card, any character or colorless",
+  "STS2KIRBYTHESTARWARRIOR-ABILITY_WHEELIE_RIDER.title": "Wheelie Rider",
+  "STS2KIRBYTHESTARWARRIOR-SPITTING.title": "Spitting",
+  "STS2KIRBYTHESTARWARRIOR-SPITTING.description": "An attack that shoots something out of Kirby's mouth. Some cards only affect these attacks.",
+  "STS2KIRBYTHESTARWARRIOR-CHOOSE_ABILITY.title": "Choose a Copy Ability"
 }

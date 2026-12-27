@@ -10,14 +10,23 @@ public static class KirbyHoverTips
         new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY.title"),
         new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY.description"));
 
+    /// <summary>What Spitting attacks are.</summary>
+    public static IHoverTip Spitting => new HoverTip(
+        new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-SPITTING.title"),
+        new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-SPITTING.description"));
+
     /// <summary>Which ability a creature gives, on the icon above it.</summary>
     public static IHoverTip Gives(CopyAbility? ability)
     {
-        var key = "STS2KIRBYTHESTARWARRIOR-GIVES_" + (ability == null ? "NO_ABILITY" : "ABILITY");
+        var key = "STS2KIRBYTHESTARWARRIOR-GIVES_"
+                  + (ability == null ? "NO_ABILITY" : ability == CopyAbilities.Random ? "RANDOM_ABILITY" : "ABILITY");
         var title = new LocString("static_hover_tips", key + ".title");
         var description = new LocString("static_hover_tips", key + ".description");
-        title.Add("Ability", ability?.Name ?? "");
-        description.Add("Ability", ability?.Name ?? "");
+        if (ability != null && ability != CopyAbilities.Random)
+        {
+            title.Add("Ability", ability.Name);
+            description.Add("Ability", ability.Name);
+        }
         return new HoverTip(title, description);
     }
 }

@@ -30,7 +30,7 @@ public class CopyAbilityRunSingleton() : CustomSingletonModel(HookType.Run)
     /// </summary>
     public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom? room)
     {
-        if (room is not CombatRoom || rewards.Count == 0 || CopyAbilityState.Ability(player) is not { } ability) return false;
+        if (room is not CombatRoom || rewards.Count == 0 || CopyAbilityState.Saved(player) is not { } ability) return false;
 
         var roomOptions = CardCreationOptions.ForRoom(player, room.RoomType);
         var cards = new List<CardModel>();

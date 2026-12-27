@@ -1,7 +1,8 @@
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 
 /// <summary>
-/// Which ability each monster gives (sheet "Enemy Abilities"), by monster ID. Those that aren't here give nothing.
+/// Which ability each monster gives (sheet "Enemy Abilities"), by monster ID. Those that aren't here give a random
+/// one (<see cref="CopyAbilities.Random"/>).
 /// </summary>
 public static class EnemyAbilities
 {

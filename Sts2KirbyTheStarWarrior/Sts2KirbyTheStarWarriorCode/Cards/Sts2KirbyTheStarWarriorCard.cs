@@ -4,6 +4,7 @@ using BaseLib.Utils;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Character;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Extensions;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
@@ -29,4 +30,9 @@ public abstract class Sts2KirbyTheStarWarriorCard(int cost, CardType type, CardR
     //Uses card_portraits/card_name.png as image path. These should be smaller images.
     public override string PortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
     public override string BetaPortraitPath => $"beta/{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
+
+    /// <summary>The enemies that can be hit (not the inhaled ones), front to back.</summary>
+    protected IReadOnlyList<Creature> Enemies => CombatState?.HittableEnemies ?? [];
+
+    protected static bool IntendsToAttack(Creature enemy) => enemy.Monster?.IntendsToAttack == true;
 }

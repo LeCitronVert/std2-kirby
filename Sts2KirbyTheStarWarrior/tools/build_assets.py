@@ -4,17 +4,25 @@
     python3 tools/build_assets.py ~/Downloads/kirby_project
 """
 import argparse
+import colorsys
+import json
+from itertools import groupby
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageColor, ImageDraw
 
 OUT = Path(__file__).resolve().parent.parent / "Sts2KirbyTheStarWarrior" / "images"
 
 # Art file name -> card ID (without the mod prefix)
 CARDS = {
     "strike": "strike_kirby", "defend": "defend_kirby", "inhale": "inhale",
-    "slide_kick": "slide_kick", "swallow": "swallow", "star_bullet": "star_bullet",
-}
+} | {name: name for name in (
+    "slide_kick", "swallow", "star_bullet", "landia", "wheelie_rider", "final_cutter", "vulcan_jab", "smash_kick",
+    "twinkle_star", "hammer_flip", "giant_swing", "ultra_giant_swing", "stone_smash", "air_drop", "smash_shield",
+    "super_inhale", "mix", "blaster_bullet", "hypernova_inhale", "hyper_swallow", "hyper_bullet", "dodge", "dive_attack",
+    "smooch", "piggyback", "team_attack", "normal_beam", "power_combo",
+    "ability_attack", "ability_skill", "ability_power",
+)}
 
 # Super Star Ultra "General Rips": large icons (centre of the first one, then the pitch between them)
 BIG_ICONS = [
@@ -28,7 +36,10 @@ BIG_CENTER, BIG_PITCH = (760, 53), (65, 80)
 SMALL_ICONS = {"cook": 1, "crash": 2, "mike": 3, "paint": 6, "sleep": 7}
 SMALL_CENTER, SMALL_PITCH = (17, 75), 33
 
-# Same sheet, first small icon: Kirby's face, his character icon
+# Wheelie Rider's own sheet: top-left corner of its emblem (32 px)
+WHEELIE_ICON = (18, 9)
+
+# "General Rips" again, first small icon: Kirby's face, his character icon
 FACE_CENTER = (17, 42)
 
 # Nightmare in Dream Land "Power Icons": top-left corner of the pictures (32 px tall)
@@ -41,6 +52,8 @@ SPRITE_ICONS = {
     "ufo": ("nightmare_in_dream_land", "U.F.O.", "#1d3f8f"),
 }
 
+QUESTION_MARK = (".###.", "#...#", "....#", "..##.", "..#..", ".....", "..#..")  # Random ability
+
 # Character ability -> (base ability icon, Kirby palette colour, drawn as a ring)
 VARIANTS = {
     "demon_sword": ("sword", "#e02020"), "poison_ninja": ("ninja", "#2fae3c"),
@@ -52,20 +65,12 @@ VARIANTS = {
     "dragon_sword": ("sword", "#ffd92e"),
 }
 
-# Kirby's battle animations, on the Super Star Ultra "Kirby" sheet: (left, top, right, bottom) of each frame, how many
-# frames it lasts, frames per second, whether it loops
-STAND, HALF_BLINK, BLINK = (232, 91, 256, 113), (261, 91, 285, 113), (290, 91, 314, 113)
-SPIN = [(196, 830, 220, 854), (225, 827, 250, 855), (255, 827, 283, 855), (288, 829, 316, 854), (322, 829, 346, 853)]
-INHALE = [(213, 395, 241, 417), (246, 392, 269, 417), (274, 390, 298, 417), (303, 388, 329, 417)]
-ANIMATIONS = {
-    "idle": ([STAND, HALF_BLINK, BLINK, HALF_BLINK], [26, 1, 1, 1], 12, True),
-    "attack": ([(339, 512, 366, 532), (300, 510, 334, 532), (339, 512, 366, 532)], [1, 4, 1], 12, False),
-    "cast": ([*INHALE, *INHALE[2:0:-1]], [1, 1, 1, 5, 1, 1], 12, False),
-    "hit": ([(218, 864, 242, 888), (333, 864, 357, 888)], [2, 2], 10, False),
-    "die": ([*SPIN, *SPIN, (327, 590, 367, 604)], [1] * 11, 12, False),
-    "rest": ([(310, 63, 334, 82)], [1], 5, True),
-}
-CELL = (44, 40)  # size of a frame in kirby.png, feet at the bottom
+# Kirby's body, without an ability ("kirby") and with each one: the frames of each animation, as (left, top, right,
+# bottom) on a sheet. A frame that lasts longer is repeated. Animations an ability doesn't have are plain Kirby's, in its colour. "skin": that
+# colour, when it can't be guessed (see skin()).
+BODIES = json.loads((Path(__file__).parent / "kirby_bodies.json").read_text())
+LOOPING = ("idle", "full", "rest")
+BODY_HEIGHT = 112  # of every frame, feet at the bottom: kirby_character, kirby_merchant and kirby_rest.tscn rely on it
 
 # Nightmare in Dream Land "Backgrounds": the top-left picture. "Intro": Kirby and his bindle, bottom right
 SELECT_BACKGROUND = (8, 8, 368, 168)
@@ -145,6 +150,9 @@ def ability_icons(sprites: Path) -> dict[str, Image.Image]:
     nidl = find(sprites / "nightmare_in_dream_land", "Power Icons")
     for name, (x, y) in NIDL_ICONS.items():
         icons[name] = ring(masked(nidl.crop((x, y, x + 32, y + 32)).resize((64, 64), NEAREST)), "#ffffff", 3)
+    x, y = WHEELIE_ICON
+    wheelie = find(sprites / "super_star_ultra", "Wheelie Rider").crop((x, y, x + 32, y + 32))
+    icons["wheelie_rider"] = masked(wheelie.resize((64, 64), NEAREST), 64)
     for name, (folder, sheet, color) in SPRITE_ICONS.items():
         sprite = first_sprite(find(sprites / folder, f"- {sheet} Kirby"))
         sprite = sprite.resize((sprite.width * 2, sprite.height * 2), NEAREST)
@@ -156,7 +164,21 @@ def ability_icons(sprites: Path) -> dict[str, Image.Image]:
     none = ring(masked(Image.new("RGBA", (64, 64), "#3a3a3a")), "#b0b0b0", 5)
     ImageDraw.Draw(none).line((14, 50, 50, 14), fill="#b0b0b0", width=6)
     icons["none"] = none
+    unknown = ring(masked(Image.new("RGBA", (64, 64), DARK_PINK)), "#ffffff", 3)
+    for y, row in enumerate(QUESTION_MARK):
+        for x, pixel in enumerate(row):
+            if pixel == "#":
+                ImageDraw.Draw(unknown).rectangle((17 + x * 6, 11 + y * 6, 22 + x * 6, 16 + y * 6), fill="#ffd92e")
+    icons["random"] = unknown
     return icons
+
+
+def ability_card(icon: Image.Image) -> Image.Image:
+    """The picture of the card that offers the ability: its icon on pink."""
+    image = Image.new("RGBA", (500, 380), DARK_PINK)
+    ImageDraw.Draw(image).ellipse((-60, -120, 559, 499), fill=PINK)
+    image.alpha_composite(icon.resize((256, 256), NEAREST), (122, 62))
+    return image
 
 
 def character_icon(sprites: Path) -> tuple[Image.Image, Image.Image]:
@@ -170,32 +192,112 @@ def character_icon(sprites: Path) -> tuple[Image.Image, Image.Image]:
     return icon, outline
 
 
-def animations(sprites: Path) -> tuple[Image.Image, str]:
-    """kirby.png (an animation per row), and the SpriteFrames resource that cuts it."""
-    source = find(sprites / "super_star_ultra", "Abilities - Kirby.png")
-    background = source.getpixel((0, 60))
-    width, height = CELL
-    sheet = Image.new("RGBA", (width * max(len(a[0]) for a in ANIMATIONS.values()), height * len(ANIMATIONS)))
+def body_frame(sheet: Image.Image, rect: list[int], background: str | None) -> Image.Image:
+    sprite = sheet.crop(rect)
+    if background is None:
+        return sprite
+    color, pixels = ImageColor.getrgb(background), sprite.load()
+    for x in range(sprite.width):
+        for y in range(sprite.height):
+            if pixels[x, y][:3] == color:
+                pixels[x, y] = (0, 0, 0, 0)
+    return sprite
+
+
+def skin(idle: Image.Image) -> tuple[int, int, int]:
+    """Kirby's main colour: the most common one in the lower half of his idle sprite, the outline aside."""
+    colors = idle.crop((0, idle.height // 2, idle.width, idle.height)).getcolors()
+    return max((count, color[:3]) for count, color in colors if color[3] and max(color[:3]) > 60)[1]
+
+
+def same_hue(first: tuple[int, int, int], second: tuple[int, int, int]) -> bool:
+    hues = [colorsys.rgb_to_hsv(*(c / 255 for c in color))[0] for color in (first, second)]
+    return min(abs(hues[0] - hues[1]), 1 - abs(hues[0] - hues[1])) < 0.05
+
+
+def body_center(sprite: Image.Image, color: tuple[int, int, int]) -> int:
+    """Where Kirby is in a frame, whatever he holds or swings: the middle of what has his colour."""
+    pixels = sprite.load()
+    columns = sorted(x for x in range(sprite.width) for y in range(sprite.height) if pixels[x, y][:3] == color)
+    return columns[len(columns) // 2] if len(columns) > 40 else sprite.width // 2
+
+
+def recolor(image: Image.Image, main_color: tuple[int, int, int], target: str) -> Image.Image:
+    """Palette swap: the shades of Kirby's main colour become shades of the target."""
+    hue, saturation, value = colorsys.rgb_to_hsv(*(c / 255 for c in main_color))
+    new_hue, new_saturation, new_value = colorsys.rgb_to_hsv(*(c / 255 for c in ImageColor.getrgb(target)))
+    swaps = {}
+    for _, color in image.getcolors(image.width * image.height):
+        h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in color[:3]))
+        distance = min(abs(h - hue), 1 - abs(h - hue))
+        if not color[3] or v < 0.2 or (s < 0.1) != (saturation < 0.1) or (saturation >= 0.1 and distance > 0.09):
+            continue
+        shade = colorsys.hsv_to_rgb(new_hue, min(1, new_saturation * (s / saturation if saturation else 1)),
+                                    min(1, new_value * v / value))
+        swaps[color] = (*(round(c * 255) for c in shade), color[3])
+    out, pixels = image.copy(), image.load()
+    for x in range(image.width):
+        for y in range(image.height):
+            if pixels[x, y] in swaps:
+                out.putpixel((x, y), swaps[pixels[x, y]])
+    return out
+
+
+def body(sprites: Path, name: str) -> tuple[Image.Image, str, tuple[int, int, int]]:
+    """A body's sheet (an animation per row), the SpriteFrames resource that cuts it (file name left out), his colour."""
+    colors = {}
+    for owner in ("kirby", name):
+        source = BODIES[owner]
+        sheet = Image.open(sprites / source["sheet"]).convert("RGBA")
+        idle = body_frame(sheet, source["animations"]["idle"][0], source["background"])
+        colors[owner] = ImageColor.getrgb(source["skin"]) if "skin" in source else skin(idle)
+
+    rows = []
+    for animation in BODIES["kirby"]["animations"]:
+        owner = name if animation in BODIES[name]["animations"] else "kirby"
+        source, color = BODIES[owner], colors[owner]
+        sheet = Image.open(sprites / source["sheet"]).convert("RGBA")
+        frames = []
+        for rect, same in groupby(source["animations"][animation]):
+            sprite = body_frame(sheet, rect, source["background"])
+            center = body_center(sprite, color)
+            if owner != name and not same_hue(color, colors[name]):
+                sprite = recolor(sprite, color, "#%02x%02x%02x" % colors[name])
+            frames.append((sprite, center, len(list(same))))
+        rows.append((animation, frames))
+
+    every_frame = [f for _, frames in rows for f in frames]
+    half = max(max(center, sprite.width - center) for sprite, center, _ in every_frame)
+    if (tallest := max(sprite.height for sprite, _, _ in every_frame)) > BODY_HEIGHT:
+        raise SystemExit(f"{name}: a frame is {tallest} px tall, BODY_HEIGHT is {BODY_HEIGHT}")
+    out = Image.new("RGBA", (half * 2 * max(len(f) for _, f in rows), BODY_HEIGHT * len(rows)))
     textures, entries = [], []
-    for row, (name, (frames, durations, speed, loop)) in enumerate(ANIMATIONS.items()):
+    for row, (animation, frames) in enumerate(rows):
         cells = []
-        for column, (rect, duration) in enumerate(zip(frames, durations, strict=True)):
-            sprite = source.crop(rect)
-            pixels = sprite.load()
-            for x in range(sprite.width):
-                for y in range(sprite.height):
-                    if pixels[x, y] == background:
-                        pixels[x, y] = (0, 0, 0, 0)
-            sheet.paste(sprite, (width * column + (width - sprite.width) // 2, height * (row + 1) - sprite.height))
-            textures.append(f'[sub_resource type="AtlasTexture" id="{name}{column}"]\natlas = ExtResource("1_kirby")\n'
-                            f"region = Rect2({width * column}, {height * row}, {width}, {height})\n")
-            cells.append(f'{{\n"duration": {duration}.0,\n"texture": SubResource("{name}{column}")\n}}')
-        entries.append(f'{{\n"frames": [{", ".join(cells)}],\n"loop": {str(loop).lower()},\n'
-                       f'"name": &"{name}",\n"speed": {speed}.0\n}}')
+        for column, (sprite, center, duration) in enumerate(frames):
+            out.paste(sprite, (half * (2 * column + 1) - center, BODY_HEIGHT * (row + 1) - sprite.height))
+            textures.append(f'[sub_resource type="AtlasTexture" id="{animation}{column}"]\natlas = ExtResource("1")\n'
+                            f"region = Rect2({half * 2 * column}, {BODY_HEIGHT * row}, {half * 2}, {BODY_HEIGHT})\n")
+            cells.append(f'{{\n"duration": {duration}.0,\n"texture": SubResource("{animation}{column}")\n}}')
+        entries.append(f'{{\n"frames": [{", ".join(cells)}],\n"loop": {str(animation in LOOPING).lower()},\n'
+                       f'"name": &"{animation}",\n"speed": 12.0\n}}')
     resource = (f'[gd_resource type="SpriteFrames" load_steps={len(textures) + 2} format=3]\n\n'
-                f'[ext_resource type="Texture2D" path="{RES}/images/sprites/kirby.png" id="1_kirby"]\n\n'
+                f'[ext_resource type="Texture2D" path="{RES}/images/sprites/%s.png" id="1"]\n\n'
                 + "\n".join(textures) + f"\n[resource]\nanimations = [{', '.join(entries)}]\n")
-    return sheet, resource
+    return out, resource, colors[name]
+
+
+def save_bodies(sprites: Path) -> int:
+    folder = SCENES / "bodies"
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in BODIES:
+        sheet, frames, main_color = body(sprites, name)
+        looks = {name: sheet} | {variant: recolor(sheet, main_color, color)
+                                 for variant, (base, color) in VARIANTS.items() if base == name}
+        for look, image in looks.items():
+            save(image, "sprites", f"{look}.png")
+            (folder / f"{look}.tres").write_text(frames % look)
+    return len(BODIES) + len(VARIANTS)
 
 
 def select_kirby(sprites: Path) -> Image.Image:
@@ -262,16 +364,14 @@ def main() -> None:
     for name, icon in icons.items():
         save(icon, "abilities", f"{name}.png")
         save(icon.resize((256, 256), NEAREST), "abilities", "big", f"{name}.png")
+        save(ability_card(icon), "abilities", "cards", f"{name}.png")
     icon, outline = character_icon(project / "sprites")
     save(icon, "charui", "character_icon_kirby.png")
     save(outline, "charui", "character_icon_kirby_outline.png")
     for size, name in ((24, "text_energy_kirby"), (74, "big_energy_kirby"), (128, "energy_counter_kirby")):
         save(orb(size), "charui", f"{name}.png")
 
-    sheet, frames = animations(project / "sprites")
-    save(sheet, "sprites", "kirby.png")
-    SCENES.mkdir(exist_ok=True)
-    (SCENES / "kirby_frames.tres").write_text(frames)
+    bodies = save_bodies(project / "sprites")
 
     background = find(project / "sprites" / "nightmare_in_dream_land", "Backgrounds.png").crop(SELECT_BACKGROUND)
     kirby = select_kirby(project / "sprites")
@@ -280,7 +380,7 @@ def main() -> None:
     save(portrait(background, kirby, locked=False), "charui", "char_select_kirby.png")
     save(portrait(background, kirby, locked=True), "charui", "char_select_kirby_locked.png")
     save(Image.open(project / "hud" / "ouch.png").convert("RGBA"), "ui", "ouch.png")
-    print(f"{len(CARDS)} cards, {len(icons)} ability icons, Kirby's sprites and UI images written to {OUT}")
+    print(f"{len(CARDS)} cards, {len(icons)} ability icons, {bodies} bodies and UI images written to {OUT}")
 
 
 if __name__ == "__main__":

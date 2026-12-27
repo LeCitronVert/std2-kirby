@@ -1,6 +1,6 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=13 format=3]
 
-[ext_resource type="SpriteFrames" path="res://Sts2KirbyTheStarWarrior/scenes/kirby_frames.tres" id="1_frames"]
+[ext_resource type="SpriteFrames" path="res://Sts2KirbyTheStarWarrior/scenes/bodies/kirby.tres" id="1_frames"]
 [ext_resource type="Script" path="res://Sts2KirbyTheStarWarrior/scenes/kirby_visuals.gd" id="2_script"]
 
 [sub_resource type="Animation" id="Animation_RESET"]
@@ -17,6 +17,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [&"idle"]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(6, 6)]
+}
 
 [sub_resource type="Animation" id="Animation_idle"]
 resource_name = "idle"
@@ -31,6 +43,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(6, 6)]
 }
 
 [sub_resource type="Animation" id="Animation_attack"]
@@ -47,6 +71,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [&"attack"]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(6, 6)]
+}
 
 [sub_resource type="Animation" id="Animation_cast"]
 resource_name = "cast"
@@ -61,6 +97,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"cast"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(6, 6)]
 }
 
 [sub_resource type="Animation" id="Animation_hit"]
@@ -77,6 +125,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [&"hit"]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(6, 6)]
+}
 
 [sub_resource type="Animation" id="Animation_die"]
 resource_name = "die"
@@ -92,6 +152,99 @@ tracks/0/keys = {
 "update": 1,
 "values": [&"die"]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(6, 6)]
+}
+
+[sub_resource type="Animation" id="Animation_inhale"]
+resource_name = "inhale"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"inhale"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(6, 6)]
+}
+
+[sub_resource type="Animation" id="Animation_swallow"]
+resource_name = "swallow"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"swallow"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.32, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(6, 6), Vector2(7.2, 4.8), Vector2(5.4, 6.6), Vector2(6.4, 5.6), Vector2(6, 6)]
+}
+
+[sub_resource type="Animation" id="Animation_spit"]
+resource_name = "spit"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"spit"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(6, 6)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_kirby"]
 _data = {
@@ -100,7 +253,10 @@ _data = {
 &"attack": SubResource("Animation_attack"),
 &"cast": SubResource("Animation_cast"),
 &"hit": SubResource("Animation_hit"),
-&"die": SubResource("Animation_die")
+&"die": SubResource("Animation_die"),
+&"inhale": SubResource("Animation_inhale"),
+&"swallow": SubResource("Animation_swallow"),
+&"spit": SubResource("Animation_spit")
 }
 
 [node name="KirbyCharacter" type="Control"]
@@ -113,11 +269,12 @@ grow_vertical = 2
 
 [node name="Visuals" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-position = Vector2(0, -114)
+position = Vector2(0, 6)
 scale = Vector2(6, 6)
 sprite_frames = ExtResource("1_frames")
 animation = &"idle"
 autoplay = "idle"
+offset = Vector2(0, -56)
 script = ExtResource("2_script")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Visuals"]

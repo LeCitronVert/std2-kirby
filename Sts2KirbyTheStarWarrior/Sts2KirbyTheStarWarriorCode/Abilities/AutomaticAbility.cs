@@ -1,6 +1,6 @@
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
-using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 
@@ -17,6 +17,8 @@ public class AutomaticAbility(CharacterModel character) : CopyAbility(IdPrefix +
     public override string Name => character.Title.GetFormattedText();
     public override string IconPath => CopyAbilities.Copy.IconPath;
     public override string BigIconPath => CopyAbilities.Copy.BigIconPath;
+    public override string CardArtPath => CopyAbilities.Copy.CardArtPath;
+    public override string BodyPath => CopyAbilities.Copy.BodyPath;
 
     public static AutomaticAbility For(CharacterModel character)
     {
@@ -28,14 +30,14 @@ public class AutomaticAbility(CharacterModel character) : CopyAbility(IdPrefix +
     public static AutomaticAbility? Get(string id) =>
         ModelDb.AllCharacters.FirstOrDefault(c => IdPrefix + c.Id.Entry == id) is { } character ? For(character) : null;
 
-    public override IReadOnlyList<CardModel> ReplacementsFor(CardModel card)
+    public override IReadOnlyList<CardModel> ReplacementsFor(AbilitySlot slot, Player player)
     {
         // By priority: the first rule that finds cards wins
-        Func<CardModel, bool>[] rules = card switch
+        Func<CardModel, bool>[] rules = slot switch
         {
-            StrikeKirby => Rules(CardTag.Strike, CardType.Attack),
-            DefendKirby => Rules(CardTag.Defend, CardType.Skill),
-            Inhale =>
+            AbilitySlot.Strike => Rules(CardTag.Strike, CardType.Attack),
+            AbilitySlot.Defend => Rules(CardTag.Defend, CardType.Skill),
+            AbilitySlot.Inhale =>
             [
                 c => IsBasic(c) && !c.Tags.Contains(CardTag.Strike) && !c.Tags.Contains(CardTag.Defend),
                 c => Costs(c, 0) && c.Type == CardType.Skill,
@@ -44,7 +46,7 @@ public class AutomaticAbility(CharacterModel character) : CopyAbility(IdPrefix +
             ],
             _ => [],
         };
-        var pool = character.CardPool.GetUnlockedCards(card.Owner.UnlockState, card.Owner.RunState.CardMultiplayerConstraint)
+        var pool = character.CardPool.GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint)
             .Where(c => c.Rarity is CardRarity.Basic or CardRarity.Common or CardRarity.Uncommon or CardRarity.Rare)
             .ToList();
         return rules.Select(rule => pool.Where(rule).ToList()).FirstOrDefault(cards => cards.Count > 0) ?? [];

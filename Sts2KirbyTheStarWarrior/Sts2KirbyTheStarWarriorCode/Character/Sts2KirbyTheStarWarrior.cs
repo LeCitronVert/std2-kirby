@@ -50,7 +50,7 @@ public class Sts2KirbyTheStarWarrior : PlaceholderCharacterModel
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<Sts2KirbyTheStarWarriorRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<Sts2KirbyTheStarWarriorPotionPool>();
 
-    // ── Visuals (images and kirby_frames.tres made by tools/build_assets.py) ──
+    // ── Visuals (images and scenes/bodies made by tools/build_assets.py; KirbyBody switches them) ──
 
     public override NCreatureVisuals CreateCustomVisuals() =>
         NodeFactory<NCreatureVisuals>.CreateFromScene(ScenePath("kirby_character"));

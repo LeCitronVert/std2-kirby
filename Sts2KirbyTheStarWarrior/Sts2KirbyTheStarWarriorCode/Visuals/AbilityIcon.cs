@@ -10,8 +10,8 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Visuals;
 
 /// <summary>
-/// The Copy Ability a creature would give, above it (a crossed out icon when it gives none). Only Kirby's own player sees
-/// them. Visual only, polled: Copen and Gunvolt's changes when they swap.
+/// The Copy Ability a creature would give, above it ("?" for a random one, crossed out for none). Only Kirby's own player sees
+/// them. Clicking it shows what it would do to the deck. Visual only, polled: Copen and Gunvolt's changes when they swap.
 /// </summary>
 public static class AbilityIcon
 {
@@ -38,6 +38,14 @@ public static class AbilityIcon
             .CreateAndShow(icon, [KirbyHoverTips.Gives(CopyAbilities.From(node.Entity)), KirbyHoverTips.CopyAbility])
             ?.SetGlobalPosition(icon.GlobalPosition + new Vector2(Size + 12f, 0f));
         icon.MouseExited += () => NHoverTipSet.Remove(icon);
+        icon.GuiInput += input =>
+        {
+            if (input is not InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true }) return;
+            if (LocalContext.GetMe(node.Entity.CombatState) is not { } me) return;
+            if (CopyAbilities.From(node.Entity) is not { } ability || ability == CopyAbilities.Random) return;
+            icon.AcceptEvent();
+            AbilityForecastScreen.Open(me, ability);
+        };
         node.AddChild(icon);
 
         string? shownPath = null;

@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="SpriteFrames" path="res://Sts2KirbyTheStarWarrior/scenes/kirby_frames.tres" id="1_frames"]
+[ext_resource type="SpriteFrames" path="res://Sts2KirbyTheStarWarrior/scenes/bodies/kirby.tres" id="1_frames"]
 
 [sub_resource type="Animation" id="Animation_0"]
 length = 0.001
@@ -72,11 +72,12 @@ _data = {
 
 [node name="Visuals" type="AnimatedSprite2D"]
 texture_filter = 1
-position = Vector2(48, -56)
+position = Vector2(48, 4)
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("1_frames")
 animation = &"idle"
 autoplay = "idle"
+offset = Vector2(0, -56)
 
 [node name="Bounds" type="Control" parent="."]
 layout_mode = 3

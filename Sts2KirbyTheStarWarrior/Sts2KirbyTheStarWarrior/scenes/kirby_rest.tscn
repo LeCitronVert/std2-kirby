@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="SpriteFrames" path="res://Sts2KirbyTheStarWarrior/scenes/kirby_frames.tres" id="1_frames"]
+[ext_resource type="SpriteFrames" path="res://Sts2KirbyTheStarWarrior/scenes/bodies/kirby.tres" id="1_frames"]
 
 [node name="KirbyRest" type="Node2D"]
 
@@ -10,11 +10,12 @@ anchors_preset = 0
 
 [node name="Kirby" type="AnimatedSprite2D" parent="ControlRoot"]
 texture_filter = 1
-position = Vector2(0, 57)
+position = Vector2(0, 157)
 scale = Vector2(5, 5)
 sprite_frames = ExtResource("1_frames")
 animation = &"rest"
 autoplay = "rest"
+offset = Vector2(0, -56)
 
 [node name="Hitbox" type="Control" parent="ControlRoot"]
 unique_name_in_owner = true
