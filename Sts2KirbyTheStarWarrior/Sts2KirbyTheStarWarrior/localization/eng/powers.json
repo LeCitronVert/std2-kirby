@@ -1,3 +1,11 @@
 {
-  
+  "STS2KIRBYTHESTARWARRIOR-OUCH_POWER.title": "Ouch!",
+  "STS2KIRBYTHESTARWARRIOR-OUCH_POWER.description": "Taking unblocked attack damage while having a [gold]Copy Ability[/gold] gives 1 [gold]Ouch![/gold]\nAt 3, Kirby loses his [gold]Copy Ability[/gold].\nCarries over between fights. Resets when the [gold]Copy Ability[/gold] is lost.",
+  "STS2KIRBYTHESTARWARRIOR-OUCH_POWER.smartDescription": "Taking unblocked attack damage while having a [gold]Copy Ability[/gold] gives 1 [gold]Ouch![/gold]\nAt 3, Kirby loses his [gold]Copy Ability[/gold].\nCarries over between fights. Resets when the [gold]Copy Ability[/gold] is lost.",
+  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_POWER.title": "{Ability} Ability",
+  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_POWER.description": "Kirby has copied an ability that changes all of his [gold]Ability[/gold] cards!\nAt 3 [gold]Ouch![/gold], he loses it and the cards change back.\nIf you end the fight with this ability, get an additional card reward with cards from that ability only.",
+  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_POWER.smartDescription": "Kirby has copied an ability that changes all of his [gold]Ability[/gold] cards!\nAt 3 [gold]Ouch![/gold], he loses it and the cards change back.\nIf you end the fight with this ability, get an additional card reward with cards from that ability only.",
+  "STS2KIRBYTHESTARWARRIOR-INHALED_POWER.title": "Inhaled",
+  "STS2KIRBYTHESTARWARRIOR-INHALED_POWER.description": "In Kirby's mouth: can't be targeted or hit.\nFreed at the end of Kirby's turn.",
+  "STS2KIRBYTHESTARWARRIOR-INHALED_POWER.smartDescription": "In Kirby's mouth: can't be targeted or hit.\nFreed at the end of Kirby's turn."
 }

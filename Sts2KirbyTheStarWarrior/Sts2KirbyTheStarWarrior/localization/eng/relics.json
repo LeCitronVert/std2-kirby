@@ -1,3 +1,8 @@
 {
-  
+  "STS2KIRBYTHESTARWARRIOR-WRAP_STAR.title": "Wrap Star",
+  "STS2KIRBYTHESTARWARRIOR-WRAP_STAR.description": "Every {Hits} times you deal unblocked damage, remove 1 [gold]Ouch![/gold]",
+  "STS2KIRBYTHESTARWARRIOR-WRAP_STAR.flavor": "Kirby's trusty star assists him during his many adventures.",
+  "STS2KIRBYTHESTARWARRIOR-STAR_WARRIOR_SHIP.title": "Star Warrior Ship",
+  "STS2KIRBYTHESTARWARRIOR-STAR_WARRIOR_SHIP.description": "Every {Hits} times you deal unblocked damage, remove all of your [gold]Ouch![/gold]",
+  "STS2KIRBYTHESTARWARRIOR-STAR_WARRIOR_SHIP.flavor": "It is said that, long ago now, Kirby arrived in Dream Land in one of those busted ships."
 }

@@ -9,6 +9,6 @@ public class Sts2KirbyTheStarWarriorPotionPool : CustomPotionPoolModel
     public override Color LabOutlineColor => Sts2KirbyTheStarWarrior.Color;
 
 
-    public override string BigEnergyIconPath => "charui/big_energy.png".ImagePath();
-    public override string TextEnergyIconPath => "charui/text_energy.png".ImagePath();
+    public override string BigEnergyIconPath => "charui/big_energy_kirby.png".ImagePath();
+    public override string TextEnergyIconPath => "charui/text_energy_kirby.png".ImagePath();
 }

@@ -1,3 +1,14 @@
 {
-  
+  "STS2KIRBYTHESTARWARRIOR-STRIKE_KIRBY.title": "Strike",
+  "STS2KIRBYTHESTARWARRIOR-STRIKE_KIRBY.description": "Deal {Damage:diff()} damage.",
+  "STS2KIRBYTHESTARWARRIOR-DEFEND_KIRBY.title": "Defend",
+  "STS2KIRBYTHESTARWARRIOR-DEFEND_KIRBY.description": "Gain {Block:diff()} [gold]Block[/gold].",
+  "STS2KIRBYTHESTARWARRIOR-INHALE.title": "Inhale",
+  "STS2KIRBYTHESTARWARRIOR-INHALE.description": "Inhale the frontmost enemy.\nAdd [gold]{IfUpgraded:show:Swallow+|Swallow}[/gold] and [gold]{IfUpgraded:show:Star Bullet+|Star Bullet}[/gold] into your [gold]Hand[/gold].",
+  "STS2KIRBYTHESTARWARRIOR-SLIDE_KICK.title": "Slide Kick",
+  "STS2KIRBYTHESTARWARRIOR-SLIDE_KICK.description": "Deal {Damage:diff()} damage.\nGain {Block:diff()} [gold]Block[/gold].\nRemove {Ouch:diff()} [gold]Ouch![/gold]",
+  "STS2KIRBYTHESTARWARRIOR-SWALLOW.title": "Swallow",
+  "STS2KIRBYTHESTARWARRIOR-SWALLOW.description": "Free the inhaled enemy.\nGain its [gold]Copy Ability[/gold].{IfUpgraded:show:\nRemove {Ouch} [gold]Ouch![/gold]|}",
+  "STS2KIRBYTHESTARWARRIOR-STAR_BULLET.title": "Star Bullet",
+  "STS2KIRBYTHESTARWARRIOR-STAR_BULLET.description": "Free the inhaled enemy, dealing {Damage:diff()} damage to it and {FrontDamage:diff()} damage to the frontmost enemy."
 }

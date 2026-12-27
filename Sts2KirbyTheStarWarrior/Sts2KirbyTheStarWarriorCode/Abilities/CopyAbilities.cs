@@ -1,0 +1,98 @@
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Models;
+using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Extensions;
+
+namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
+
+/// <summary>
+/// Every Copy Ability, and which one a creature gives. Enemies: <see cref="EnemyAbilities"/>. Characters: their own
+/// ability, or an automatic one made from their card pool (<see cref="AutomaticAbility"/>) when they have none.
+/// </summary>
+public static class CopyAbilities
+{
+    private const string CopenGunvoltId = "STSGUNVOLTCOPEN-COPEN_GUNVOLT";
+
+    // ── Abilities given by enemies (Metal is only the base of Cyborg Metal) ──
+    public static readonly CopyAbility Animal = new("ANIMAL");
+    public static readonly CopyAbility Beam = new("BEAM");
+    public static readonly CopyAbility Bomb = new("BOMB");
+    public static readonly CopyAbility Cook = new("COOK");
+    public static readonly CopyAbility Copy = new("COPY");
+    public static readonly CopyAbility Crash = new("CRASH");
+    public static readonly CopyAbility Cupid = new("CUPID");
+    public static readonly CopyAbility Cutter = new("CUTTER");
+    public static readonly CopyAbility Fighter = new("FIGHTER");
+    public static readonly CopyAbility Fire = new("FIRE");
+    public static readonly CopyAbility Ghost = new("GHOST");
+    public static readonly CopyAbility Hammer = new("HAMMER");
+    public static readonly CopyAbility Jet = new("JET");
+    public static readonly CopyAbility Metal = new("METAL");
+    public static readonly CopyAbility Mike = new("MIKE");
+    public static readonly CopyAbility Mirror = new("MIRROR");
+    public static readonly CopyAbility Needle = new("NEEDLE");
+    public static readonly CopyAbility Ninja = new("NINJA");
+    public static readonly CopyAbility Paint = new("PAINT");
+    public static readonly CopyAbility Parasol = new("PARASOL");
+    public static readonly CopyAbility Plasma = new("PLASMA");
+    public static readonly CopyAbility Sleep = new("SLEEP");
+    public static readonly CopyAbility Stone = new("STONE");
+    public static readonly CopyAbility Suplex = new("SUPLEX");
+    public static readonly CopyAbility Sword = new("SWORD");
+    public static readonly CopyAbility Ufo = new("UFO");
+    public static readonly CopyAbility Wheel = new("WHEEL");
+    public static readonly CopyAbility Wing = new("WING");
+    public static readonly CopyAbility YoYo = new("YO_YO");
+
+    // ── Characters' abilities: own cards, else those of the ability they're based on, else random ones of the character ──
+    public static readonly CopyAbility DemonSword = new("DEMON_SWORD", Sword, "IRONCLAD");
+    public static readonly CopyAbility PoisonNinja = new("POISON_NINJA", Ninja, "SILENT");
+    public static readonly CopyAbility StarryUfo = new("STARRY_UFO", Ufo, "REGENT");
+    public static readonly CopyAbility ErrorBeam = new("ERROR_BEAM", Beam, "DEFECT");
+    public static readonly CopyAbility BoneSuplex = new("BONE_SUPLEX", Suplex, "NECROBINDER");
+    public static readonly CopyAbility FoolishCupid = new("FOOLISH_CUPID", Cupid, "FOOL");
+    public static readonly CopyAbility DragonFighter = new("DRAGON_FIGHTER", Fighter, "SHIONTHEBRUISER-SHION_THE_BRUISER");
+    public static readonly CopyAbility SillyPaint = new("SILLY_PAINT", Paint, "SHIONTHEBRUISER-SLAL_THE_ENDLESS");
+    public static readonly CopyAbility BloodNinja = new("BLOOD_NINJA", Ninja, "SHIONTHEBRUISER-SEELS_THE_RECKLESS");
+    public static readonly CopyAbility SpireUfo = new("SPIRE_UFO", Ufo, "SHIONTHEBRUISER-FRY_THE_COMMANDER");
+    public static readonly CopyAbility AzurePlasma = new("AZURE_PLASMA", Plasma, CopenGunvoltId);
+    public static readonly CopyAbility CyborgMetal = new("CYBORG_METAL", Metal, CopenGunvoltId);
+    public static readonly CopyAbility DragonSword = new("DRAGON_SWORD", Sword, "EUDENTHEPRINCE-EUDEN_THE_PRINCE");
+
+    private static readonly Dictionary<string, CopyAbility> ById = new CopyAbility[]
+    {
+        Animal, Beam, Bomb, Cook, Copy, Crash, Cupid, Cutter, Fighter, Fire, Ghost, Hammer, Jet, Metal, Mike,
+        Mirror, Needle, Ninja, Paint, Parasol, Plasma, Sleep, Stone, Suplex, Sword, Ufo, Wheel, Wing, YoYo,
+        DemonSword, PoisonNinja, StarryUfo, ErrorBeam, BoneSuplex, FoolishCupid, DragonFighter, SillyPaint,
+        BloodNinja, SpireUfo, AzurePlasma, CyborgMetal, DragonSword,
+    }.ToDictionary(a => a.Id);
+
+    /// <summary>Every named ability (not the automatic ones).</summary>
+    public static IEnumerable<CopyAbility> All => ById.Values;
+
+    /// <summary>Copen and Gunvolt have two: see <see cref="From(Player)"/>.</summary>
+    private static readonly Dictionary<string, CopyAbility> ByCharacter = ById.Values
+        .Where(a => a.CharacterId is not (null or CopenGunvoltId)).ToDictionary(a => a.CharacterId!);
+
+    /// <summary>The ability saved under that ID. Null when there's none (or its character's mod is gone).</summary>
+    public static CopyAbility? Get(string? id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        return ById.TryGetValue(id, out var ability) ? ability : AutomaticAbility.Get(id);
+    }
+
+    /// <summary>The ability Kirby gets from that creature, or null.</summary>
+    public static CopyAbility? From(Creature creature)
+    {
+        if (creature.Player is { } player) return creature == player.Creature ? From(player) : null;
+        return creature.Monster is { } monster ? EnemyAbilities.ByMonster.GetValueOrDefault(monster.Id.Entry) : null;
+    }
+
+    private static CopyAbility? From(Player player)
+    {
+        if (player.IsKirby()) return null;
+        var id = player.Character.Id.Entry;
+        if (id == CopenGunvoltId) return GunvoltInterop.IsGunvoltTaggedIn(player) ? AzurePlasma : CyborgMetal;
+        return ByCharacter.TryGetValue(id, out var ability) ? ability : AutomaticAbility.For(player.Character);
+    }
+}

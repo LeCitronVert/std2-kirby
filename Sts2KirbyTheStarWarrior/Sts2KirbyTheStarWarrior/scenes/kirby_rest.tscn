@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://Sts2KirbyTheStarWarrior/scenes/kirby_frames.tres" id="1_frames"]
+
+[node name="KirbyRest" type="Node2D"]
+
+[node name="ControlRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Kirby" type="AnimatedSprite2D" parent="ControlRoot"]
+texture_filter = 1
+position = Vector2(0, 57)
+scale = Vector2(5, 5)
+sprite_frames = ExtResource("1_frames")
+animation = &"rest"
+autoplay = "rest"
+
+[node name="Hitbox" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = -90.0
+offset_top = 20.0
+offset_right = 90.0
+offset_bottom = 160.0
+
+[node name="ThoughtBubbleRight" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 60.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 20.0
+
+[node name="ThoughtBubbleLeft" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = -60.0
+offset_top = 20.0
+offset_right = -60.0
+offset_bottom = 20.0
