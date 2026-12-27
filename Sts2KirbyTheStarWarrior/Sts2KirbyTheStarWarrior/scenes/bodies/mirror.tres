@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=54 format=3]
+[gd_resource type="SpriteFrames" load_steps=48 format=3]
 
 [ext_resource type="Texture2D" path="res://Sts2KirbyTheStarWarrior/images/sprites/mirror.png" id="1"]
 
@@ -85,30 +85,6 @@ region = Rect2(126, 448, 42, 112)
 [sub_resource type="AtlasTexture" id="die4"]
 atlas = ExtResource("1")
 region = Rect2(168, 448, 42, 112)
-
-[sub_resource type="AtlasTexture" id="die5"]
-atlas = ExtResource("1")
-region = Rect2(210, 448, 42, 112)
-
-[sub_resource type="AtlasTexture" id="die6"]
-atlas = ExtResource("1")
-region = Rect2(252, 448, 42, 112)
-
-[sub_resource type="AtlasTexture" id="die7"]
-atlas = ExtResource("1")
-region = Rect2(294, 448, 42, 112)
-
-[sub_resource type="AtlasTexture" id="die8"]
-atlas = ExtResource("1")
-region = Rect2(336, 448, 42, 112)
-
-[sub_resource type="AtlasTexture" id="die9"]
-atlas = ExtResource("1")
-region = Rect2(378, 448, 42, 112)
-
-[sub_resource type="AtlasTexture" id="die10"]
-atlas = ExtResource("1")
-region = Rect2(420, 448, 42, 112)
 
 [sub_resource type="AtlasTexture" id="rest0"]
 atlas = ExtResource("1")
@@ -295,26 +271,8 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("die4")
-}, {
-"duration": 1.0,
-"texture": SubResource("die5")
-}, {
-"duration": 1.0,
-"texture": SubResource("die6")
-}, {
-"duration": 1.0,
-"texture": SubResource("die7")
-}, {
-"duration": 1.0,
-"texture": SubResource("die8")
-}, {
-"duration": 1.0,
-"texture": SubResource("die9")
-}, {
-"duration": 2.0,
-"texture": SubResource("die10")
 }],
-"loop": false,
+"loop": true,
 "name": &"die",
 "speed": 12.0
 }, {

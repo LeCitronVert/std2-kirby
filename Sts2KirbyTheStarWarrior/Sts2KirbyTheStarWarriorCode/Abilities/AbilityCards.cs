@@ -20,6 +20,9 @@ public static class AbilityCards
     /// <summary>On a changed card: a copy of the Ability card it was, to change back into.</summary>
     private static readonly SpireField<CardModel, CardModel?> Original = new(() => null);
 
+    /// <summary>On a changed card: its upgrades that only come from the ability (<see cref="CopyAbility.ExtraUpgrades"/>).</summary>
+    private static readonly SpireField<CardModel, int> ExtraUpgrades = new(() => 0);
+
     /// <summary>The <see cref="WaitingAbilityCard"/>s that are out of the fight until Kirby gets an ability.</summary>
     private static readonly SpireField<PlayerCombatState, List<CardModel>> Waiting = new(() => []);
 
@@ -48,18 +51,21 @@ public static class AbilityCards
                 canonical = options.Count > 1 ? rng.NextItem(options) : options.FirstOrDefault();
                 picked[slot] = canonical;
             }
-            canonical ??= rng.NextItem(CopyAbility.RandomCardsFor(current, randomCards ??= ability.RandomCards(player)));
+            canonical ??= rng.NextItem(randomCards ??= ability.RandomCards(player));
             if (canonical == null) continue;
 
             var replacement = card.CardScope!.CreateCard(canonical, player);
-            UpgradeTo(replacement, card.CurrentUpgradeLevel);
+            var level = Math.Max(OwnLevel(card), current.CurrentUpgradeLevel);
+            var extra = picked[slot] != null ? ability.ExtraUpgrades.GetValueOrDefault(slot) : 0;
+            UpgradeTo(replacement, level + extra);
+            ExtraUpgrades[replacement] = Math.Clamp(replacement.CurrentUpgradeLevel - level, 0, extra);
             if (waiting.Remove(card))
             {
                 Original[replacement] = card;
                 arrivals.Add((replacement, card.IsUpgraded ? PileType.Draw : PileType.Discard));
                 continue;
             }
-            if (Original[card] is { } original) UpgradeTo(original, card.CurrentUpgradeLevel);
+            if (Original[card] is { } original) UpgradeTo(original, level);
             else original = Copy(card);
             Original[card] = null;
             Original[replacement] = original;
@@ -68,6 +74,19 @@ public static class AbilityCards
         await CardCmd.Transform(changes, null, CardPreviewStyle.None);
         foreach (var (card, pile) in arrivals)
             await CardPileCmd.AddGeneratedCardToCombat(card, pile, player, CardPilePosition.Random);
+        await AbilityGauges.Update(player);
+    }
+
+    /// <summary>Whether one of his cards in this fight was that kind of Ability card before the ability changed it.</summary>
+    public static bool HasChanged(Player player, AbilitySlot slot) =>
+        player.PlayerCombatState?.AllCards.Any(c => Original[c] is { } original && AbilitySlots.Of(original) == slot) ?? false;
+
+    /// <summary>
+    /// A card that was being played when the ability was lost was left alone: changes it back once it reaches its pile.
+    /// </summary>
+    public static async Task ChangeBackAfterPlay(CardModel card)
+    {
+        if (Original[card] != null && CopyAbilityState.Ability(card.Owner) == null) await ChangeBack(card.Owner);
     }
 
     /// <summary>Upgrades gained in the meantime are kept.</summary>
@@ -79,7 +98,7 @@ public static class AbilityCards
         {
             if (Original[card] is not { } original) continue;
             Original[card] = null;
-            UpgradeTo(original, card.CurrentUpgradeLevel);
+            UpgradeTo(original, OwnLevel(card));
             if (original is WaitingAbilityCard)
             {
                 Waiting[player.PlayerCombatState!]!.Add(original);
@@ -119,6 +138,9 @@ public static class AbilityCards
         copy.DeckVersion = card.DeckVersion;
         return copy;
     }
+
+    /// <summary>Without the upgrades that only come from the ability.</summary>
+    private static int OwnLevel(CardModel card) => card.CurrentUpgradeLevel - ExtraUpgrades[card];
 
     private static void UpgradeTo(CardModel card, int level)
     {

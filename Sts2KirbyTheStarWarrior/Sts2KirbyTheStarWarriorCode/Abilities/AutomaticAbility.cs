@@ -1,6 +1,9 @@
+using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.CardPools;
+using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 
@@ -32,33 +35,59 @@ public class AutomaticAbility(CharacterModel character) : CopyAbility(IdPrefix +
 
     public override IReadOnlyList<CardModel> ReplacementsFor(AbilitySlot slot, Player player)
     {
-        // By priority: the first rule that finds cards wins
-        Func<CardModel, bool>[] rules = slot switch
+        var pool = character.CardPool.GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint).ToList();
+        // By priority: the first rule that finds cards wins. None does: any card (CopyAbility.RandomCards)
+        IEnumerable<CardModel>[] rules = slot switch
         {
-            AbilitySlot.Strike => Rules(CardTag.Strike, CardType.Attack),
-            AbilitySlot.Defend => Rules(CardTag.Defend, CardType.Skill),
+            AbilitySlot.Strike => Rules(pool, CardTag.Strike, CardType.Attack),
+            AbilitySlot.Defend => Rules(pool, CardTag.Defend, CardType.Skill),
             AbilitySlot.Inhale =>
             [
-                c => IsBasic(c) && !c.Tags.Contains(CardTag.Strike) && !c.Tags.Contains(CardTag.Defend),
-                c => Costs(c, 0) && c.Type == CardType.Skill,
-                c => Costs(c, 0),
-                _ => true,
+                pool.Where(c => IsBasic(c) && !c.Tags.Contains(CardTag.Strike) && !c.Tags.Contains(CardTag.Defend)),
+                Playable(pool).Where(c => Costs(c, 0) && c.Type == CardType.Skill),
+                Playable(pool).Where(c => Costs(c, 0)),
             ],
+            AbilitySlot.HypernovaInhale =>
+            [
+                // What Archaic Tooth turns their starter card into
+                Ancients(character.StartingDeck.OfType<ITranscendenceCard>().Select(c => c.GetTranscendenceTransformedCard())),
+                Ancients(pool),
+                Ancients(ModelDb.CardPool<EventCardPool>().AllCards),
+                Ancients(ModelDb.AllCharacterCardPools.SelectMany(p => p.AllCards)).Where(c => c is not HypernovaInhale),
+            ],
+            AbilitySlot.AbilityAttack => [Always(pool, CardType.Attack, CardRarity.Rare)],
+            AbilitySlot.AbilitySkill => [Always(pool, CardType.Skill, CardRarity.Rare)],
+            AbilitySlot.AbilityPower => [Always(pool, CardType.Power, CardRarity.Rare)],
+            AbilitySlot.OtherAttack => [Always(pool, CardType.Attack, CardRarity.Uncommon)],
+            AbilitySlot.OtherSkill => [Always(pool, CardType.Skill, CardRarity.Uncommon)],
+            AbilitySlot.OtherPower => [Always(pool, CardType.Power, CardRarity.Uncommon)],
             _ => [],
         };
-        var pool = character.CardPool.GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint)
-            .Where(c => c.Rarity is CardRarity.Basic or CardRarity.Common or CardRarity.Uncommon or CardRarity.Rare)
-            .ToList();
-        return rules.Select(rule => pool.Where(rule).ToList()).FirstOrDefault(cards => cards.Count > 0) ?? [];
+        // In the same order for every player, whatever order their mods loaded in
+        return rules.Select(rule => rule.Distinct().OrderBy(c => c.Id.Entry, StringComparer.Ordinal).ToList())
+            .FirstOrDefault(cards => cards.Count > 0) ?? [];
     }
 
-    private static Func<CardModel, bool>[] Rules(CardTag tag, CardType type) =>
+    private static IEnumerable<CardModel>[] Rules(List<CardModel> pool, CardTag tag, CardType type) =>
     [
-        c => c.Tags.Contains(tag) && !IsBasic(c) && Costs(c, 1),
-        c => c.Tags.Contains(tag) && !IsBasic(c),
-        c => c.Type == type && !IsBasic(c) && Costs(c, 1),
-        c => c.Tags.Contains(tag),
+        Playable(pool).Where(c => c.Tags.Contains(tag) && Costs(c, 1)),
+        Playable(pool).Where(c => c.Tags.Contains(tag)),
+        Playable(pool).Where(c => c.Type == type && Costs(c, 1)),
+        pool.Where(c => c.Tags.Contains(tag) && IsBasic(c)),
     ];
+
+    /// <summary>
+    /// Always the same card of that type and rarity: the first by ID. For Powers, the first of those with the fewest things
+    /// that only their mod has.
+    /// </summary>
+    private static IEnumerable<CardModel> Always(List<CardModel> pool, CardType type, CardRarity rarity) => Playable(pool)
+        .Where(c => c.Type == type && c.Rarity == rarity)
+        .OrderBy(c => type == CardType.Power ? ModContent.CountIn(c) : 0).ThenBy(c => c.Id.Entry, StringComparer.Ordinal).Take(1);
+
+    private static IEnumerable<CardModel> Playable(IEnumerable<CardModel> cards) => cards.Where(c =>
+        c.CanBeGeneratedInCombat && c.Rarity is CardRarity.Common or CardRarity.Uncommon or CardRarity.Rare);
+
+    private static IEnumerable<CardModel> Ancients(IEnumerable<CardModel> cards) => cards.Where(c => c.Rarity == CardRarity.Ancient);
 
     private static bool IsBasic(CardModel card) => card.Rarity == CardRarity.Basic;
 

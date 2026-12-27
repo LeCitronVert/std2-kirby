@@ -69,7 +69,7 @@ VARIANTS = {
 # bottom) on a sheet. A frame that lasts longer is repeated. Animations an ability doesn't have are plain Kirby's, in its colour. "skin": that
 # colour, when it can't be guessed (see skin()).
 BODIES = json.loads((Path(__file__).parent / "kirby_bodies.json").read_text())
-LOOPING = ("idle", "full", "rest")
+LOOPING = ("idle", "full", "rest", "die")
 BODY_HEIGHT = 112  # of every frame, feet at the bottom: kirby_character, kirby_merchant and kirby_rest.tscn rely on it
 
 # Nightmare in Dream Land "Backgrounds": the top-left picture. "Intro": Kirby and his bindle, bottom right

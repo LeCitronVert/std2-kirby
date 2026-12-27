@@ -1,6 +1,7 @@
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -61,5 +62,21 @@ public class CopyAbilityPower : Sts2KirbyTheStarWarriorPower
         await PowerCmd.Remove<WheelieRiderPower>(oldOwner);
         await PowerCmd.Remove<OuchPower>(oldOwner);
         await AbilityCards.ChangeBack(player);
+        await AbilityGauges.Update(player);
+    }
+
+    /// <summary>The start of the fight, once the other mods have reset their gauges for it.</summary>
+    public override Task BeforeHandDraw(Player player, PlayerChoiceContext choiceContext, ICombatState combatState)
+    {
+        if (player == Owner.Player && player.PlayerCombatState?.TurnNumber == 1) AbilityGauges.OpenKudos(player);
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Azure Plasma is lost when Kirby Overheats.</summary>
+    public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount,
+        Creature? applier, CardModel? cardSource)
+    {
+        if (power.Owner == Owner && amount > 0 && Owner.Player is { } player && AbilityGauges.IsLostWith(player, power))
+            await PowerCmd.Remove(this);
     }
 }

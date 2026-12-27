@@ -58,13 +58,74 @@ public static class CopyAbilities
     public static readonly CopyAbility ErrorBeam = new("ERROR_BEAM", Beam, "DEFECT");
     public static readonly CopyAbility BoneSuplex = new("BONE_SUPLEX", Suplex, "NECROBINDER");
     public static readonly CopyAbility FoolishCupid = new("FOOLISH_CUPID", Cupid, "FOOL");
-    public static readonly CopyAbility DragonFighter = new("DRAGON_FIGHTER", Fighter, "SHIONTHEBRUISER-SHION_THE_BRUISER");
+    public static readonly CopyAbility DragonFighter = new("DRAGON_FIGHTER", Fighter, "SHIONTHEBRUISER-SHION_THE_BRUISER")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "SHIONTHEBRUISER-SHION_DRAGON_STRIKE",
+            [AbilitySlot.Defend] = "SHIONTHEBRUISER-SHION_FLOW_GUARD",
+            [AbilitySlot.Inhale] = "SHIONTHEBRUISER-SHION_FLOW_CHARGE",
+            [AbilitySlot.HypernovaInhale] = "SHIONTHEBRUISER-SHION_BREAK_DOWN",
+            [AbilitySlot.AbilityAttack] = "SHIONTHEBRUISER-SHION_DRAGON_SMASH",
+            [AbilitySlot.AbilitySkill] = "SHIONTHEBRUISER-SHION_HYPER_GUARD",
+            [AbilitySlot.AbilityPower] = "SHIONTHEBRUISER-SHION_DRAGONS_MIGHT",
+            [AbilitySlot.OtherAttack] = "SHIONTHEBRUISER-SHION_ENERGY_WAVE",
+            [AbilitySlot.OtherSkill] = "SHIONTHEBRUISER-SHION_GUARD",
+            [AbilitySlot.OtherPower] = "SHIONTHEBRUISER-SHION_BERSERK_CHARGE",
+        },
+    };
     public static readonly CopyAbility SillyPaint = new("SILLY_PAINT", Paint, "SHIONTHEBRUISER-SLAL_THE_ENDLESS");
     public static readonly CopyAbility BloodNinja = new("BLOOD_NINJA", Ninja, "SHIONTHEBRUISER-SEELS_THE_RECKLESS");
     public static readonly CopyAbility SpireUfo = new("SPIRE_UFO", Ufo, "SHIONTHEBRUISER-FRY_THE_COMMANDER");
-    public static readonly CopyAbility AzurePlasma = new("AZURE_PLASMA", Plasma, CopenGunvoltId);
-    public static readonly CopyAbility CyborgMetal = new("CYBORG_METAL", Metal, CopenGunvoltId);
-    public static readonly CopyAbility DragonSword = new("DRAGON_SWORD", Sword, "EUDENTHEPRINCE-EUDEN_THE_PRINCE");
+    public static readonly CopyAbility AzurePlasma = new("AZURE_PLASMA", Plasma, CopenGunvoltId)
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "STSGUNVOLTCOPEN-CERBERUS_STRIKE",
+            [AbilitySlot.Defend] = "STSGUNVOLTCOPEN-DUO_DEFEND",
+            [AbilitySlot.Inhale] = "STSGUNVOLTCOPEN-FLASHFIELD",
+            [AbilitySlot.HypernovaInhale] = "STSGUNVOLTCOPEN-LOCK_ON_FLASHFIELD",
+            [AbilitySlot.AbilityAttack] = "STSGUNVOLTCOPEN-LUXCALIBUR",
+            [AbilitySlot.AbilitySkill] = "STSGUNVOLTCOPEN-IP_ASIMOV_AZURE_STRIKER",
+            [AbilitySlot.AbilityPower] = "STSGUNVOLTCOPEN-PREVASION_CHAIN",
+            [AbilitySlot.OtherAttack] = "STSGUNVOLTCOPEN-LIGHTNING_ASSAULT",
+            [AbilitySlot.OtherSkill] = "STSGUNVOLTCOPEN-SEPTIMAL_SURGE",
+            [AbilitySlot.OtherPower] = "STSGUNVOLTCOPEN-BEYOND_THE_BLUE",
+        },
+        ExtraUpgrades = { [AbilitySlot.HypernovaInhale] = 5 },
+    };
+    public static readonly CopyAbility CyborgMetal = new("CYBORG_METAL", Metal, CopenGunvoltId)
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "STSGUNVOLTCOPEN-RAZOR_STRIKE",
+            [AbilitySlot.Defend] = "STSGUNVOLTCOPEN-MISTIC_NOCT",
+            [AbilitySlot.Inhale] = "STSGUNVOLTCOPEN-NEON_RAY",
+            [AbilitySlot.HypernovaInhale] = "STSGUNVOLTCOPEN-DARKNESS_TRIGGER",
+            [AbilitySlot.AbilityAttack] = "STSGUNVOLTCOPEN-PHANTOM_SCYTHE",
+            [AbilitySlot.AbilitySkill] = "STSGUNVOLTCOPEN-MUSES_KISS",
+            [AbilitySlot.AbilityPower] = "STSGUNVOLTCOPEN-BLASTER_MASTER",
+            [AbilitySlot.OtherAttack] = "STSGUNVOLTCOPEN-RISING_CYCLONE",
+            [AbilitySlot.OtherSkill] = "STSGUNVOLTCOPEN-VECTOR_SCRAPPER",
+            [AbilitySlot.OtherPower] = "STSGUNVOLTCOPEN-IP_COPEN_ADEPT_SLAYER",
+        },
+    };
+    public static readonly CopyAbility DragonSword = new("DRAGON_SWORD", Sword, "EUDENTHEPRINCE-EUDEN_THE_PRINCE")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "EUDENTHEPRINCE-BRAVE_BASTION",
+            [AbilitySlot.Defend] = "EUDENTHEPRINCE-BODY_CHECK",
+            [AbilitySlot.Inhale] = "EUDENTHEPRINCE-IMPERIAL_CASTLING",
+            [AbilitySlot.HypernovaInhale] = "EUDENTHEPRINCE-IMPERIAL_CASTLING",
+            [AbilitySlot.AbilityAttack] = "EUDENTHEPRINCE-DRAGONS_CLAW",
+            [AbilitySlot.AbilitySkill] = "EUDENTHEPRINCE-DARK_DEMENTIA",
+            [AbilitySlot.AbilityPower] = "EUDENTHEPRINCE-VICTORIA_STRATEGY",
+            [AbilitySlot.OtherAttack] = "EUDENTHEPRINCE-PARRYING_SLASH",
+            [AbilitySlot.OtherSkill] = "EUDENTHEPRINCE-TIMES_RESPITE",
+            [AbilitySlot.OtherPower] = "EUDENTHEPRINCE-LETHAL_STRATAGEM",
+        },
+    };
 
     private static readonly Dictionary<string, CopyAbility> ById = new CopyAbility[]
     {

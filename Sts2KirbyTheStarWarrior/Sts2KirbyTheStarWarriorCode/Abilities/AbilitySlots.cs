@@ -11,7 +11,8 @@ public static class AbilitySlots
     {
         StrikeKirby => AbilitySlot.Strike,
         DefendKirby => AbilitySlot.Defend,
-        Inhale or HypernovaInhale => AbilitySlot.Inhale,
+        Inhale => AbilitySlot.Inhale,
+        HypernovaInhale => AbilitySlot.HypernovaInhale,
         AbilityAttack => AbilitySlot.AbilityAttack,
         AbilitySkill => AbilitySlot.AbilitySkill,
         AbilityPower => AbilitySlot.AbilityPower,

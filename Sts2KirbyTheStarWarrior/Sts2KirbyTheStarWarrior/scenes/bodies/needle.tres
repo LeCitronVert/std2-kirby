@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=47 format=3]
+[gd_resource type="SpriteFrames" load_steps=46 format=3]
 
 [ext_resource type="Texture2D" path="res://Sts2KirbyTheStarWarrior/images/sprites/needle.png" id="1"]
 
@@ -97,10 +97,6 @@ region = Rect2(640, 448, 80, 112)
 [sub_resource type="AtlasTexture" id="die9"]
 atlas = ExtResource("1")
 region = Rect2(720, 448, 80, 112)
-
-[sub_resource type="AtlasTexture" id="die10"]
-atlas = ExtResource("1")
-region = Rect2(800, 448, 80, 112)
 
 [sub_resource type="AtlasTexture" id="rest0"]
 atlas = ExtResource("1")
@@ -276,11 +272,8 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("die9")
-}, {
-"duration": 2.0,
-"texture": SubResource("die10")
 }],
-"loop": false,
+"loop": true,
 "name": &"die",
 "speed": 12.0
 }, {

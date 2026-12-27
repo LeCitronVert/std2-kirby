@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=49 format=3]
+[gd_resource type="SpriteFrames" load_steps=48 format=3]
 
 [ext_resource type="Texture2D" path="res://Sts2KirbyTheStarWarrior/images/sprites/cutter.png" id="1"]
 
@@ -93,10 +93,6 @@ region = Rect2(476, 448, 68, 112)
 [sub_resource type="AtlasTexture" id="die8"]
 atlas = ExtResource("1")
 region = Rect2(544, 448, 68, 112)
-
-[sub_resource type="AtlasTexture" id="die9"]
-atlas = ExtResource("1")
-region = Rect2(612, 448, 68, 112)
 
 [sub_resource type="AtlasTexture" id="rest0"]
 atlas = ExtResource("1")
@@ -281,11 +277,8 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("die8")
-}, {
-"duration": 2.0,
-"texture": SubResource("die9")
 }],
-"loop": false,
+"loop": true,
 "name": &"die",
 "speed": 12.0
 }, {

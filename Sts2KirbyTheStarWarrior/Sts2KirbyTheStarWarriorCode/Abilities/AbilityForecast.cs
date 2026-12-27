@@ -12,7 +12,9 @@ namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 /// <param name="Count">How many the deck has.</param>
 /// <param name="Options">The canonical cards it can become (one is picked). Empty: it stays the same.</param>
 /// <param name="IsRandom">No replacement was chosen for it: each copy becomes its own random card.</param>
-public record AbilityForecast(CardModel Card, int Count, IReadOnlyList<CardModel> Options, bool IsRandom)
+/// <param name="ExtraUpgrades">What the ability adds to its upgrades.</param>
+public record AbilityForecast(CardModel Card, int Count, IReadOnlyList<CardModel> Options, bool IsRandom,
+    int ExtraUpgrades)
 {
     public static IReadOnlyList<AbilityForecast> For(Player player, CopyAbility ability)
     {
@@ -21,19 +23,22 @@ public record AbilityForecast(CardModel Card, int Count, IReadOnlyList<CardModel
             .GroupBy(c => (c.Id, c.CurrentUpgradeLevel))
             .Select(copies =>
             {
-                var options = ability.ReplacementsFor(AbilitySlots.Of(copies.First()), player);
+                var slot = AbilitySlots.Of(copies.First());
+                var options = ability.ReplacementsFor(slot, player);
                 var isRandom = options.Count == 0;
                 return new AbilityForecast(copies.First(), copies.Count(),
-                    isRandom ? CopyAbility.RandomCardsFor(copies.First(), randomCards.Value) : options, isRandom);
+                    isRandom ? randomCards.Value : options, isRandom,
+                    isRandom ? 0 : ability.ExtraUpgrades.GetValueOrDefault(slot));
             }).ToList();
     }
 
     /// <summary>For display only: that option, upgraded like the card it replaces.</summary>
     public CardModel Preview(CardModel option)
     {
-        if (Card.CurrentUpgradeLevel == 0) return option;
+        var level = Card.CurrentUpgradeLevel + ExtraUpgrades;
+        if (level == 0) return option;
         var preview = option.ToMutable();
-        while (preview.CurrentUpgradeLevel < Card.CurrentUpgradeLevel && preview.IsUpgradable)
+        while (preview.CurrentUpgradeLevel < level && preview.IsUpgradable)
         {
             preview.UpgradeInternal();
             preview.FinalizeUpgradeInternal();

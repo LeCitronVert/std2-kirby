@@ -8,8 +8,9 @@ public enum AbilitySlot
 {
     Strike,
     Defend,
-    /// <summary>Also Hypernova Inhale, which takes its place.</summary>
     Inhale,
+    /// <summary>Inhale's Ancient version.</summary>
+    HypernovaInhale,
     /// <summary>The card of that name.</summary>
     AbilityAttack,
     /// <summary>The card of that name.</summary>
