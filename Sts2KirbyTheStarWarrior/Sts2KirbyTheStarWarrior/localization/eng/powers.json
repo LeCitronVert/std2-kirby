@@ -77,5 +77,8 @@
   "STS2KIRBYTHESTARWARRIOR-BIG_LUNGS_POWER.smartDescription": "Your [gold]Spitting[/gold] attacks deal [blue]{Amount}[/blue] more damage.",
   "STS2KIRBYTHESTARWARRIOR-FRIEND_POWER.title": "Friend",
   "STS2KIRBYTHESTARWARRIOR-FRIEND_POWER.description": "Takes unblocked attack damage for the Kirby who called him.\nWhenever they play a card, he plays a random card of his ability.",
-  "STS2KIRBYTHESTARWARRIOR-FRIEND_POWER.smartDescription": "Takes unblocked attack damage for the Kirby who called him.\nWhenever they play a card, he plays a random card of his ability."
+  "STS2KIRBYTHESTARWARRIOR-FRIEND_POWER.smartDescription": "Takes unblocked attack damage for the Kirby who called him.\nWhenever they play a card, he plays a random card of his ability.",
+  "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE_POWER.title": "Paint Charge",
+  "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE_POWER.description": "[gold]Paint Blast[/gold] deals that much more damage.",
+  "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE_POWER.smartDescription": "[gold]Paint Blast[/gold] deals [blue]{Amount}[/blue] more damage."
 }

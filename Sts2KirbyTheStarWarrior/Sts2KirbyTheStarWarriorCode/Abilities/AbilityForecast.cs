@@ -20,7 +20,7 @@ public record AbilityForecast(CardModel Card, int Count, IReadOnlyList<CardModel
     {
         var randomCards = new Lazy<IReadOnlyList<CardModel>>(() => ability.RandomCards(player));
         return player.Deck.Cards.Where(c => c.Keywords.Contains(KirbyKeywords.Ability))
-            .GroupBy(c => (c.Id, c.CurrentUpgradeLevel))
+            .GroupBy(c => (c.Id, c.CurrentUpgradeLevel, c.Enchantment?.Id, c.Enchantment?.Amount))
             .Select(copies =>
             {
                 var slot = AbilitySlots.Of(copies.First());
@@ -32,17 +32,18 @@ public record AbilityForecast(CardModel Card, int Count, IReadOnlyList<CardModel
             }).ToList();
     }
 
-    /// <summary>For display only: that option, upgraded like the card it replaces.</summary>
+    /// <summary>For display only: that option, upgraded and enchanted like the card it replaces.</summary>
     public CardModel Preview(CardModel option)
     {
         var level = Card.CurrentUpgradeLevel + ExtraUpgrades;
-        if (level == 0) return option;
+        if (level == 0 && Card.Enchantment == null) return option;
         var preview = option.ToMutable();
         while (preview.CurrentUpgradeLevel < level && preview.IsUpgradable)
         {
             preview.UpgradeInternal();
             preview.FinalizeUpgradeInternal();
         }
+        EnchantmentCopy.Apply(Card, preview);
         return preview;
     }
 }

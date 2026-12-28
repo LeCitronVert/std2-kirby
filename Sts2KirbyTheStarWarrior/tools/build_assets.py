@@ -28,7 +28,8 @@ CARDS = {
     "call_friend", "mint_leaf", "air_bullet", "mega_air_bullet", "friend_of_darkness", "back_at_ya", "fury_bullet",
     "balloon_bullet", "a_little_nap", "super_abilities", "star_rod", "spit_take", "star_spit", "tackle", "guard",
     "ability_star", "star_barrage", "payback", "recoil", "mouthful", "bubble_stash", "energy_drink",
-    "easy_come_easy_go", "big_lungs", "big_exhale", "hey_buddy", "copy_buddy", "buddy_bullet",
+    "easy_come_easy_go", "big_lungs", "big_exhale", "hey_buddy", "copy_buddy", "buddy_bullet", "return_to_sender",
+    "paint_charge", "paint_blast",
 )}
 
 # Super Star Ultra "General Rips": large icons (centre of the first one, then the pitch between them)
@@ -114,6 +115,11 @@ RUN = [(161, 231, 191, 255), (196, 231, 219, 255), (224, 231, 245, 255), (250, 2
        (277, 231, 300, 255), (305, 231, 327, 255), (332, 231, 353, 255), (358, 231, 381, 255)]
 LINES_FRAME = (34, 26)  # Every frame, feet at the bottom center. VacuumTransition.cs relies on it
 LINES, CHEEKS = "#ffe1f0", "#ff5fae"
+
+# Paint's own sheet: a drop and a splat of each colour (Visuals/PaintSplats.cs relies on the layout: a column per colour)
+PAINT_DROPS = [(x, 732, x + 14, 746) for x in (4, 54, 104, 154, 204)]
+PAINT_SPLATS = [(21, 723, 51, 755), (75, 727, 97, 751), (121, 723, 151, 755), (175, 727, 197, 751), (225, 727, 247, 751)]
+PAINT_CELL = 32
 
 PINK, DARK_PINK = "#d74894", "#5c1038"  # Sts2KirbyTheStarWarrior.Color, and its outline
 SCENES = OUT.parent / "scenes"
@@ -469,6 +475,17 @@ def transition_frames(sprites: Path) -> Image.Image:
     return strip
 
 
+def paint_splats(sprites: Path) -> Image.Image:
+    sheet, background = find(sprites / "super_star_ultra", "Paint Kirby"), BODIES["paint"]["background"]
+    image = Image.new("RGBA", (PAINT_CELL * len(PAINT_DROPS), PAINT_CELL * 2))
+    for row, rects in enumerate((PAINT_DROPS, PAINT_SPLATS)):
+        for column, rect in enumerate(rects):
+            sprite = body_frame(sheet, rect, background)
+            image.paste(sprite, (PAINT_CELL * column + (PAINT_CELL - sprite.width) // 2,
+                                 PAINT_CELL * row + (PAINT_CELL - sprite.height) // 2))
+    return image
+
+
 def orb(size: int) -> Image.Image:
     """Energy orb, drawn 8 times bigger then shrunk to smooth it."""
     big = 512
@@ -533,6 +550,7 @@ def main() -> None:
     save(portrait(background, kirby, locked=False), "charui", "char_select_kirby.png")
     save(portrait(background, kirby, locked=True), "charui", "char_select_kirby_locked.png")
     save(transition_frames(project / "sprites"), "transition", "kirby_lines.png")
+    save(paint_splats(project / "sprites"), "vfx", "paint_splats.png")
     save(Image.open(project / "hud" / "ouch.png").convert("RGBA"), "ui", "ouch.png")
     print(f"{len(CARDS)} cards, {len(icons)} ability icons, {bodies} bodies and UI images written to {OUT}")
 

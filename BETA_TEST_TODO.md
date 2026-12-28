@@ -151,9 +151,31 @@ Needs a Deploy to game: the new images are in the .pck. None of this has been ru
 - [ ] **Shop**: 3 Ability Stars on a second row, 2 of enemies' abilities and 1 of a character's; nothing overlaps; buying them, controller navigation, The Courier's refill. Other characters' shops are unchanged.
 - [ ] **Ability Stars, Mix Ability Star, Copy Ability Essence**: in a fight and outside of one, with and without Ouch!, and on Wheelie Rider. The choice screens open outside of fights too.
 - [ ] Multiplayer, **Hey, Buddy!**: the player flies into Kirby's mouth and he puffs up; they can still play cards, Powers included. Back at the end of the turn, or with **Copy Buddy** (their character's ability, 10 (15) Block each) or **Buddy Bullet** (3 (5) damage to the first enemy, 1 more to each next one). Two Kirbys on the same player; the inhaled player dying.
+- [ ] **Enchanted Ability cards**: changed by a Copy Ability, they keep their enchantment (and upgrades), also from one ability to another, and in the preview screen. Swift used up on the changed card is still used up once it changes back.
 - [ ] Multiplayer: random enchantments, debuffs, friend's cards and Friend of Darkness's cards are the same for everyone; the friend's place and colour.
 
+## 10. New Copy Abilities, 2026-12-28
+
+Needs a Deploy to game: new images. Each one can be tried with `ability DEMON_SWORD`, `POISON_NINJA`, `STARRY_UFO`, `ERROR_BEAM`, `BONE_SUPLEX`, `FOOLISH_CUPID` or `PAINT`.
+
+- [ ] All seven: the ten slots become the sheet's cards, in the fight and in the preview. Also when the ability carries over to the next fight.
+- [ ] **Starry U.F.O.**: 1 Star per card played (The Sealed Throne). It stops when the ability is lost, but a played Sealed Throne stays.
+- [ ] **Error Beam**: 3 Orb Slots and a Lightning Orb, shown above Kirby in the right place. Also at the very start of a fight.
+- [ ] **Bone Suplex**: Osty comes with 6 HP, well placed next to Kirby, also at the very start of a fight and with a friend from Call Friend! there.
+- [ ] **Foolish Cupid**: the Arrow is shown; Foolish Shot, Divine Shot and Repeat Shot use it, and it comes back as it does for the Fool.
+- [ ] **Paint Charge**: 5 (8) Paint Charge, 3 (5) Block, 1 card. **Paint Blast**: 10 plus the Paint Charge to ALL enemies, twice the Paint Charge if upgraded; the number shown is right. The drops and splats look good.
+- [ ] **Paint Blast**: Paint is lost and the cards change back, that one included. Not lost when he has another ability.
+- [ ] Multiplayer: same orbs, Osty, arrows and Stars for everyone.
+
 ## Decisions I made
+
+### New Copy Abilities, 2026-12-28
+
+- Error Beam's slots and orb, Bone Suplex's Osty and Foolish Cupid's Arrow come each time he gains the ability (carrying it into a fight included), and stay if he loses it, like Spire U.F.O.'s Stars. The Sealed Throne only lasts as long as Starry U.F.O.
+- Sheet's "Thunder orb" is a Lightning Orb.
+- Paint Charge and Paint Blast cost 1, whatever card they replace. For free, a hand of Paint Charges would draw the whole deck. Paint Charge is a Skill, Paint Blast an Attack.
+- Paint Blast doesn't use up the Paint Charge: it stays until the end of the fight. With Power Combo, it loses both abilities, as any loss does.
+- In the sheet, a green tab is an ability that's in the mod.
 
 ### New cards and potions, 2026-12-28
 
@@ -170,6 +192,7 @@ Needs a Deploy to game: the new images are in the .pck. None of this has been ru
 - Mix Ability Star never offers characters' abilities, like Mix. Copy Ability Essence lists everything, except characters whose mod isn't there.
 - An inhaled player can still be hit and targeted, unlike an enemy: the game gives no powers to who can't be hit, so their own Power cards would do nothing. Kirby can't use Hey, Buddy! from another Kirby's mouth.
 - Copy Buddy on another Kirby gives only the Block, as their icon shows. Hey, Buddy! doesn't count as inhaling an enemy for Mouthful.
+- A changed card keeps its enchantment only if the game allows it there (no Sharp on a Skill). Otherwise it's back when the card changes back. Friend of Darkness still replaces it with a random one, as a card can only have one.
 - Sheet's "Super Abilites" and "Ballon Bullet" are spelled "Super Abilities" and "Balloon Bullet" in the game.
 
 ### Start-of-run transition, 2026-12-28

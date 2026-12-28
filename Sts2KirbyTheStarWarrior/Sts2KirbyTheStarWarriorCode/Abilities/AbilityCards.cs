@@ -12,7 +12,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 
 /// <summary>
-/// Changes Kirby's Ability cards into the ability's cards, and back. Only the combat's copies change, never the deck.
+/// Changes Kirby's Ability cards into the ability's cards, and back, with their upgrades and enchantments. Only the combat's copies change, never the deck.
 /// A card that is being played is left alone (the game doesn't expect it to change).
 /// </summary>
 public static class AbilityCards
@@ -61,6 +61,8 @@ public static class AbilityCards
             var level = Math.Max(OwnLevel(card), current.CurrentUpgradeLevel);
             var extra = picked[slot] != null ? ability.ExtraUpgrades.GetValueOrDefault(slot) : 0;
             UpgradeTo(replacement, level + extra);
+            EnchantmentCopy.Apply(card, replacement);
+            EnchantmentCopy.Apply(current, replacement); // If the last ability's card couldn't have it
             ExtraUpgrades[replacement] = Math.Clamp(replacement.CurrentUpgradeLevel - level, 0, extra);
             if (waiting.Remove(card))
             {
@@ -68,7 +70,11 @@ public static class AbilityCards
                 arrivals.Add((replacement, card.IsUpgraded ? PileType.Draw : PileType.Discard));
                 continue;
             }
-            if (Original[card] is { } original) UpgradeTo(original, level);
+            if (Original[card] is { } original)
+            {
+                UpgradeTo(original, level);
+                EnchantmentCopy.Apply(card, original);
+            }
             else original = Copy(card);
             Original[card] = null;
             Original[replacement] = original;
@@ -112,7 +118,7 @@ public static class AbilityCards
         if (Original[card] != null && CopyAbilityState.Ability(card.Owner) == null) await ChangeBack(card.Owner);
     }
 
-    /// <summary>Upgrades gained in the meantime are kept.</summary>
+    /// <summary>Upgrades and enchantments gained in the meantime are kept.</summary>
     public static async Task ChangeBack(Player player)
     {
         var changes = new List<CardTransformation>();
@@ -122,6 +128,7 @@ public static class AbilityCards
             if (Original[card] is not { } original) continue;
             Original[card] = null;
             UpgradeTo(original, OwnLevel(card));
+            EnchantmentCopy.Apply(card, original);
             if (original is WaitingAbilityCard)
             {
                 Waiting[player.PlayerCombatState!]!.Add(original);

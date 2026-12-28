@@ -137,5 +137,9 @@
   "STS2KIRBYTHESTARWARRIOR-COPY_BUDDY.title": "Copy Buddy",
   "STS2KIRBYTHESTARWARRIOR-COPY_BUDDY.description": "Free the inhaled player.\nGain a [gold]Copy Ability[/gold] based on them.\nYou both gain {Block:diff()} [gold]Block[/gold].",
   "STS2KIRBYTHESTARWARRIOR-BUDDY_BULLET.title": "Buddy Bullet",
-  "STS2KIRBYTHESTARWARRIOR-BUDDY_BULLET.description": "Free the inhaled player, shooting them through ALL enemies to deal {Damage:diff()} [gold]Spitting[/gold] damage to the first one, and 1 more to each next one."
+  "STS2KIRBYTHESTARWARRIOR-BUDDY_BULLET.description": "Free the inhaled player, shooting them through ALL enemies to deal {Damage:diff()} [gold]Spitting[/gold] damage to the first one, and 1 more to each next one.",
+  "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE.title": "Paint Charge",
+  "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE.description": "Gain {PaintChargePower:diff()} [gold]Paint Charge[/gold].\nGain {Block:diff()} [gold]Block[/gold].\nDraw {Cards:diff()} {Cards:plural:card|cards}.",
+  "STS2KIRBYTHESTARWARRIOR-PAINT_BLAST.title": "Paint Blast",
+  "STS2KIRBYTHESTARWARRIOR-PAINT_BLAST.description": "{IfUpgraded:show:Double your [gold]Paint Charge[/gold].\n|}Deal {CalculationBase:diff()} damage to ALL enemies, plus your [gold]Paint Charge[/gold].{InCombat:\n(Deals {CalculatedDamage:diff()} damage)|}\nLose the Paint [gold]Copy Ability[/gold]."
 }

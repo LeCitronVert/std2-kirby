@@ -4,12 +4,15 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Orbs;
+using MegaCrit.Sts2.Core.Models.Powers;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 
 /// <summary>
-/// The gauges from other mods that come with some abilities, for as long as Kirby has them. Nothing happens without these mods.
+/// What comes with some abilities. The gauges and powers stay for as long as Kirby has the ability; what he gets once, when he
+/// gains it, stays after that. Nothing happens for the ones from mods that aren't there.
 /// <list type="bullet">
 /// <item>Azure Plasma: 100 EP, as Septimal Gift's (<see cref="IsLostWith"/>).</item>
 /// <item>Cyborg Metal: Kudos, up to 300 (<see cref="KudosGauge"/>).</item>
@@ -17,12 +20,28 @@ namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 /// Zero with a Hypernova Inhale.</item>
 /// <item>Silly Paint: the cards he has when he gets it gain Novel.</item>
 /// <item>Spire U.F.O.: 3 Stars when he gets it, and more each turn (<see cref="CopyAbilityPower"/>).</item>
+/// <item>Starry U.F.O.: The Sealed Throne's power.</item>
+/// <item>Error Beam, once: 3 Orb Slots and a Lightning Orb.</item>
+/// <item>Bone Suplex, once: Summon 6.</item>
+/// <item>Foolish Cupid, once: an Arrow.</item>
 /// </list>
 /// </summary>
 public static class AbilityGauges
 {
     private const int FullEp = 100;
     private const int SpireUfoStars = 3;
+    private const int ErrorBeamSlots = 3;
+    private const int BoneSuplexSummon = 6;
+
+    /// <summary>What they give isn't taken back.</summary>
+    private static readonly CopyAbility[] GivenOnce =
+    [
+        CopyAbilities.SillyPaint, CopyAbilities.SpireUfo, CopyAbilities.ErrorBeam, CopyAbilities.BoneSuplex,
+        CopyAbilities.FoolishCupid,
+    ];
+
+    private static readonly CopyAbility[] GivenWhileHeld =
+        [CopyAbilities.AzurePlasma, CopyAbilities.CyborgMetal, CopyAbilities.DragonSword, CopyAbilities.StarryUfo];
 
     private static readonly SpireField<PlayerCombatState, HashSet<CopyAbility>> Given = new(() => []);
 
@@ -38,13 +57,9 @@ public static class AbilityGauges
     {
         if (player.PlayerCombatState is not { } combat) return;
         var given = Given[combat]!;
-        foreach (var ability in new[]
-                 {
-                     CopyAbilities.AzurePlasma, CopyAbilities.CyborgMetal, CopyAbilities.DragonSword, CopyAbilities.SillyPaint,
-                     CopyAbilities.SpireUfo,
-                 })
+        foreach (var ability in GivenWhileHeld.Concat(GivenOnce))
         {
-            var isOnlyGivenOnce = ability == CopyAbilities.SillyPaint || ability == CopyAbilities.SpireUfo;
+            var isOnlyGivenOnce = GivenOnce.Contains(ability);
             // Getting off Wheelie Rider isn't getting the ability again
             if (isOnlyGivenOnce && CopyAbilityState.IsRiding(player)) continue;
             var has = Has(player, ability);
@@ -54,15 +69,36 @@ public static class AbilityGauges
 
             if (isOnlyGivenOnce)
             {
-                if (!has) continue; // The Novel and the Stars he got stay
-                if (ability == CopyAbilities.SillyPaint) await MakeCardsNovel(player, combat);
-                else await PlayerCmd.GainStars(SpireUfoStars, player);
+                if (has) await GiveOnce(player, combat, ability);
             }
             else if (ability == CopyAbilities.AzurePlasma) await (has ? FillEp(player) : RemovePower(player, "STSGUNVOLTCOPEN-SEPTIMAL_GIFT_POWER"));
+            else if (ability == CopyAbilities.StarryUfo) await ChangeSealedThrone(player, has ? 1 : -1);
             else if (ability == CopyAbilities.DragonSword) await (has ? AddDragons(player, combat) : RemoveDragons(player, combat));
             else if (has) KudosGauge.Open(player);
             else KudosGauge.Close(player);
         }
+    }
+
+    private static async Task GiveOnce(Player player, PlayerCombatState combat, CopyAbility ability)
+    {
+        if (ability == CopyAbilities.SillyPaint) await MakeCardsNovel(player, combat);
+        else if (ability == CopyAbilities.SpireUfo) await PlayerCmd.GainStars(SpireUfoStars, player);
+        else if (ability == CopyAbilities.ErrorBeam)
+        {
+            await OrbCmd.AddSlots(player, ErrorBeamSlots);
+            await OrbCmd.Channel<LightningOrb>(new BlockingPlayerChoiceContext(), player);
+        }
+        else if (ability == CopyAbilities.BoneSuplex) await OstyCmd.Summon(new BlockingPlayerChoiceContext(), player, BoneSuplexSummon, null);
+        else if (ability == CopyAbilities.FoolishCupid) ArrowCmd.GainArrowSlot(player);
+    }
+
+    /// <summary>Only the ability's share: he can also have played the card.</summary>
+    private static async Task ChangeSealedThrone(Player player, int amount)
+    {
+        var kirby = player.Creature;
+        if (amount > 0) await PowerCmd.Apply<TheSealedThronePower>(new ThrowingPlayerChoiceContext(), kirby, amount, kirby, null);
+        else if (kirby.GetPower<TheSealedThronePower>() is { } throne)
+            await PowerCmd.ModifyAmount(new ThrowingPlayerChoiceContext(), throne, amount, kirby, null);
     }
 
     public static void OpenKudos(Player player)

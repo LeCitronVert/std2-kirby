@@ -33,7 +33,22 @@ public static class CopyAbilities
     public static readonly CopyAbility Mirror = new("MIRROR");
     public static readonly CopyAbility Needle = new("NEEDLE");
     public static readonly CopyAbility Ninja = new("NINJA");
-    public static readonly CopyAbility Paint = new("PAINT");
+    public static readonly CopyAbility Paint = new("PAINT")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE",
+            [AbilitySlot.Defend] = "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE",
+            [AbilitySlot.Inhale] = "STS2KIRBYTHESTARWARRIOR-PAINT_BLAST",
+            [AbilitySlot.HypernovaInhale] = "STS2KIRBYTHESTARWARRIOR-PAINT_BLAST",
+            [AbilitySlot.AbilityAttack] = "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE",
+            [AbilitySlot.AbilitySkill] = "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE",
+            [AbilitySlot.AbilityPower] = "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE",
+            [AbilitySlot.OtherAttack] = "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE",
+            [AbilitySlot.OtherSkill] = "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE",
+            [AbilitySlot.OtherPower] = "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE",
+        },
+    };
     public static readonly CopyAbility Parasol = new("PARASOL");
     public static readonly CopyAbility Plasma = new("PLASMA");
     public static readonly CopyAbility Sleep = new("SLEEP");
@@ -52,12 +67,102 @@ public static class CopyAbilities
     public static readonly CopyAbility WheelieRider = new("WHEELIE_RIDER", Wheel);
 
     // ── Characters' abilities: own cards, else those of the ability they're based on, else random ones of the character ──
-    public static readonly CopyAbility DemonSword = new("DEMON_SWORD", Sword, "IRONCLAD");
-    public static readonly CopyAbility PoisonNinja = new("POISON_NINJA", Ninja, "SILENT");
-    public static readonly CopyAbility StarryUfo = new("STARRY_UFO", Ufo, "REGENT");
-    public static readonly CopyAbility ErrorBeam = new("ERROR_BEAM", Beam, "DEFECT");
-    public static readonly CopyAbility BoneSuplex = new("BONE_SUPLEX", Suplex, "NECROBINDER");
-    public static readonly CopyAbility FoolishCupid = new("FOOLISH_CUPID", Cupid, "FOOL");
+    public static readonly CopyAbility DemonSword = new("DEMON_SWORD", Sword, "IRONCLAD")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "POMMEL_STRIKE",
+            [AbilitySlot.Defend] = "ARMAMENTS",
+            [AbilitySlot.Inhale] = "BASH",
+            [AbilitySlot.HypernovaInhale] = "BREAK",
+            [AbilitySlot.AbilityAttack] = "MANGLE",
+            [AbilitySlot.AbilitySkill] = "BRAND",
+            [AbilitySlot.AbilityPower] = "HELLRAISER",
+            [AbilitySlot.OtherAttack] = "ASHEN_STRIKE",
+            [AbilitySlot.OtherSkill] = "HAVOC",
+            [AbilitySlot.OtherPower] = "INFLAME",
+        },
+    };
+    public static readonly CopyAbility PoisonNinja = new("POISON_NINJA", Ninja, "SILENT")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "POISONED_STAB",
+            [AbilitySlot.Defend] = "CLOAK_AND_DAGGER",
+            [AbilitySlot.Inhale] = "NEUTRALIZE",
+            [AbilitySlot.HypernovaInhale] = "SUPPRESS",
+            [AbilitySlot.AbilityAttack] = "SUCKER_PUNCH",
+            [AbilitySlot.AbilitySkill] = "LEG_SWEEP",
+            [AbilitySlot.AbilityPower] = "ENVENOM",
+            [AbilitySlot.OtherAttack] = "DAGGER_SPRAY",
+            [AbilitySlot.OtherSkill] = "HAZE",
+            [AbilitySlot.OtherPower] = "ACCELERANT",
+        },
+    };
+    public static readonly CopyAbility StarryUfo = new("STARRY_UFO", Ufo, "REGENT")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "SOLAR_STRIKE",
+            [AbilitySlot.Defend] = "GATHER_LIGHT",
+            [AbilitySlot.Inhale] = "FALLING_STAR",
+            [AbilitySlot.HypernovaInhale] = "METEOR_SHOWER",
+            [AbilitySlot.AbilityAttack] = "STARDUST",
+            [AbilitySlot.AbilitySkill] = "BIG_BANG",
+            [AbilitySlot.AbilityPower] = "BLACK_HOLE",
+            [AbilitySlot.OtherAttack] = "CRESCENT_SPEAR",
+            [AbilitySlot.OtherSkill] = "CLOAK_OF_STARS",
+            [AbilitySlot.OtherPower] = "CHILD_OF_THE_STARS",
+        },
+    };
+    public static readonly CopyAbility ErrorBeam = new("ERROR_BEAM", Beam, "DEFECT")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "TESLA_COIL",
+            [AbilitySlot.Defend] = "CHARGE_BATTERY",
+            [AbilitySlot.Inhale] = "DUALCAST",
+            [AbilitySlot.HypernovaInhale] = "QUADCAST",
+            [AbilitySlot.AbilityAttack] = "VOLTAIC",
+            [AbilitySlot.AbilitySkill] = "TEMPEST",
+            [AbilitySlot.AbilityPower] = "RAINBOW",
+            [AbilitySlot.OtherAttack] = "HYPERBEAM",
+            [AbilitySlot.OtherSkill] = "LIGHTNING_ROD",
+            [AbilitySlot.OtherPower] = "THUNDER",
+        },
+    };
+    public static readonly CopyAbility BoneSuplex = new("BONE_SUPLEX", Suplex, "NECROBINDER")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "FLATTEN",
+            [AbilitySlot.Defend] = "AFTERLIFE",
+            [AbilitySlot.Inhale] = "UNLEASH",
+            [AbilitySlot.HypernovaInhale] = "PROTECTOR",
+            [AbilitySlot.AbilityAttack] = "SQUEEZE",
+            [AbilitySlot.AbilitySkill] = "SPUR",
+            [AbilitySlot.AbilityPower] = "NECRO_MASTERY",
+            [AbilitySlot.OtherAttack] = "SIC_EM",
+            [AbilitySlot.OtherSkill] = "DIRGE",
+            [AbilitySlot.OtherPower] = "CALCIFY",
+        },
+    };
+    public static readonly CopyAbility FoolishCupid = new("FOOLISH_CUPID", Cupid, "FOOL")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "SORROWFUL_STRIKE",
+            [AbilitySlot.Defend] = "CHO_READY",
+            [AbilitySlot.Inhale] = "FOOLISH_SHOT",
+            [AbilitySlot.HypernovaInhale] = "DIVINE_SHOT",
+            [AbilitySlot.AbilityAttack] = "REPEAT_SHOT",
+            [AbilitySlot.AbilitySkill] = "CHO_KI",
+            [AbilitySlot.AbilityPower] = "HONING",
+            [AbilitySlot.OtherAttack] = "PUNCH_OF_JOY",
+            [AbilitySlot.OtherSkill] = "DEEP_STRETCH",
+            [AbilitySlot.OtherPower] = "ARCHERY",
+        },
+    };
     public static readonly CopyAbility DragonFighter = new("DRAGON_FIGHTER", Fighter, "SHIONTHEBRUISER-SHION_THE_BRUISER")
     {
         Cards =
@@ -126,8 +231,8 @@ public static class CopyAbilities
     {
         Cards =
         {
-            [AbilitySlot.Strike] = "STSGUNVOLTCOPEN-CERBERUS_STRIKE",
-            [AbilitySlot.Defend] = "STSGUNVOLTCOPEN-DUO_DEFEND",
+            [AbilitySlot.Strike] = "STSGUNVOLTCOPEN-TECHNOS_STRIKE",
+            [AbilitySlot.Defend] = "STSGUNVOLTCOPEN-CERBERUS_STRIKE",
             [AbilitySlot.Inhale] = "STSGUNVOLTCOPEN-FLASHFIELD",
             [AbilitySlot.HypernovaInhale] = "STSGUNVOLTCOPEN-LOCK_ON_FLASHFIELD",
             [AbilitySlot.AbilityAttack] = "STSGUNVOLTCOPEN-LUXCALIBUR",
