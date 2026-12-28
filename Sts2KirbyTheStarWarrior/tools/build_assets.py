@@ -14,6 +14,9 @@ from PIL import Image, ImageColor, ImageDraw
 
 OUT = Path(__file__).resolve().parent.parent / "Sts2KirbyTheStarWarrior" / "images"
 
+# Parts of the arts to use, when the middle isn't the right one
+CARD_CROPS = {"hyper_needle": (24, 283, 357, 536)}
+
 # Art file name -> card ID (without the mod prefix)
 CARDS = {
     "strike": "strike_kirby", "defend": "defend_kirby", "inhale": "inhale",
@@ -30,6 +33,8 @@ CARDS = {
     "ability_star", "star_barrage", "payback", "recoil", "mouthful", "bubble_stash", "energy_drink",
     "easy_come_easy_go", "big_lungs", "big_exhale", "hey_buddy", "copy_buddy", "buddy_bullet", "return_to_sender",
     "paint_charge", "paint_blast",
+    "needle_charge", "needle_defend", "hyper_needle", "needle_burst", "rolling_needle", "needle_guard",
+    "counting_needles", "falling_spine", "wall_stick",
 )}
 
 # Super Star Ultra "General Rips": large icons (centre of the first one, then the pitch between them)
@@ -475,6 +480,15 @@ def transition_frames(sprites: Path) -> Image.Image:
     return strip
 
 
+def power_icon(sprite: Image.Image, size: int) -> Image.Image:
+    """The sprite, as big as whole pixels allow, in the middle."""
+    scale = size // max(sprite.size)
+    sprite = sprite.resize((sprite.width * scale, sprite.height * scale), NEAREST)
+    icon = Image.new("RGBA", (size, size))
+    icon.paste(sprite, ((size - sprite.width) // 2, (size - sprite.height) // 2))
+    return icon
+
+
 def paint_splats(sprites: Path) -> Image.Image:
     sheet, background = find(sprites / "super_star_ultra", "Paint Kirby"), BODIES["paint"]["background"]
     image = Image.new("RGBA", (PAINT_CELL * len(PAINT_DROPS), PAINT_CELL * 2))
@@ -523,6 +537,8 @@ def main() -> None:
 
     for art, card in CARDS.items():
         image = Image.open(project / "cards" / f"{art}.png").convert("RGBA")
+        if art in CARD_CROPS:
+            image = image.crop(CARD_CROPS[art])
         save(cover(image, (1000, 760)), "card_portraits", "big", f"{card}.png")
         save(cover(image, (250, 190)), "card_portraits", f"{card}.png")
     icons = ability_icons(project / "sprites")
@@ -550,6 +566,11 @@ def main() -> None:
     save(portrait(background, kirby, locked=False), "charui", "char_select_kirby.png")
     save(portrait(background, kirby, locked=True), "charui", "char_select_kirby_locked.png")
     save(transition_frames(project / "sprites"), "transition", "kirby_lines.png")
+    plain = BODIES["kirby"]
+    sheet = Image.open(project / "sprites" / plain["sheet"]).convert("RGBA")
+    mouthful = body_frame(sheet, plain["animations"]["full"][0], plain["background"])
+    save(power_icon(mouthful, 64), "powers", "inhaled_power.png")
+    save(power_icon(mouthful, 256), "powers", "big", "inhaled_power.png")
     save(paint_splats(project / "sprites"), "vfx", "paint_splats.png")
     save(Image.open(project / "hud" / "ouch.png").convert("RGBA"), "ui", "ouch.png")
     print(f"{len(CARDS)} cards, {len(icons)} ability icons, {bodies} bodies and UI images written to {OUT}")

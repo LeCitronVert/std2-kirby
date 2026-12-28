@@ -167,7 +167,26 @@ Needs a Deploy to game: new images. Each one can be tried with `ability DEMON_SW
 - [ ] **Paint Blast**: Paint is lost and the cards change back, that one included. Not lost when he has another ability.
 - [ ] Multiplayer: same orbs, Osty, arrows and Stars for everyone.
 
+## 11. Needle, 2026-12-28
+
+Needs a Deploy to game: new images. `ability NEEDLE`, or inhale a Toadpole or a Spiny Toad.
+
+- [ ] The ten slots become the sheet's cards, in the fight and in the preview. An upgraded card whose replacement has no upgrade is still upgraded when it changes back.
+- [ ] **Hyper Needle**, **Needle Burst**, **Rolling Needle**, **Needle Guard**: the number shown follows the Thorns, and is right with 0 Thorns. Rolling Needle hits X times.
+- [ ] **Needle Defend**: 6 (8) Block, 3 more from 5 Thorns.
+- [ ] **Counting Needles**: 1 (2) Thorns at the start of each turn. Playing it twice adds up.
+- [ ] **Falling Spine**: the Strength is back after the enemy's turn. Nothing is applied with 0 Thorns.
+- [ ] **Wall Stick**: an enemy's attack uses up all the Thorns and gives it as much Poison. On a multi-hit attack, only the first hit does. If its Block stops the Thorns' damage, or if they kill it, they're kept.
+- [ ] Multiplayer: same Thorns, Poison and Strength for everyone.
+
 ## Decisions I made
+
+### Needle, 2026-12-28
+
+- The sheet's "Type" is the replaced card's: cards that deal damage are Attacks, Needle Charge is a Skill, also in place of a Strike.
+- Hyper Needle, Needle Burst, Rolling Needle, Needle Guard and Wall Stick can't be upgraded: the sheet gives them no upgrade.
+- The attacks' damage counts as attack damage, so Strength, Vulnerable, etc. change it, like Body Slam's.
+- Wall Stick needs damage that isn't blocked, and uses up all the Thorns, whatever gave them.
 
 ### New Copy Abilities, 2026-12-28
 

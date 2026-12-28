@@ -31,7 +31,22 @@ public static class CopyAbilities
     public static readonly CopyAbility Metal = new("METAL");
     public static readonly CopyAbility Mike = new("MIKE");
     public static readonly CopyAbility Mirror = new("MIRROR");
-    public static readonly CopyAbility Needle = new("NEEDLE");
+    public static readonly CopyAbility Needle = new("NEEDLE")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "STS2KIRBYTHESTARWARRIOR-NEEDLE_CHARGE",
+            [AbilitySlot.Defend] = "STS2KIRBYTHESTARWARRIOR-NEEDLE_DEFEND",
+            [AbilitySlot.Inhale] = "STS2KIRBYTHESTARWARRIOR-HYPER_NEEDLE",
+            [AbilitySlot.HypernovaInhale] = "STS2KIRBYTHESTARWARRIOR-NEEDLE_BURST",
+            [AbilitySlot.AbilityAttack] = "STS2KIRBYTHESTARWARRIOR-ROLLING_NEEDLE",
+            [AbilitySlot.AbilitySkill] = "STS2KIRBYTHESTARWARRIOR-NEEDLE_GUARD",
+            [AbilitySlot.AbilityPower] = "STS2KIRBYTHESTARWARRIOR-COUNTING_NEEDLES",
+            [AbilitySlot.OtherAttack] = "STS2KIRBYTHESTARWARRIOR-FALLING_SPINE",
+            [AbilitySlot.OtherSkill] = "STS2KIRBYTHESTARWARRIOR-NEEDLE_CHARGE",
+            [AbilitySlot.OtherPower] = "STS2KIRBYTHESTARWARRIOR-WALL_STICK",
+        },
+    };
     public static readonly CopyAbility Ninja = new("NINJA");
     public static readonly CopyAbility Paint = new("PAINT")
     {

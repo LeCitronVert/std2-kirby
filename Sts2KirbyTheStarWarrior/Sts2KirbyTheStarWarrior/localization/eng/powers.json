@@ -6,8 +6,8 @@
   "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_POWER.description": "Kirby has copied an ability that changes all of his [gold]Ability[/gold] cards!\nAt the maximum [gold]Ouch![/gold] (normally 3), he loses it and the cards change back.\nIf you end the fight with this ability, get an additional card reward with cards from that ability only: you keep them in your deck even without the ability!",
   "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_POWER.smartDescription": "Kirby has copied an ability that changes all of his [gold]Ability[/gold] cards!\nAt the maximum [gold]Ouch![/gold] (normally 3), he loses it and the cards change back.\nIf you end the fight with this ability, get an additional card reward with cards from that ability only: you keep them in your deck even without the ability!",
   "STS2KIRBYTHESTARWARRIOR-INHALED_POWER.title": "Inhaled",
-  "STS2KIRBYTHESTARWARRIOR-INHALED_POWER.description": "In Kirby's mouth: can't be targeted or hit.\nFreed at the end of Kirby's turn.",
-  "STS2KIRBYTHESTARWARRIOR-INHALED_POWER.smartDescription": "{OnPlayer:In Kirby's mouth. You can still play cards.|In Kirby's mouth: can't be targeted or hit.}\nFreed at the end of Kirby's turn.",
+  "STS2KIRBYTHESTARWARRIOR-INHALED_POWER.description": "In Kirby's mouth. Can't be targeted or hit.\nFreed at the end of Kirby's turn.",
+  "STS2KIRBYTHESTARWARRIOR-INHALED_POWER.smartDescription": "In Kirby's mouth. {OnPlayer:You can still play cards.|Can't be targeted or hit.}\nFreed at the end of Kirby's turn.",
   "STS2KIRBYTHESTARWARRIOR-FLATTENED_POWER.title": "Flattened",
   "STS2KIRBYTHESTARWARRIOR-FLATTENED_POWER.description": "Attacks deal 3 less damage.\nReduced by 1 each time this creature attacks.",
   "STS2KIRBYTHESTARWARRIOR-FLATTENED_POWER.smartDescription": "Attacks deal 3 less damage.\nReduced by 1 each time this creature attacks.",
@@ -80,5 +80,11 @@
   "STS2KIRBYTHESTARWARRIOR-FRIEND_POWER.smartDescription": "Takes unblocked attack damage for the Kirby who called him.\nWhenever they play a card, he plays a random card of his ability.",
   "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE_POWER.title": "Paint Charge",
   "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE_POWER.description": "[gold]Paint Blast[/gold] deals that much more damage.",
-  "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE_POWER.smartDescription": "[gold]Paint Blast[/gold] deals [blue]{Amount}[/blue] more damage."
+  "STS2KIRBYTHESTARWARRIOR-PAINT_CHARGE_POWER.smartDescription": "[gold]Paint Blast[/gold] deals [blue]{Amount}[/blue] more damage.",
+  "STS2KIRBYTHESTARWARRIOR-COUNTING_NEEDLES_POWER.title": "Counting Needles",
+  "STS2KIRBYTHESTARWARRIOR-COUNTING_NEEDLES_POWER.description": "At the start of your turn, gain [gold]Thorns[/gold].",
+  "STS2KIRBYTHESTARWARRIOR-COUNTING_NEEDLES_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Thorns[/gold].",
+  "STS2KIRBYTHESTARWARRIOR-WALL_STICK_POWER.title": "Wall Stick",
+  "STS2KIRBYTHESTARWARRIOR-WALL_STICK_POWER.description": "When an enemy takes damage from your [gold]Thorns[/gold], consume them to apply that much [gold]Poison[/gold] to it.",
+  "STS2KIRBYTHESTARWARRIOR-WALL_STICK_POWER.smartDescription": "When an enemy takes damage from your [gold]Thorns[/gold], consume them to apply that much [gold]Poison[/gold] to it."
 }
