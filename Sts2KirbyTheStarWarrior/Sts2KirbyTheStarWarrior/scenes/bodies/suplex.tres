@@ -362,3 +362,4 @@ animations = [{
 "name": &"spit",
 "speed": 12.0
 }]
+metadata/palette = 5

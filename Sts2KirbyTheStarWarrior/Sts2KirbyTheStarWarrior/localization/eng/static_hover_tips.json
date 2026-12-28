@@ -1,6 +1,6 @@
 {
   "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY.title": "Copy Ability",
-  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY.description": "While Kirby has a Copy Ability, his [gold]Ability[/gold] cards change into that ability's cards.\nHe loses it at 3 [gold]Ouch![/gold]. It carries over between fights.",
+  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY.description": "While Kirby has a Copy Ability, his [gold]Ability[/gold] cards change into that ability's cards.\nHe loses it at the maximum [gold]Ouch![/gold] (normally 3). It carries over between fights.",
   "STS2KIRBYTHESTARWARRIOR-ABILITY_ANIMAL.title": "Animal",
   "STS2KIRBYTHESTARWARRIOR-ABILITY_BEAM.title": "Beam",
   "STS2KIRBYTHESTARWARRIOR-ABILITY_BOMB.title": "Bomb",

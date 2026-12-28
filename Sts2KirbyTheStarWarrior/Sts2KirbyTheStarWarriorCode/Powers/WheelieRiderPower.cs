@@ -17,6 +17,9 @@ public class WheelieRiderPower : Sts2KirbyTheStarWarriorPower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
 
+    /// <summary>Set before removing it for another ability: nothing is lost then.</summary>
+    public bool IsBeingReplaced { get; set; }
+
     public override decimal ModifyDamageCap(Creature? target, ValueProp props, Creature? dealer, CardModel? cardSource,
         CardPlay? cardPlay) => target == Owner ? 1M : decimal.MaxValue;
 
@@ -28,7 +31,7 @@ public class WheelieRiderPower : Sts2KirbyTheStarWarriorPower
         IEnumerable<Creature> participants)
     {
         // Once the enemies have acted, so that it always protects at least once
-        if (side == CombatSide.Enemy) await PowerCmd.Apply<OuchPower>(choiceContext, Owner, 1, null, null);
+        if (side == CombatSide.Enemy) await CopyAbilityCmd.GainOuch(choiceContext, Owner);
     }
 
     public override async Task AfterRemoved(Creature oldOwner)
@@ -38,7 +41,10 @@ public class WheelieRiderPower : Sts2KirbyTheStarWarriorPower
         await PowerCmd.Remove<OuchPower>(oldOwner);
         await AbilityCards.ChangeBack(player);
         if (CopyAbilityState.Saved(player) is { } ability)
+        {
             await CopyAbilityCmd.PutOn(new ThrowingPlayerChoiceContext(), player, ability, ouch);
+            if (!IsBeingReplaced) await CopyAbilityCmd.AfterLost(oldOwner); // Wheelie Rider itself
+        }
         else await PowerCmd.Remove<CopyAbilityPower>(oldOwner);
     }
 }

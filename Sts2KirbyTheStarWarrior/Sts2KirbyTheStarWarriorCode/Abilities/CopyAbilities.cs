@@ -74,9 +74,54 @@ public static class CopyAbilities
             [AbilitySlot.OtherPower] = "SHIONTHEBRUISER-SHION_BERSERK_CHARGE",
         },
     };
-    public static readonly CopyAbility SillyPaint = new("SILLY_PAINT", Paint, "SHIONTHEBRUISER-SLAL_THE_ENDLESS");
-    public static readonly CopyAbility BloodNinja = new("BLOOD_NINJA", Ninja, "SHIONTHEBRUISER-SEELS_THE_RECKLESS");
-    public static readonly CopyAbility SpireUfo = new("SPIRE_UFO", Ufo, "SHIONTHEBRUISER-FRY_THE_COMMANDER");
+    public static readonly CopyAbility SillyPaint = new("SILLY_PAINT", Paint, "SHIONTHEBRUISER-SLAL_THE_ENDLESS")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "SHIONTHEBRUISER-SLAL_DICE_SHOTGUN",
+            [AbilitySlot.Defend] = "SHIONTHEBRUISER-SLAL_SLIME_IT_OFF",
+            [AbilitySlot.Inhale] = "SHIONTHEBRUISER-SLAL_FUNNY_GAG",
+            [AbilitySlot.HypernovaInhale] = "SHIONTHEBRUISER-SLAL_ANVIL_GAG",
+            [AbilitySlot.AbilityAttack] = "SHIONTHEBRUISER-SLAL_PINBALL_MOVE",
+            [AbilitySlot.AbilitySkill] = "SHIONTHEBRUISER-SLAL_REVERSE_BEAM",
+            [AbilitySlot.AbilityPower] = "SHIONTHEBRUISER-SLAL_FRIDGE_FORM",
+            [AbilitySlot.OtherAttack] = "SHIONTHEBRUISER-SLAL_BACK_SLAP",
+            [AbilitySlot.OtherSkill] = "SHIONTHEBRUISER-SLAL_TURN_THE_TABLES",
+            [AbilitySlot.OtherPower] = "SHIONTHEBRUISER-SLAL_PIRATE_PARROT_FORM",
+        },
+    };
+    public static readonly CopyAbility BloodNinja = new("BLOOD_NINJA", Ninja, "SHIONTHEBRUISER-SEELS_THE_RECKLESS")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "SHIONTHEBRUISER-SEELS_BLOOD_PUNCH",
+            [AbilitySlot.Defend] = "SHIONTHEBRUISER-SEELS_PARRY_ATTEMPT",
+            [AbilitySlot.Inhale] = "SHIONTHEBRUISER-SEELS_BYPASS",
+            [AbilitySlot.HypernovaInhale] = "SHIONTHEBRUISER-SEELS_FINAL_RUSH",
+            [AbilitySlot.AbilityAttack] = "SHIONTHEBRUISER-SEELS_HIGH_REWARD",
+            [AbilitySlot.AbilitySkill] = "SHIONTHEBRUISER-SEELS_BLOOD_BATH",
+            [AbilitySlot.AbilityPower] = "SHIONTHEBRUISER-SEELS_JOKE_AND_RUN",
+            [AbilitySlot.OtherAttack] = "SHIONTHEBRUISER-SEELS_VIOLENT_RUSH",
+            [AbilitySlot.OtherSkill] = "SHIONTHEBRUISER-SEELS_WINK",
+            [AbilitySlot.OtherPower] = "SHIONTHEBRUISER-SEELS_LAUGH_IT_OFF",
+        },
+    };
+    public static readonly CopyAbility SpireUfo = new("SPIRE_UFO", Ufo, "SHIONTHEBRUISER-FRY_THE_COMMANDER")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "SHIONTHEBRUISER-FRY_SALT_THE_EARTH",
+            [AbilitySlot.Defend] = "SHIONTHEBRUISER-FRY_PRAETORIAN_GUARD",
+            [AbilitySlot.Inhale] = "SHIONTHEBRUISER-FRY_RUIN_WALK",
+            [AbilitySlot.HypernovaInhale] = "SHIONTHEBRUISER-FRY_APOCALYPSE_STROLL",
+            [AbilitySlot.AbilityAttack] = "SHIONTHEBRUISER-FRY_INDY_PLOY",
+            [AbilitySlot.AbilitySkill] = "SHIONTHEBRUISER-FRY_ATTACK_PATTERN_ALPHA",
+            [AbilitySlot.AbilityPower] = "SHIONTHEBRUISER-FRY_IMPROVISED_ARMOUR",
+            [AbilitySlot.OtherAttack] = "SHIONTHEBRUISER-FRY_JUST_IN_TIME",
+            [AbilitySlot.OtherSkill] = "SHIONTHEBRUISER-FRY_FAKE_TEXTING",
+            [AbilitySlot.OtherPower] = "SHIONTHEBRUISER-FRY_BLATANT_LIES",
+        },
+    };
     public static readonly CopyAbility AzurePlasma = new("AZURE_PLASMA", Plasma, CopenGunvoltId)
     {
         Cards =
@@ -137,6 +182,9 @@ public static class CopyAbilities
 
     /// <summary>Every named ability (not the automatic ones).</summary>
     public static IEnumerable<CopyAbility> All => ById.Values;
+
+    /// <summary>The ones Kirby can get in this game: not those of characters whose mod isn't there.</summary>
+    public static IEnumerable<CopyAbility> Obtainable => All.Where(a => a.CharacterId == null || a.Character != null);
 
     /// <summary>Copen and Gunvolt have two: see <see cref="From(Player)"/>.</summary>
     private static readonly Dictionary<string, CopyAbility> ByCharacter = ById.Values

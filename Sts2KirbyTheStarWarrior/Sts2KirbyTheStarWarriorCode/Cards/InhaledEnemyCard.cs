@@ -9,7 +9,7 @@ namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>
 /// Swallow, Star Bullet and their stronger versions: made by <see cref="InhaleCmd"/> for the enemies it inhaled, which
-/// they free. Exhausted as soon as those enemies are all free (<see cref="InhaledPower.Free"/>).
+/// they free. Also an ally: Copy Buddy and Buddy Bullet. Exhausted as soon as those enemies are all free (<see cref="InhaledPower.Free"/>).
 /// </summary>
 public abstract class InhaledEnemyCard(CardType type) :
     Sts2KirbyTheStarWarriorCard(0, type, CardRarity.Token, TargetType.Self)

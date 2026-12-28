@@ -57,7 +57,7 @@ public static class OuchCounter
             root.Visible = hasAbility || player.IsKirby();
             if (!root.Visible) return;
             var ouch = player.Creature.GetPowerAmount<OuchPower>();
-            label.Text = $"{ouch}/{CopyAbilityState.MaxOuch}";
+            label.Text = $"{ouch}/{CopyAbilityState.MaxOuch(player)}";
             label.AddThemeColorOverride("font_color", ouch > 0 ? Hurt : Empty);
             root.Modulate = new Color(1f, 1f, 1f, hasAbility ? 1f : 0.5f);
         });

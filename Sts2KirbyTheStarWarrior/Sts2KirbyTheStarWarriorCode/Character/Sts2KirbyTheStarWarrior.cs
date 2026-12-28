@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Relics;
+using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Visuals;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Character;
 
@@ -20,7 +21,7 @@ public class Sts2KirbyTheStarWarrior : PlaceholderCharacterModel
     /// <summary>Behind text and lines in <see cref="Color"/>.</summary>
     public static readonly Color OutlineColor = new("5c1038");
 
-    /// <summary>What has no art of Kirby's own yet (hands, sounds, card trail, transition): the pinkest character's.</summary>
+    /// <summary>What has no art of Kirby's own yet (hands, sounds, card trail): the pinkest character's.</summary>
     public override string PlaceholderID => "necrobinder";
 
     public override Color NameColor => Color;
@@ -59,6 +60,8 @@ public class Sts2KirbyTheStarWarrior : PlaceholderCharacterModel
     public override string CustomRestSiteAnimPath => ScenePath("kirby_rest");
     public override string CustomEnergyCounterPath => ScenePath("kirby_energy");
     public override string CustomCharacterSelectBg => ScenePath("char_select_bg_kirby");
+
+    public override string CustomCharacterSelectTransitionPath => VacuumTransition.MaterialPath;
 
     private static string ScenePath(string name) => $"{MainFile.ResPath}/scenes/{name}.tscn";
 

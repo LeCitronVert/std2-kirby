@@ -1,5 +1,6 @@
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -46,7 +47,26 @@ public class CopyAbilityPower : Sts2KirbyTheStarWarriorPower
         ValueProp props, Creature? dealer, CardModel? cardSource)
     {
         if (target != Owner || Owner.IsDead || result.UnblockedDamage <= 0 || !props.IsPoweredAttack()) return;
-        await PowerCmd.Apply<OuchPower>(choiceContext, Owner, 1, null, null);
+        await CopyAbilityCmd.GainOuch(choiceContext, Owner);
+    }
+
+    /// <summary>Blood Ninja: 1 Blood for each hit that deals unblocked damage.</summary>
+    public override async Task AfterDamageGiven(PlayerChoiceContext choiceContext, Creature? dealer, DamageResult result,
+        ValueProp props, Creature target, CardModel? cardSource)
+    {
+        if (dealer != Owner || target.Side == Owner.Side || result.UnblockedDamage <= 0) return;
+        if (Owner.Player is { } player && AbilityGauges.Has(player, CopyAbilities.BloodNinja))
+            await ShionInterop.GainBlood(choiceContext, Owner, 1, null);
+    }
+
+    /// <summary>Spire U.F.O.: 1 Star for each card still in his hand.</summary>
+    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
+        IEnumerable<Creature> participants)
+    {
+        if (!participants.Contains(Owner) || Owner.Player is not { } player) return;
+        if (!AbilityGauges.Has(player, CopyAbilities.SpireUfo)) return;
+        var cards = PileType.Hand.GetPile(player).Cards.Count;
+        if (cards > 0) await PlayerCmd.GainStars(cards, player);
     }
 
     /// <summary>In multiplayer Kirby can be knocked out and come back: he keeps them.</summary>
@@ -63,6 +83,7 @@ public class CopyAbilityPower : Sts2KirbyTheStarWarriorPower
         await PowerCmd.Remove<OuchPower>(oldOwner);
         await AbilityCards.ChangeBack(player);
         await AbilityGauges.Update(player);
+        await CopyAbilityCmd.AfterLost(oldOwner);
     }
 
     /// <summary>The start of the fight, once the other mods have reset their gauges for it.</summary>

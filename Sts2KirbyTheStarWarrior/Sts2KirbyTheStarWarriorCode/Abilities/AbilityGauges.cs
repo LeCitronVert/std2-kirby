@@ -15,11 +15,14 @@ namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 /// <item>Cyborg Metal: Kudos, up to 300 (<see cref="KudosGauge"/>).</item>
 /// <item>Dragon Sword: a Shapeshift Gauge of 50% (<see cref="DragonGaugePatches"/>) and Midgardsormr. Also Midgardsormr
 /// Zero with a Hypernova Inhale.</item>
+/// <item>Silly Paint: the cards he has when he gets it gain Novel.</item>
+/// <item>Spire U.F.O.: 3 Stars when he gets it, and more each turn (<see cref="CopyAbilityPower"/>).</item>
 /// </list>
 /// </summary>
 public static class AbilityGauges
 {
     private const int FullEp = 100;
+    private const int SpireUfoStars = 3;
 
     private static readonly SpireField<PlayerCombatState, HashSet<CopyAbility>> Given = new(() => []);
 
@@ -35,14 +38,27 @@ public static class AbilityGauges
     {
         if (player.PlayerCombatState is not { } combat) return;
         var given = Given[combat]!;
-        foreach (var ability in new[] { CopyAbilities.AzurePlasma, CopyAbilities.CyborgMetal, CopyAbilities.DragonSword })
+        foreach (var ability in new[]
+                 {
+                     CopyAbilities.AzurePlasma, CopyAbilities.CyborgMetal, CopyAbilities.DragonSword, CopyAbilities.SillyPaint,
+                     CopyAbilities.SpireUfo,
+                 })
         {
+            var isOnlyGivenOnce = ability == CopyAbilities.SillyPaint || ability == CopyAbilities.SpireUfo;
+            // Getting off Wheelie Rider isn't getting the ability again
+            if (isOnlyGivenOnce && CopyAbilityState.IsRiding(player)) continue;
             var has = Has(player, ability);
             if (has == given.Contains(ability)) continue;
             if (has) given.Add(ability);
             else given.Remove(ability);
 
-            if (ability == CopyAbilities.AzurePlasma) await (has ? FillEp(player) : RemovePower(player, "STSGUNVOLTCOPEN-SEPTIMAL_GIFT_POWER"));
+            if (isOnlyGivenOnce)
+            {
+                if (!has) continue; // The Novel and the Stars he got stay
+                if (ability == CopyAbilities.SillyPaint) await MakeCardsNovel(player, combat);
+                else await PlayerCmd.GainStars(SpireUfoStars, player);
+            }
+            else if (ability == CopyAbilities.AzurePlasma) await (has ? FillEp(player) : RemovePower(player, "STSGUNVOLTCOPEN-SEPTIMAL_GIFT_POWER"));
             else if (ability == CopyAbilities.DragonSword) await (has ? AddDragons(player, combat) : RemoveDragons(player, combat));
             else if (has) KudosGauge.Open(player);
             else KudosGauge.Close(player);
@@ -56,6 +72,13 @@ public static class AbilityGauges
 
     public static bool IsLostWith(Player player, PowerModel power) =>
         power.Id.Entry == "STSGUNVOLTCOPEN-OVERHEAT_POWER" && Has(player, CopyAbilities.AzurePlasma);
+
+    private static async Task MakeCardsNovel(Player player, PlayerCombatState combat)
+    {
+        if (CopyAbility.FindCard("SHIONTHEBRUISER-SLAL_FUNNY_GAG") == null) return;
+        await ShionInterop.EnsureCreatureHasNovelTracker(player.Creature);
+        foreach (var card in combat.AllCards.ToList()) ShionInterop.AddNovel(card);
+    }
 
     private static async Task FillEp(Player player)
     {

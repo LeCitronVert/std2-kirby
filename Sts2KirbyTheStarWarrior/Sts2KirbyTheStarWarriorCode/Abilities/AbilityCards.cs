@@ -23,6 +23,9 @@ public static class AbilityCards
     /// <summary>On a changed card: its upgrades that only come from the ability (<see cref="CopyAbility.ExtraUpgrades"/>).</summary>
     private static readonly SpireField<CardModel, int> ExtraUpgrades = new(() => 0);
 
+    /// <summary>On a card that Friend of Darkness made.</summary>
+    private static readonly SpireField<CardModel, bool> IsRandomised = new(() => false);
+
     /// <summary>The <see cref="WaitingAbilityCard"/>s that are out of the fight until Kirby gets an ability.</summary>
     private static readonly SpireField<PlayerCombatState, List<CardModel>> Waiting = new(() => []);
 
@@ -75,6 +78,26 @@ public static class AbilityCards
         foreach (var (card, pile) in arrivals)
             await CardPileCmd.AddGeneratedCardToCombat(card, pile, player, CardPilePosition.Random);
         await AbilityGauges.Update(player);
+    }
+
+    /// <summary>Whether a Copy Ability made that card out of one of his.</summary>
+    public static bool IsFromAbility(CardModel card) => Original[card] != null || IsRandomised[card];
+
+    /// <summary>Friend of Darkness: changes the card, for the rest of the fight, into one of a random ability's, enchanted. Keeps its upgrades.</summary>
+    public static async Task Randomise(CardModel card)
+    {
+        var player = card.Owner;
+        var rng = player.RunState.Rng.CombatCardGeneration; // Shared: same card for every player
+        if (rng.NextItem(CopyAbilities.Obtainable) is not { } ability) return;
+        var options = ability.AllCards().Where(c => c.Id != card.Id).ToList();
+        if (options.Count == 0) options = ability.RandomCards(player).Where(c => c.Id != card.Id).ToList();
+        if (rng.NextItem(options) is not { } canonical) return;
+
+        var replacement = card.CardScope!.CreateCard(canonical, player);
+        UpgradeTo(replacement, OwnLevel(card));
+        RandomEnchantment.Apply(replacement, player);
+        IsRandomised[replacement] = true;
+        await CardCmd.Transform([new CardTransformation(card, replacement)], null, CardPreviewStyle.None);
     }
 
     /// <summary>Whether one of his cards in this fight was that kind of Ability card before the ability changed it.</summary>

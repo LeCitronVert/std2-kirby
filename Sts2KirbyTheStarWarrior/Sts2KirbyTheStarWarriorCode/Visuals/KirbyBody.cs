@@ -3,12 +3,13 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Extensions;
+using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Friends;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Visuals;
 
 /// <summary>
-/// Kirby's sprites in a fight: the ones of the ability he has, puffed up with an enemy in his mouth. Visual only, polled,
+/// Kirby's sprites in a fight: the ones of the ability he has, puffed up with an enemy or an ally in his mouth. Visual only, polled,
 /// so that it's right however the ability or the enemy went away.
 /// </summary>
 public static class KirbyBody
@@ -17,6 +18,8 @@ public static class KirbyBody
 
     public static void Attach(NCreature node)
     {
+        if (node.Entity.Monster is FriendKirby friend && node.Body is AnimatedSprite2D friendSprite)
+            FriendColors.Dress(friendSprite, friend);
         if (node.Entity.Player is not { } player || !player.IsKirby() || node.Body is not AnimatedSprite2D sprite) return;
 
         var shownPath = PlainPath;
@@ -50,5 +53,5 @@ public static class KirbyBody
     }
 
     private static bool HasMouthFull(Creature kirby) =>
-        kirby.CombatState?.Enemies.Any(e => e.GetPower<InhaledPower>()?.Applier == kirby) == true;
+        kirby.CombatState?.Creatures.Any(e => e.GetPower<InhaledPower>()?.Applier == kirby) == true;
 }

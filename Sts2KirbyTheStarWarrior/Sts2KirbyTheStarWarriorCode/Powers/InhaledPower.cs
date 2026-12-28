@@ -11,7 +11,8 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Visuals;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 
 /// <summary>
-/// On an enemy in Kirby's mouth (the applier): it can't be targeted or hit. Freed by Swallow or Star Bullet, or at the
+/// On an enemy in Kirby's mouth (the applier): it can't be targeted or hit. Or on an ally (Hey, Buddy!), who can still play
+/// cards. Freed by Swallow, Star Bullet and the like, or at the
 /// end of Kirby's turn (before it acts, and before Team Attack). Neither buff nor debuff, so that Artifact doesn't stop Inhale.
 /// </summary>
 public class InhaledPower : Sts2KirbyTheStarWarriorPower
@@ -19,7 +20,8 @@ public class InhaledPower : Sts2KirbyTheStarWarriorPower
     public override PowerType Type => PowerType.None;
     public override PowerStackType StackType => PowerStackType.Single;
 
-    public override bool ShouldAllowHitting(Creature creature) => creature != Owner;
+    /// <summary>A player stays hittable: the game doesn't give powers to who isn't, and that would waste their own cards.</summary>
+    public override bool ShouldAllowHitting(Creature creature) => creature != Owner || Owner.IsPlayer;
 
     public override Task AfterApplied(Creature? applier, CardModel? cardSource)
     {

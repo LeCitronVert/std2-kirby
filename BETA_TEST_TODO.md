@@ -46,7 +46,7 @@ It compiles (0 errors, 0 warnings, every localization key present). First in-gam
 - [ ] **Swallow**: he gulps, the enemy comes back to its exact place and size, then he changes body. **Star Bullet** and the end of the turn: he spits it out.
 - [ ] Inhaling again right after freeing, dying with an enemy in his mouth, and fast mode: the enemy always comes back.
 - [ ] Every ability changes Kirby's body, with its own idle, attack, skill, hit and death; back to pink when it's lost. Still there at the start of the next fight.
-- [ ] Character abilities are recoloured (Demon Sword red, Poison Ninja green...). Characters from unknown mods: Copy's body.
+- [ ] Character abilities are recoloured (Demon Sword red, Poison Ninja lime green...) with the palettes of the Super Star Ultra sheet: hats keep their colours, feet match. Error Beam can be told apart from Beam. Characters from unknown mods: Copy's body.
 - [ ] Multiplayer: the other players see all of it. Kirby gets up when revived.
 - [ ] Kirby at the shop and rest site, pink energy counter, Kirby's face as map marker.
 - [ ] Pink everywhere: card frames, energy icons and outlines, map drawing, multiplayer targeting line, dialogue, speech bubble, card trail.
@@ -93,12 +93,111 @@ It compiles (0 errors, 0 warnings, every localization key present). First in-gam
 - [ ] Azure Plasma: Hypernova Inhale becomes Lock-On Flashfield Lv.5 (Lv.6 if upgraded). Losing the ability gives back a Hypernova Inhale with its own upgrades only.
 - [ ] Cyborg Metal: the Kudos display shows, capped at 300, from the first turn of the next fights too. Gone with the ability.
 - [ ] Dragon Sword: 50% gauge with Midgardsormr, plus Midgardsormr Zero with a Hypernova Inhale. Shapeshift, revert, and lose the ability while shapeshifted.
+- [ ] Dragon Sword: Dark Dementia then an Attack reveals the enemy's Overdrive Gauge and drains it. Then Break, and the gauge coming back.
+- [ ] Another character with Gauge Shredder (e.g. Dark Dementia from another source) reveals the gauge too; without any, they don't.
 - [ ] Dragon Sword with a Dragon in the deck: both can be chosen, and the gauge isn't smaller than before.
 - [ ] Other characters' abilities: Ability Attack / Skill / Power and the other slots always give the same card in every fight.
 - [ ] Without the other mods: these abilities still work, with random cards and no gauge.
 - [ ] Multiplayer: no desync with each of the four abilities, shapeshifting included.
 
+## 7. BeAm AtTaCk, death jingle, new replacements, 2026-12-28
+
+- [ ] **Deploy to game** again: there are new sounds, a video and a 3D model in the `.pck`.
+- [ ] **BeAm AtTaCk**: 40 to all enemies, 80 outside of Elite and Boss fights, 80 to Minions within them. Its sound plays. The number shown on each target is right.
+- [ ] Its art changes after the 1st and the 2nd use, on every copy in the deck; another player's copies don't change.
+- [ ] **BeAm AtTaCk** fires Hyperbeam's beam from Kirby, who waves, and each enemy is hit as it reaches them. Only the card's own sound plays, not the Defect's; Hyperbeam itself still has its sound.
+- [ ] 3rd use: the beam plays fully (without damage), fade to black, the video with its sound, then the fight is back: a few cubes are thrown at Kirby one by one, then all of them. They bounce off him, the floor and each other, and he flinches. Then he dies, with the cubes still moving. The fight's music comes back.
+- [ ] Each cube bounce makes the game's blunt hit sound, louder for faster ones. Not too loud when they all fall at once.
+- [ ] Volume of the card's sound, the video and the jingle, next to the game's own sounds.
+- [ ] Same with a revive (Lizard Tail or similar): he survives, and the card still deals its damage.
+- [ ] Dying to it: the cubes, then his fall and the game over screen, in that order.
+- [ ] That game over screen says "Kirby was gotten, this time." In multiplayer, only for the player it killed; dying to an enemy after being revived shows the usual text.
+- [ ] The count is still there in the next fight and after Save & Quit. It drops by 1 at the start of each Elite and Boss fight, and after 8 fights in a row without using it (6 with an upgraded copy in the deck, which also takes 1 off at the end of Elite and Boss fights).
+- [ ] Multiplayer: two Kirbys have separate counts. Everyone sees the sequence, nobody desyncs.
+- [ ] **Ouchie Ouch!**: the counter shows "n/5" (6 if upgraded), and the ability is lost at that number. Two copies add up.
+- [ ] Ending a fight above 2 Ouch! with it: the next fight starts at 2, not at a lost ability.
+- [ ] **Tough Guard**: 4 (5) Block, +3 (4) per Ouch!; the number shown in combat is right.
+- [ ] Kirby's death jingle plays when he dies, in place of the game over sound. In multiplayer, everyone hears it.
+- [ ] The game's log has no interop error about `ShionTheBruiser` at startup.
+- [ ] Silly Paint, Blood Ninja and Spire U.F.O. (`ability SILLY_PAINT`...): the ten slots become the sheet's cards, in the fight and in the preview.
+- [ ] Silly Paint: the cards of the fight get Novel, and it works for Kirby. Blood Ninja: 1 Blood per unblocked hit. Spire U.F.O.: 3 Stars, then 1 per card left in hand at the end of the turn.
+
+## 8. Start-of-run transition, 2026-12-28
+
+- [ ] Starting a run as Kirby: the screen, menus included, is sucked out to the left, harder and harder. All black, then Kirby's outline and face appear, he waves, and runs off to the right. Then the run starts as usual.
+- [ ] Same when continuing a run from the main menu, and with a random character that ends up being Kirby. Not with other characters.
+- [ ] In a window that isn't 16:9 too. With the Instant speed, there's no transition.
+- [ ] Multiplayer: only for the player who is Kirby; the run starts normally for everyone.
+
+## 9. New cards and potions, 2026-12-28
+
+Needs a Deploy to game: the new images are in the .pck. None of this has been run in the game yet.
+
+- [ ] **Air Bullet** (all sources): hits the frontmost enemy that isn't inhaled, moves on to the next one when it dies, ends up in the Exhaust Pile. Air Drop and Big Lungs boost it.
+- [ ] **Mint Leaf**: plays 1 (2) at the start of each turn. **Back at Ya!**: 1 (+) next turn per hit of an attack, blocked ones too. **Float**: Block, then 1 next turn. **Fury Bullet**: 1 (+) per Ouch!. **Balloon Bullet**: 1 (+) per living enemy, inhaled ones too.
+- [ ] **Mega Air Bullet**: 1 (+) with a random enchantment per Attack played; none from an Air Bullet. An upgraded and a normal one together give one of each.
+- [ ] **Big Exhale**: plays every Air Bullet of the Exhaust Pile, upgraded if it is. The count on the card is right.
+- [ ] **Spit Take, Star Spit, Star Barrage, Recoil, Payback, Tackle**: numbers and previews. Recoil's Block is the unblocked damage only. Tackle changes with a Copy Ability.
+- [ ] **Mouthful**: energy and card only if something was inhaled this turn; it glows then.
+- [ ] **Star Rod**: 3 different debuffs per unblocked Spitting hit; playing a second one makes it 2 of each.
+- [ ] **Guard**: the next Ouch! isn't gained; gone after the enemies' turn. **A ... Little... Nap...**: half damage, 2 Ouch! per hit. With Wheelie Rider's Ouch! too.
+- [ ] **Ability Star**: greyed out without a Copy Ability. **Return to Sender**: asks only with a Copy Ability and a surviving target; skipping keeps it.
+- [ ] **Easy Come, Easy Go**: on losing it at the maximum Ouch!, Normal Beam, Ability Star, Return to Sender, Call Friend!, Friend of Darkness. Not on Swallow, Bubble Stash.
+- [ ] **Bubble Stash**: bank, then take out, then swap; the Ouch! follows. Shown on the card. Kept in the next fights and after Save & Quit. Greyed out on Wheelie Rider, or with nothing to bank or take out. With Power Combo.
+- [ ] **Super Abilities**: only the cards changed by a Copy Ability (or Friend of Darkness) are played again.
+- [ ] **Friend of Darkness**: the ability goes; every card drawn becomes an ability's card with an enchantment and keeps its upgrades. Swallow, Mix and the potions give no ability. All back to normal in the next fight, without an ability.
+- [ ] **Call Friend!**: another Kirby in front, dressed as the ability, in a colour nobody has, facing right, with Kirby's current and maximum HP. He takes attack damage left after Block (what's too much for him goes through), and plays a card of the ability after each of yours. Two friends at once don't make each other play.
+- [ ] **Call Friend!**: out of the next 5 (3) fights, with the count on the deck's card; after Save & Quit too.
+- [ ] **Shop**: 3 Ability Stars on a second row, 2 of enemies' abilities and 1 of a character's; nothing overlaps; buying them, controller navigation, The Courier's refill. Other characters' shops are unchanged.
+- [ ] **Ability Stars, Mix Ability Star, Copy Ability Essence**: in a fight and outside of one, with and without Ouch!, and on Wheelie Rider. The choice screens open outside of fights too.
+- [ ] Multiplayer, **Hey, Buddy!**: the player flies into Kirby's mouth and he puffs up; they can still play cards, Powers included. Back at the end of the turn, or with **Copy Buddy** (their character's ability, 10 (15) Block each) or **Buddy Bullet** (3 (5) damage to the first enemy, 1 more to each next one). Two Kirbys on the same player; the inhaled player dying.
+- [ ] Multiplayer: random enchantments, debuffs, friend's cards and Friend of Darkness's cards are the same for everyone; the friend's place and colour.
+
 ## Decisions I made
+
+### New cards and potions, 2026-12-28
+
+- Bubble Stash keeps the banked ability between fights and gives no card reward for it. What's banked can be taken out without having an ability, and an ability can be banked with nothing to take out. A banked Ouch! count above the current limit is lowered to 1 under the maximum.
+- Mega Air Bullet ignores Air Bullets. Attacks that a friend plays count, as they are yours.
+- Friend of Darkness discards the current ability, and blocks new ones until the end of the fight. Every card drawn is changed each time, statuses and curses too.
+- Random enchantments (`Abilities/RandomEnchantment.cs`): the game's own list for Blitz mode's shops: Sharp 2, Nimble 3, Adroit 3, Steady 1, Swift 2, Vigorous 5. The others do nothing in a fight or need special cards.
+- Back at Ya! counts each hit, not each attack.
+- A ... Little... Nap... and Guard last until the end of the enemies' turn. Two Naps: 25% damage and 4 times the Ouch!. Guard prevents a doubled Ouch! entirely.
+- Easy Come, Easy Go also counts getting off Wheelie Rider. Replacing or banking an ability doesn't.
+- Call Friend! needs a Copy Ability. The friend's cards aren't upgraded, cost nothing, are really played by Kirby (his Strength...), and leave the fight afterwards. The fights it sits out are counted from the next one.
+- Friends' colours: the 8 palettes of the sprite sheet. Abilities drawn in their own colours (Metal, Stone, Ghost, Mirror) and characters' abilities without a palette look the same on every Kirby.
+- Ability Stars cost the same as a Common potion, are never rolled elsewhere, and use the ability's icon. The shop doesn't offer the ability he has. The Courier replaces one with another of the same kind.
+- Mix Ability Star never offers characters' abilities, like Mix. Copy Ability Essence lists everything, except characters whose mod isn't there.
+- An inhaled player can still be hit and targeted, unlike an enemy: the game gives no powers to who can't be hit, so their own Power cards would do nothing. Kirby can't use Hey, Buddy! from another Kirby's mouth.
+- Copy Buddy on another Kirby gives only the Block, as their icon shows. Hey, Buddy! doesn't count as inhaling an enemy for Mouthful.
+- Sheet's "Super Abilites" and "Ballon Bullet" are spelled "Super Abilities" and "Balloon Bullet" in the game.
+
+### Start-of-run transition, 2026-12-28
+
+- It lasts about 3.5 s, instead of the game's 0.8 s. The times are at the top of `Visuals/VacuumTransition.cs`.
+- The waving arm is drawn by `tools/build_assets.py`: the sheet only has one frame of him with an arm up. The sound is still the Necrobinder's.
+
+### BeAm AtTaCk, death jingle, new replacements, 2026-12-28
+
+- In the sheet's note, "8 (6)" and "(and end)" are read as normal (upgraded). "Upgraded" means at least one upgraded copy in the deck.
+- The fatal use fires the beam, but kills before dealing damage: enemies only take it if Kirby is revived. It's a normal death, so revives work.
+- A card played twice by an effect counts as one use.
+- The sequence can't be skipped (about 20 s), and every player sees it.
+- Novel and the 3 Stars are given again at each fight's start, but not when getting off Wheelie Rider.
+- Ouch! carried over to the next fight is capped at 1 below the normal maximum.
+- The texts about losing the ability now say "At the maximum Ouch! (normally 3)".
+- "Kirby was gotten, this time." replaces the line about what killed him, not the banner or the first random quote. The run history still shows the encounter's line.
+- "Call Helper!" isn't made: the sheet only has its name.
+- The cubes have their own small physics (`Visuals/CubeArena.cs`): the game turns Godot's off.
+- At most one bounce sound every 45 ms: there are hundreds of bounces.
+- Media are converted and made louder by `tools/build_media.py` (needs ffmpeg).
+
+### Kirby's palettes, 2026-12-28
+
+- Ten character abilities use the palettes at the bottom of the main Kirby sheet: Fire (Demon Sword), Plasma (Poison Ninja), Beam (Foolish Cupid, Blood Ninja, Dragon Sword), Player 2 (Error Beam), Ninja (Dragon Fighter, Bone Suplex), Ice (Silly Paint, Azure Plasma).
+- Starry U.F.O. (orange), Spire U.F.O. and Cyborg Metal (gray) keep their generated colours: the sheet has no close palette.
+- The rings around the ability icons keep their colours.
+- To change one: `VARIANT_PALETTES` in `tools/build_assets.py`, then run it again.
 
 ### Characters' replacements and gauges, 2026-12-27
 
@@ -109,6 +208,7 @@ It compiles (0 errors, 0 warnings, every localization key present). First in-gam
 - Azure Plasma's EP are the other mod's Septimal Gift: they also absorb unblocked damage, don't come back over time, and their text says they're from an ally. The arc only starts to empty under 50. Full again at each fight.
 - ⚠️ Dragon Sword's energy starts empty and fills like for other characters in the Euden mod (1% per hit dealt or taken, 5% per death). It's kept between fights.
 - Midgardsormr is always added, on top of the deck's Dragons. A whole gauge of his own (relic or Dragon in the deck) isn't reduced to 50%.
+- Any character's Gauge Shredder now reveals the enemies' Overdrive Gauges (changed in the Euden mod, which has to be rebuilt). They keep that mod's hidden drain bonus on top.
 - Losing Dragon Sword ends the shapeshift, unless there's a Dragon in the deck.
 - With Power Combo, Overheating loses both abilities if one is Azure Plasma, like Ouch! does.
 - A card that was being played when the ability was lost now changes back right after (all abilities).

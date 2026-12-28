@@ -6,6 +6,7 @@
 import argparse
 import colorsys
 import json
+import math
 from itertools import groupby
 from pathlib import Path
 
@@ -16,12 +17,18 @@ OUT = Path(__file__).resolve().parent.parent / "Sts2KirbyTheStarWarrior" / "imag
 # Art file name -> card ID (without the mod prefix)
 CARDS = {
     "strike": "strike_kirby", "defend": "defend_kirby", "inhale": "inhale",
+    "bEaM_AtTaCk_0": "beam_attack", "bEaM_AtTaCk_1": "beam_attack_1", "bEaM_AtTaCk_2": "beam_attack_2",
+    "hover": "float",
 } | {name: name for name in (
     "slide_kick", "swallow", "star_bullet", "landia", "wheelie_rider", "final_cutter", "vulcan_jab", "smash_kick",
     "twinkle_star", "hammer_flip", "giant_swing", "ultra_giant_swing", "stone_smash", "air_drop", "smash_shield",
     "super_inhale", "mix", "blaster_bullet", "hypernova_inhale", "hyper_swallow", "hyper_bullet", "dodge", "dive_attack",
-    "smooch", "piggyback", "team_attack", "normal_beam", "power_combo",
+    "smooch", "piggyback", "team_attack", "normal_beam", "power_combo", "ouchie_ouch", "tough_guard",
     "ability_attack", "ability_skill", "ability_power",
+    "call_friend", "mint_leaf", "air_bullet", "mega_air_bullet", "friend_of_darkness", "back_at_ya", "fury_bullet",
+    "balloon_bullet", "a_little_nap", "super_abilities", "star_rod", "spit_take", "star_spit", "tackle", "guard",
+    "ability_star", "star_barrage", "payback", "recoil", "mouthful", "bubble_stash", "energy_drink",
+    "easy_come_easy_go", "big_lungs", "big_exhale", "hey_buddy", "copy_buddy", "buddy_bullet",
 )}
 
 # Super Star Ultra "General Rips": large icons (centre of the first one, then the pitch between them)
@@ -54,7 +61,7 @@ SPRITE_ICONS = {
 
 QUESTION_MARK = (".###.", "#...#", "....#", "..##.", "..#..", ".....", "..#..")  # Random ability
 
-# Character ability -> (base ability icon, Kirby palette colour, drawn as a ring)
+# Character ability -> (base ability icon, colour of the ring around it, and of Kirby without a VARIANT_PALETTES)
 VARIANTS = {
     "demon_sword": ("sword", "#e02020"), "poison_ninja": ("ninja", "#2fae3c"),
     "starry_ufo": ("ufo", "#ff8a1f"), "error_beam": ("beam", "#ffd92e"),
@@ -63,6 +70,26 @@ VARIANTS = {
     "blood_ninja": ("ninja", "#ffd92e"), "spire_ufo": ("ufo", "#cfd3d8"),
     "azure_plasma": ("plasma", "#1f9dff"), "cyborg_metal": ("metal", "#cfd3d8"),
     "dragon_sword": ("sword", "#ffd92e"),
+}
+
+# Super Star Ultra "Kirby": the palettes at the bottom, by position in the grid. Each has the same slots: six shades of
+# his body, his outline, then three shades of his feet.
+PALETTES = {
+    "normal": (0, 0), "player_2": (2, 0), "fire": (4, 0), "beam": (0, 1), "ice": (2, 1), "suplex": (4, 1),
+    "plasma": (2, 2), "ninja": (4, 2),
+}
+PALETTE_CORNER, PALETTE_PITCH = (51, (4508, 4544, 4579, 4615)), 75
+PALETTE_TOLERANCE = 12  # per channel: the sheets' rips round the colours differently
+HAT_SHADOW, HAT_SHADOW_SLOT = (232, 88, 136), 4  # the shade under some hats: in no palette, so it follows this body shade
+
+# The palette a base ability's own sheet is drawn with, when it isn't the normal one
+SHEET_PALETTES = {"beam": "beam", "fire": "fire", "ninja": "ninja", "plasma": "plasma", "suplex": "suplex"}
+
+# Character ability -> its palette. The others have no close one: they get shades of their colour in VARIANTS.
+VARIANT_PALETTES = {
+    "demon_sword": "fire", "poison_ninja": "plasma", "error_beam": "player_2", "bone_suplex": "ninja",
+    "foolish_cupid": "beam", "dragon_fighter": "ninja", "silly_paint": "ice", "blood_ninja": "beam",
+    "azure_plasma": "ice", "dragon_sword": "beam",
 }
 
 # Kirby's body, without an ability ("kirby") and with each one: the frames of each animation, as (left, top, right,
@@ -75,6 +102,18 @@ BODY_HEIGHT = 112  # of every frame, feet at the bottom: kirby_character, kirby_
 # Nightmare in Dream Land "Backgrounds": the top-left picture. "Intro": Kirby and his bindle, bottom right
 SELECT_BACKGROUND = (8, 8, 368, 168)
 SELECT_KIRBY = (318, 378, 402, 448)
+
+# The start-of-run transition (Visuals/VacuumTransition.cs): rectangles on plain Kirby's sheet. In the first one, he faces us with
+# an arm up. That arm is redrawn at each of these angles (0 is to the right, 90 is up) to make him wave
+WAVE = (339, 58, 363, 82)
+WAVE_ANGLES = (80, 55, 30)
+WAVE_SHOULDER, WAVE_ARM_LENGTH, WAVE_ARM_RADIUS = (17.5, 9), 7.5, 3.2
+WAVE_ARM_ROWS = 10  # Where the drawn arm is removed, from the top
+WAVE_MOUTH = (10, 11, 15, 16)
+RUN = [(161, 231, 191, 255), (196, 231, 219, 255), (224, 231, 245, 255), (250, 231, 272, 255),
+       (277, 231, 300, 255), (305, 231, 327, 255), (332, 231, 353, 255), (358, 231, 381, 255)]
+LINES_FRAME = (34, 26)  # Every frame, feet at the bottom center. VacuumTransition.cs relies on it
+LINES, CHEEKS = "#ffe1f0", "#ff5fae"
 
 PINK, DARK_PINK = "#d74894", "#5c1038"  # Sts2KirbyTheStarWarrior.Color, and its outline
 SCENES = OUT.parent / "scenes"
@@ -243,7 +282,31 @@ def recolor(image: Image.Image, main_color: tuple[int, int, int], target: str) -
     return out
 
 
-def body(sprites: Path, name: str) -> tuple[Image.Image, str, tuple[int, int, int]]:
+def palette(sprites: Path, name: str) -> list[tuple[int, int, int]]:
+    column, row = PALETTES[name]
+    sheet = find(sprites / "super_star_ultra", "Abilities - Kirby.png")
+    x, y = PALETTE_CORNER[0] + PALETTE_PITCH * column + 4, PALETTE_CORNER[1][row] + 4
+    slots = [(x + 8 * i, y) for i in range(2, 8)] + [(x + 8 * i, y + 8) for i in range(4)]
+    return [sheet.getpixel(slot)[:3] for slot in slots]
+
+
+def swap_palette(image: Image.Image, source: list[tuple[int, int, int]],
+                 target: list[tuple[int, int, int]]) -> Image.Image:
+    out = image.copy()
+    pixels = out.load()
+    for x in range(out.width):
+        for y in range(out.height):
+            *color, alpha = pixels[x, y]
+            if tuple(color) == HAT_SHADOW:
+                pixels[x, y] = (*target[HAT_SHADOW_SLOT], alpha)
+                continue
+            distances = [max(abs(a - b) for a, b in zip(color, slot)) for slot in source]
+            if alpha and min(distances) <= PALETTE_TOLERANCE:
+                pixels[x, y] = (*target[distances.index(min(distances))], alpha)
+    return out
+
+
+def body(sprites: Path, name: str, new_palette: str | None = None) -> tuple[Image.Image, str, tuple[int, int, int]]:
     """A body's sheet (an animation per row), the SpriteFrames resource that cuts it (file name left out), his colour."""
     colors = {}
     for owner in ("kirby", name):
@@ -252,6 +315,7 @@ def body(sprites: Path, name: str) -> tuple[Image.Image, str, tuple[int, int, in
         idle = body_frame(sheet, source["animations"]["idle"][0], source["background"])
         colors[owner] = ImageColor.getrgb(source["skin"]) if "skin" in source else skin(idle)
 
+    palettes = {p: palette(sprites, p) for p in PALETTES} if new_palette else {}
     rows = []
     for animation in BODIES["kirby"]["animations"]:
         owner = name if animation in BODIES[name]["animations"] else "kirby"
@@ -261,7 +325,10 @@ def body(sprites: Path, name: str) -> tuple[Image.Image, str, tuple[int, int, in
         for rect, same in groupby(source["animations"][animation]):
             sprite = body_frame(sheet, rect, source["background"])
             center = body_center(sprite, color)
-            if owner != name and not same_hue(color, colors[name]):
+            if new_palette:
+                drawn_with = SHEET_PALETTES.get(owner, "normal")
+                sprite = swap_palette(sprite, palettes[drawn_with], palettes[new_palette])
+            elif owner != name and not same_hue(color, colors[name]):
                 sprite = recolor(sprite, color, "#%02x%02x%02x" % colors[name])
             frames.append((sprite, center, len(list(same))))
         rows.append((animation, frames))
@@ -292,12 +359,24 @@ def save_bodies(sprites: Path) -> int:
     folder.mkdir(parents=True, exist_ok=True)
     for name in BODIES:
         sheet, frames, main_color = body(sprites, name)
-        looks = {name: sheet} | {variant: recolor(sheet, main_color, color)
-                                 for variant, (base, color) in VARIANTS.items() if base == name}
+        looks = {name: sheet} | {
+            variant: body(sprites, name, VARIANT_PALETTES[variant])[0] if variant in VARIANT_PALETTES
+            else recolor(sheet, main_color, color)
+            for variant, (base, color) in VARIANTS.items() if base == name}
         for look, image in looks.items():
             save(image, "sprites", f"{look}.png")
-            (folder / f"{look}.tres").write_text(frames % look)
+            drawn_with = VARIANT_PALETTES.get(look, SHEET_PALETTES.get(name, "normal"))
+            (folder / f"{look}.tres").write_text(
+                frames % look + f"metadata/palette = {list(PALETTES).index(drawn_with)}\n")
     return len(BODIES) + len(VARIANTS)
+
+
+def palettes_image(sprites: Path) -> Image.Image:
+    """The palettes, a row each, for the friends' colours (Friends/FriendColors.cs, shaders/kirby_palette.gdshader)."""
+    rows = [palette(sprites, name) for name in PALETTES]
+    image = Image.new("RGB", (len(rows[0]), len(rows)))
+    image.putdata([color for row in rows for color in row])
+    return image
 
 
 def select_kirby(sprites: Path) -> Image.Image:
@@ -319,6 +398,75 @@ def select_kirby(sprites: Path) -> Image.Image:
     for p in outside:
         pixels[p] = (0, 0, 0, 0)
     return image.crop(image.getbbox())
+
+
+def line_art(kirby: Image.Image, has_plain_eyes: bool = False) -> Image.Image:
+    """Only his outline and his face, in light colours: for a black background. Plain eyes: without their glint, clearer when he
+    runs."""
+    drawn = Image.new("RGBA", kirby.size)
+    for y in range(kirby.height):
+        is_face = y < kirby.height * 0.6
+        for x in range(kirby.width):
+            red, green, blue, alpha = kirby.getpixel((x, y))
+            if not alpha:
+                continue
+            if max(red, green, blue) < (40 if is_face else 110):  # Outline and eyes; also the edges of his feet, dark red
+                drawn.putpixel((x, y), ImageColor.getrgb(LINES) + (255,))
+            elif has_plain_eyes and is_face and min(red, green, blue) > 230:
+                drawn.putpixel((x, y), ImageColor.getrgb(LINES) + (255,))
+            elif is_face and red > 230 and green < 60 and x > kirby.width * 0.25:  # The feet are of the same colour
+                drawn.putpixel((x, y), ImageColor.getrgb(CHEEKS) + (255,))
+    return drawn
+
+
+def waving(kirby: Image.Image, angle: int) -> Image.Image:
+    """The line art of the frame where he faces us, with his arm up at that angle."""
+    width, height = LINES_FRAME
+    left, top = (width - kirby.width) // 2, height - kirby.height
+    inside = set()
+    for y in range(kirby.height):
+        row = [x for x in range(kirby.width) if kirby.getpixel((x, y))[3]]
+        # His left side has no arm in the way: the right one is its reflection
+        last = min(row[-1], kirby.width - 1 - row[0]) if y < WAVE_ARM_ROWS else row[-1]
+        inside |= {(x + left, y + top) for x in row if x <= last}
+    shoulder = (WAVE_SHOULDER[0] + left, WAVE_SHOULDER[1] + top)
+    reach = (math.cos(math.radians(angle)) * WAVE_ARM_LENGTH, -math.sin(math.radians(angle)) * WAVE_ARM_LENGTH)
+    for y in range(height):
+        for x in range(width):
+            along = ((x - shoulder[0]) * reach[0] + (y - shoulder[1]) * reach[1]) / WAVE_ARM_LENGTH ** 2
+            along = min(max(along, 0), 1)
+            if math.dist((x, y), (shoulder[0] + reach[0] * along, shoulder[1] + reach[1] * along)) <= WAVE_ARM_RADIUS:
+                inside.add((x, y))
+
+    drawn = Image.new("RGBA", LINES_FRAME)
+    lines = line_art(kirby)
+    # The arm's old outline goes, not the face nor what's under it
+    face = lines.crop((6, 3, kirby.width - 5, WAVE_ARM_ROWS))
+    drawn.alpha_composite(face, (left + 6, top + 3))
+    drawn.alpha_composite(lines.crop((0, WAVE_ARM_ROWS, kirby.width, kirby.height)), (left, top + WAVE_ARM_ROWS))
+    color = ImageColor.getrgb(LINES) + (255,)
+    for x, y in inside:
+        if any(near not in inside for near in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))):
+            drawn.putpixel((x, y), color)
+        elif y - top < WAVE_ARM_ROWS + 3 and x - left > kirby.width - 6:
+            drawn.putpixel((x, y), (0, 0, 0, 0))
+    for y in range(WAVE_MOUTH[1], WAVE_MOUTH[3]):
+        for x in range(WAVE_MOUTH[0], WAVE_MOUTH[2]):
+            if kirby.getpixel((x, y))[1] < 110:
+                drawn.putpixel((x + left, y + top), color)
+    return drawn
+
+
+def transition_frames(sprites: Path) -> Image.Image:
+    """One row: the wave, then the run."""
+    sheet = find(sprites / "super_star_ultra", "Abilities - Kirby.png")
+    background, (width, height) = BODIES["kirby"]["background"], LINES_FRAME
+    frames = [waving(body_frame(sheet, WAVE, background), angle) for angle in WAVE_ANGLES]
+    frames += [line_art(body_frame(sheet, rect, background), has_plain_eyes=True) for rect in RUN]
+    strip = Image.new("RGBA", (width * len(frames), height))
+    for i, frame in enumerate(frames):
+        strip.paste(frame, (i * width + (width - frame.width) // 2, height - frame.height))
+    return strip
 
 
 def orb(size: int) -> Image.Image:
@@ -371,7 +519,12 @@ def main() -> None:
     for size, name in ((24, "text_energy_kirby"), (74, "big_energy_kirby"), (128, "energy_counter_kirby")):
         save(orb(size), "charui", f"{name}.png")
 
+    potion_outline = Image.new("RGBA", (64, 64))
+    potion_outline.paste("#ffffff", (0, 0), disc(64))
+    save(potion_outline, "potions", "ability_star_outline.png")
+
     bodies = save_bodies(project / "sprites")
+    save(palettes_image(project / "sprites"), "sprites", "palettes.png")
 
     background = find(project / "sprites" / "nightmare_in_dream_land", "Backgrounds.png").crop(SELECT_BACKGROUND)
     kirby = select_kirby(project / "sprites")
@@ -379,6 +532,7 @@ def main() -> None:
     save(kirby, "charselect", "kirby.png")
     save(portrait(background, kirby, locked=False), "charui", "char_select_kirby.png")
     save(portrait(background, kirby, locked=True), "charui", "char_select_kirby_locked.png")
+    save(transition_frames(project / "sprites"), "transition", "kirby_lines.png")
     save(Image.open(project / "hud" / "ouch.png").convert("RGBA"), "ui", "ouch.png")
     print(f"{len(CARDS)} cards, {len(icons)} ability icons, {bodies} bodies and UI images written to {OUT}")
 

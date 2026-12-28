@@ -23,7 +23,7 @@ public class OuchPower : Sts2KirbyTheStarWarriorPower
     {
         if (power != this || Owner.Player is not { } player) return;
         if (!CopyAbilityState.IsRiding(player)) CopyAbilityState.Ouch[player] = Amount;
-        if (Amount >= CopyAbilityState.MaxOuch) await CopyAbilityCmd.Lose(player);
+        if (Amount >= CopyAbilityState.MaxOuch(player)) await CopyAbilityCmd.Lose(player);
     }
 
     public override Task AfterRemoved(Creature oldOwner)
