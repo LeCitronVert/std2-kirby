@@ -15,7 +15,22 @@ public static class CopyAbilities
     private const string CopenGunvoltId = "STSGUNVOLTCOPEN-COPEN_GUNVOLT";
 
     // ── Abilities given by enemies (Metal is only the base of Cyborg Metal) ──
-    public static readonly CopyAbility Animal = new("ANIMAL");
+    public static readonly CopyAbility Animal = new("ANIMAL")
+    {
+        Unchanged = [AbilitySlot.OtherAttack],
+        Cards =
+        {
+            [AbilitySlot.Strike] = "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRIKE",
+            [AbilitySlot.Defend] = "STS2KIRBYTHESTARWARRIOR-DIG",
+            [AbilitySlot.Inhale] = "STS2KIRBYTHESTARWARRIOR-DRILL_ATTACK",
+            [AbilitySlot.HypernovaInhale] = "STS2KIRBYTHESTARWARRIOR-HYPER_DRILL",
+            [AbilitySlot.AbilityAttack] = "STS2KIRBYTHESTARWARRIOR-SCRATCH",
+            [AbilitySlot.AbilitySkill] = "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRENGTH",
+            [AbilitySlot.AbilityPower] = "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRENGTH",
+            [AbilitySlot.OtherSkill] = "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRENGTH",
+            [AbilitySlot.OtherPower] = "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRENGTH",
+        },
+    };
     public static readonly CopyAbility Beam = new("BEAM");
     public static readonly CopyAbility Bomb = new("BOMB");
     public static readonly CopyAbility Cook = new("COOK");

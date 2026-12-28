@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=42 format=3]
+[gd_resource type="SpriteFrames" load_steps=47 format=3]
 
 [ext_resource type="Texture2D" path="res://Sts2KirbyTheStarWarrior/images/sprites/sleep.png" id="1"]
 
@@ -73,6 +73,26 @@ region = Rect2(168, 448, 42, 112)
 [sub_resource type="AtlasTexture" id="rest0"]
 atlas = ExtResource("1")
 region = Rect2(0, 560, 42, 112)
+
+[sub_resource type="AtlasTexture" id="rest1"]
+atlas = ExtResource("1")
+region = Rect2(42, 560, 42, 112)
+
+[sub_resource type="AtlasTexture" id="rest2"]
+atlas = ExtResource("1")
+region = Rect2(84, 560, 42, 112)
+
+[sub_resource type="AtlasTexture" id="rest3"]
+atlas = ExtResource("1")
+region = Rect2(126, 560, 42, 112)
+
+[sub_resource type="AtlasTexture" id="rest4"]
+atlas = ExtResource("1")
+region = Rect2(168, 560, 42, 112)
+
+[sub_resource type="AtlasTexture" id="rest5"]
+atlas = ExtResource("1")
+region = Rect2(210, 560, 42, 112)
 
 [sub_resource type="AtlasTexture" id="inhale0"]
 atlas = ExtResource("1")
@@ -241,8 +261,23 @@ animations = [{
 "speed": 12.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 8.0,
 "texture": SubResource("rest0")
+}, {
+"duration": 3.0,
+"texture": SubResource("rest1")
+}, {
+"duration": 3.0,
+"texture": SubResource("rest2")
+}, {
+"duration": 8.0,
+"texture": SubResource("rest3")
+}, {
+"duration": 3.0,
+"texture": SubResource("rest4")
+}, {
+"duration": 3.0,
+"texture": SubResource("rest5")
 }],
 "loop": true,
 "name": &"rest",

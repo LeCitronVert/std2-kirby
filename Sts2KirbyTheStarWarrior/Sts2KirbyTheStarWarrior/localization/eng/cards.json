@@ -197,5 +197,17 @@
   "STS2KIRBYTHESTARWARRIOR-JUDO_THROW.title": "Judo Throw",
   "STS2KIRBYTHESTARWARRIOR-JUDO_THROW.description": "Deal {Damage:diff()} damage.\nThe enemy loses [gold]Strength[/gold] equal to the unblocked damage dealt {IfUpgraded:show:for {Turns:diff()} turns|this turn}.",
   "STS2KIRBYTHESTARWARRIOR-STAR_POWER.title": "Star Power",
-  "STS2KIRBYTHESTARWARRIOR-STAR_POWER.description": "At the start of your turn, gain {StarPowerPower:diff()} [gold]Vigor[/gold]."
+  "STS2KIRBYTHESTARWARRIOR-STAR_POWER.description": "At the start of your turn, gain {StarPowerPower:diff()} [gold]Vigor[/gold].",
+  "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRIKE.title": "Animal Strike",
+  "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRIKE.description": "Deal {Damage:diff()} damage {HitCount:diff()} times.",
+  "STS2KIRBYTHESTARWARRIOR-DIG.title": "Dig",
+  "STS2KIRBYTHESTARWARRIOR-DIG.description": "Gain {Block:diff()} [gold]Block[/gold] {Repeat:diff()} times.",
+  "STS2KIRBYTHESTARWARRIOR-DRILL_ATTACK.title": "Drill Attack",
+  "STS2KIRBYTHESTARWARRIOR-DRILL_ATTACK.description": "Deal {Damage:diff()} damage {HitCount:diff()} times.",
+  "STS2KIRBYTHESTARWARRIOR-HYPER_DRILL.title": "Hyper Drill",
+  "STS2KIRBYTHESTARWARRIOR-HYPER_DRILL.description": "Deal {Damage:diff()} damage {HitCount:diff()} times.",
+  "STS2KIRBYTHESTARWARRIOR-SCRATCH.title": "Scratch",
+  "STS2KIRBYTHESTARWARRIOR-SCRATCH.description": "Deal {CalculationBase:diff()} damage.\nDeals {ExtraDamage:diff()} additional damage if you have at least 5 [gold]Strength[/gold].{InCombat:\n(Deals {CalculatedDamage:diff()} damage)|}",
+  "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRENGTH.title": "Animal Strength",
+  "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRENGTH.description": "Gain {StrengthPower:diff()} [gold]Strength[/gold] for {Turns:diff()} turns."
 }

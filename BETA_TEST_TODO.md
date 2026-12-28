@@ -210,7 +210,27 @@ Needs a Deploy to game: new images. `ability FIGHTER`, or inhale a Brute Ruby Ra
 - [ ] The fire shots fly to the enemy and go out; Rising Break's flames rise on it, 3 times.
 - [ ] Multiplayer: same damage and Strength for everyone.
 
+## 14. Rest site, 2026-12-28
+
+- [ ] Kirby sleeps at rest sites with his nightcap, breathing slowly in a loop, well placed on the ground. Also in multiplayer, on both sides of the fire.
+
+## 15. Animal, 2026-12-28
+
+Needs a Deploy to game: new images. `ability ANIMAL`, or inhale a Mawler, Test Subject, Tracker Ruby Raider, Tunneler or Two-Tailed Rat.
+
+- [ ] The slots become the sheet's cards, in the fight and in the preview. "Other Attacks" stay the same, also when Kirby goes straight from another ability to Animal.
+- [ ] **Animal Strike**, **Drill Attack**, **Hyper Drill**: the right number of hits, Strength counts on each one, different claw marks from one hit to the next.
+- [ ] **Dig**: 3 (4) separate gains of 2 Block, so Dexterity counts on each one.
+- [ ] **Scratch**: 1 damage, or 15 (18) with 5 Strength or more, plus the Strength. It glows gold then, and the "Deals" number is right.
+- [ ] **Animal Strength**: 3 (5) Strength, gone at the end of the third turn. Two of them end separately.
+
 ## Decisions I made
+
+### Animal, 2026-12-28
+
+- Animal Strength's 3 turns include the one it's played in. It's a Power card, as in the sheet, so it's gone for the fight once played.
+- Drill Attack and Hyper Drill are Attacks, since they deal damage. The sheet's Type column says Skill, as for the Inhales they replace.
+- Upgraded Scratch: only the additional damage goes up (17), the 1 damage stays.
 
 ### Fighter, 2026-12-28
 

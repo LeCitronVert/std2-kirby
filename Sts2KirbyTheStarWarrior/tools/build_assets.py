@@ -43,6 +43,7 @@ CARDS = {
     "mince_meat", "cleaving_cutter",
     "smash_punch", "foe_grab", "force_blast", "giga_force_blast", "mega_force_blast", "fighters_grit", "rising_break",
     "judo_throw", "star_power",
+    "animal_strike", "dig", "drill_attack", "hyper_drill", "scratch", "animal_strength",
 )}
 
 # Super Star Ultra "General Rips": large icons (centre of the first one, then the pitch between them)
@@ -143,6 +144,12 @@ CUTTER_CELL = 32
 FIGHTER_FIRE = [[(835, 51, 890, 83), (898, 52, 928, 82), (941, 53, 957, 81)],
                 [(825, 297, 852, 351), (863, 297, 888, 344), (901, 297, 921, 312)]]
 FIGHTER_CELL = 56
+
+# Animal's own sheet: four claw marks of two frames, then a big swipe (Visuals/AnimalClaws.cs relies on the layout)
+ANIMAL_CLAWS = [[(14, 470, 47, 506), (54, 470, 89, 506), (102, 470, 136, 506), (142, 470, 177, 506),
+                 (381, 470, 412, 506), (422, 470, 450, 506), (467, 470, 495, 506), (507, 470, 537, 506)],
+                [(123, 437, 161, 458), (165, 434, 197, 462), (203, 428, 235, 464), (242, 439, 274, 454)]]
+ANIMAL_CELL = 40
 
 PINK, DARK_PINK = "#d74894", "#5c1038"  # Sts2KirbyTheStarWarrior.Color, and its outline
 SCENES = OUT.parent / "scenes"
@@ -538,6 +545,17 @@ def fighter_fire(sprites: Path) -> Image.Image:
     return image
 
 
+def animal_claws(sprites: Path) -> Image.Image:
+    sheet, background = find(sprites / "squeak_squad", "Animal Kirby"), BODIES["animal"]["background"]
+    image = Image.new("RGBA", (ANIMAL_CELL * len(ANIMAL_CLAWS[0]), ANIMAL_CELL * len(ANIMAL_CLAWS)))
+    for row, rects in enumerate(ANIMAL_CLAWS):
+        for column, rect in enumerate(rects):
+            sprite = body_frame(sheet, rect, background)
+            image.paste(sprite, (ANIMAL_CELL * column + (ANIMAL_CELL - sprite.width) // 2,
+                                 ANIMAL_CELL * row + (ANIMAL_CELL - sprite.height) // 2))
+    return image
+
+
 def orb(size: int) -> Image.Image:
     """Energy orb, drawn 8 times bigger then shrunk to smooth it."""
     big = 512
@@ -612,6 +630,7 @@ def main() -> None:
     save(paint_splats(project / "sprites"), "vfx", "paint_splats.png")
     save(cutter_blade(project / "sprites"), "vfx", "cutter_blade.png")
     save(fighter_fire(project / "sprites"), "vfx", "fighter_fire.png")
+    save(animal_claws(project / "sprites"), "vfx", "animal_claws.png")
     save(Image.open(project / "hud" / "ouch.png").convert("RGBA"), "ui", "ouch.png")
     print(f"{len(CARDS)} cards, {len(icons)} ability icons, {bodies} bodies and UI images written to {OUT}")
 
