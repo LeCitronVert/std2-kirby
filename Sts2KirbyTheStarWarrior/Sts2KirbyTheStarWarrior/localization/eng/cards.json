@@ -209,5 +209,17 @@
   "STS2KIRBYTHESTARWARRIOR-SCRATCH.title": "Scratch",
   "STS2KIRBYTHESTARWARRIOR-SCRATCH.description": "Deal {CalculationBase:diff()} damage.\nDeals {ExtraDamage:diff()} additional damage if you have at least 5 [gold]Strength[/gold].{InCombat:\n(Deals {CalculatedDamage:diff()} damage)|}",
   "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRENGTH.title": "Animal Strength",
-  "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRENGTH.description": "Gain {StrengthPower:diff()} [gold]Strength[/gold] for {Turns:diff()} turns."
+  "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRENGTH.description": "Gain {StrengthPower:diff()} [gold]Strength[/gold] for {Turns:diff()} turns.",
+  "STS2KIRBYTHESTARWARRIOR-STONE_DEFEND.title": "Stone Defend",
+  "STS2KIRBYTHESTARWARRIOR-STONE_DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold].",
+  "STS2KIRBYTHESTARWARRIOR-STONE_UPPERCUT.title": "Stone Uppercut",
+  "STS2KIRBYTHESTARWARRIOR-STONE_UPPERCUT.description": "Gain {Block:diff()} [gold]Block[/gold].\nDeal damage equal to your [gold]Block[/gold].{InCombat:\n(Deals {CalculatedDamage:diff()} damage)|}",
+  "STS2KIRBYTHESTARWARRIOR-MIGHTY_UPPERCUT.title": "Mighty Uppercut",
+  "STS2KIRBYTHESTARWARRIOR-MIGHTY_UPPERCUT.description": "Gain {Block:diff()} [gold]Block[/gold].\nDeal damage equal to your [gold]Block[/gold].{InCombat:\n(Deals {CalculatedDamage:diff()} damage)|}",
+  "STS2KIRBYTHESTARWARRIOR-STONE_SCULPTURE.title": "Stone Sculpture",
+  "STS2KIRBYTHESTARWARRIOR-STONE_SCULPTURE.description": "Reduce all incoming damage to 0 this turn.",
+  "STS2KIRBYTHESTARWARRIOR-HARD_AS_STONE.title": "Hard as Stone",
+  "STS2KIRBYTHESTARWARRIOR-HARD_AS_STONE.description": "Reduce all incoming damage by {HardAsStonePower:diff()}.",
+  "STS2KIRBYTHESTARWARRIOR-TURBO_STONE.title": "Turbo Stone",
+  "STS2KIRBYTHESTARWARRIOR-TURBO_STONE.description": "Convert your [gold]Block[/gold] to [gold]Vigor[/gold]."
 }

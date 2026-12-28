@@ -230,7 +230,24 @@ Needs a Deploy to game: new images. `ability ANIMAL`, or inhale a Mawler, Test S
 - [ ] The Ancient ones (Giga Force Blast, Hyper Boomerang, Hyper Drill, Needle Burst) look right in the Ancient frame, like Hypernova Inhale: their art is the normal size.
 - [ ] They still never show up in card rewards, shops, Dusty Tome or random card effects. Only in the ability's own reward after a fight.
 
+## 17. Stone, 2026-12-28
+
+Needs a Deploy to game: new images. `ability STONE`, or inhale a Bowlbug (Rock), Bygone Effigy, Devoted Sculptor or Fossil Stalker.
+
+- [ ] The slots become the sheet's cards, in the fight and in the preview. Strike and "Other Attacks" stay the same, Ability Attack stays out of the fight. Also when the fight starts with Stone (Stone Ability Star used before it).
+- [ ] **Stone Uppercut**, **Mighty Uppercut**: the Block first, then damage equal to all of it. The "Deals" number is right before playing it, also with Dexterity or Frail. A stone or golden fist comes up under the enemy.
+- [ ] **Stone Sculpture**: attacks deal 0 until the end of the enemies' turn, and the intents show 0. No Ouch!. Upgraded: no Exhaust.
+- [ ] **Hard as Stone**: each hit deals 1 (2) less, stacks, never below 0. Its icon is Kirby as a rock.
+- [ ] **Turbo Stone**: the Block is gone, and gives as much Vigor. Upgraded: no Exhaust.
+
 ## Decisions I made
+
+### Stone, 2026-12-28
+
+- Stone Sculpture lasts through the enemies' coming turn, like the other "this turn" protections.
+- Stone Sculpture and Hard as Stone work on all damage, not only attacks: also poison and the damage of Kirby's own cards.
+- Hard as Stone's reduction comes before multipliers, as the game does: with Vulnerable, a hit of 10 becomes (10 - 1) x 1.5.
+- "Unchanged" for Ability Attack: it stays out of the fight, as without an ability. It has no effect of its own.
 
 ### Rarities of the abilities' cards, 2026-12-28
 

@@ -112,7 +112,20 @@ public static class CopyAbilities
     public static readonly CopyAbility Parasol = new("PARASOL");
     public static readonly CopyAbility Plasma = new("PLASMA");
     public static readonly CopyAbility Sleep = new("SLEEP");
-    public static readonly CopyAbility Stone = new("STONE");
+    public static readonly CopyAbility Stone = new("STONE")
+    {
+        Unchanged = [AbilitySlot.Strike, AbilitySlot.AbilityAttack, AbilitySlot.OtherAttack],
+        Cards =
+        {
+            [AbilitySlot.Defend] = "STS2KIRBYTHESTARWARRIOR-STONE_DEFEND",
+            [AbilitySlot.Inhale] = "STS2KIRBYTHESTARWARRIOR-STONE_UPPERCUT",
+            [AbilitySlot.HypernovaInhale] = "STS2KIRBYTHESTARWARRIOR-MIGHTY_UPPERCUT",
+            [AbilitySlot.AbilitySkill] = "STS2KIRBYTHESTARWARRIOR-STONE_SCULPTURE",
+            [AbilitySlot.AbilityPower] = "STS2KIRBYTHESTARWARRIOR-HARD_AS_STONE",
+            [AbilitySlot.OtherSkill] = "STS2KIRBYTHESTARWARRIOR-TURBO_STONE",
+            [AbilitySlot.OtherPower] = "STS2KIRBYTHESTARWARRIOR-HARD_AS_STONE",
+        },
+    };
     public static readonly CopyAbility Suplex = new("SUPLEX");
     public static readonly CopyAbility Sword = new("SWORD");
     public static readonly CopyAbility Ufo = new("UFO");

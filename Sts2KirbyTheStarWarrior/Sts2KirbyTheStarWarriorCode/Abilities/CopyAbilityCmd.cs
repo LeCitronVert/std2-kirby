@@ -154,6 +154,7 @@ public static class CopyAbilityCmd
         // Ouchie Ouch! only lasts a fight: what it allowed above the normal maximum mustn't cost him the ability right away
         var ouch = Math.Min(CopyAbilityState.Ouch[player], CopyAbilityState.MaxOuch(player) - 1);
         await PutOn(choiceContext, player, ability, ouch);
+        await AbilityCards.SitOut(player); // The waiting cards that this ability leaves unchanged can't be played
     }
 
     /// <summary>Shows the ability and its Ouch!, and changes the cards.</summary>

@@ -101,5 +101,11 @@
   "STS2KIRBYTHESTARWARRIOR-FIGHTERS_GRIT_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Strength[/gold].",
   "STS2KIRBYTHESTARWARRIOR-STAR_POWER_POWER.title": "Star Power",
   "STS2KIRBYTHESTARWARRIOR-STAR_POWER_POWER.description": "At the start of your turn, gain [gold]Vigor[/gold].",
-  "STS2KIRBYTHESTARWARRIOR-STAR_POWER_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Vigor[/gold]."
+  "STS2KIRBYTHESTARWARRIOR-STAR_POWER_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Vigor[/gold].",
+  "STS2KIRBYTHESTARWARRIOR-HARD_AS_STONE_POWER.title": "Hard as Stone",
+  "STS2KIRBYTHESTARWARRIOR-HARD_AS_STONE_POWER.description": "All incoming damage is reduced.",
+  "STS2KIRBYTHESTARWARRIOR-HARD_AS_STONE_POWER.smartDescription": "All incoming damage is reduced by [blue]{Amount}[/blue].",
+  "STS2KIRBYTHESTARWARRIOR-STONE_SCULPTURE_POWER.title": "Stone Sculpture",
+  "STS2KIRBYTHESTARWARRIOR-STONE_SCULPTURE_POWER.description": "All incoming damage is reduced to 0 this turn.",
+  "STS2KIRBYTHESTARWARRIOR-STONE_SCULPTURE_POWER.smartDescription": "All incoming damage is reduced to 0 this turn."
 }

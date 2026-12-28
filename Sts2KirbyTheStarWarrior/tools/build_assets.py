@@ -19,6 +19,7 @@ CARD_CROPS = {
     "hyper_needle": (24, 283, 357, 536), "cutter_strike": (172, 0, 624, 344), "hyper_boomerang": (0, 55, 268, 259),
     "mince_meat": (645, 0, 1380, 558), "smash_punch": (130, 0, 727, 454), "force_blast": (120, 0, 717, 454),
     "giga_force_blast": (185, 0, 974, 600), "mega_force_blast": (330, 0, 893, 428),
+    "stone_sculpture": (0, 2, 336, 257),
 }
 
 # Art file name -> card ID (without the mod prefix)
@@ -44,6 +45,7 @@ CARDS = {
     "smash_punch", "foe_grab", "force_blast", "giga_force_blast", "mega_force_blast", "fighters_grit", "rising_break",
     "judo_throw", "star_power",
     "animal_strike", "dig", "drill_attack", "hyper_drill", "scratch", "animal_strength",
+    "stone_defend", "stone_uppercut", "mighty_uppercut", "stone_sculpture", "hard_as_stone", "turbo_stone",
 )}
 
 # Super Star Ultra "General Rips": large icons (centre of the first one, then the pitch between them)
@@ -150,6 +152,11 @@ ANIMAL_CLAWS = [[(14, 470, 47, 506), (54, 470, 89, 506), (102, 470, 136, 506), (
                  (381, 470, 412, 506), (422, 470, 450, 506), (467, 470, 495, 506), (507, 470, 537, 506)],
                 [(123, 437, 161, 458), (165, 434, 197, 462), (203, 428, 235, 464), (242, 439, 274, 454)]]
 ANIMAL_CELL = 40
+
+# Stone's own sheet: Kirby as a rock (Hard as Stone's icon), and the stone and golden fists (Visuals/StoneFist.cs)
+STONE_ROCK = (253, 1727, 278, 1747)
+STONE_FISTS = [(176, 1880, 198, 1909), (335, 1880, 357, 1909)]
+STONE_CELL = 32
 
 PINK, DARK_PINK = "#d74894", "#5c1038"  # Sts2KirbyTheStarWarrior.Color, and its outline
 SCENES = OUT.parent / "scenes"
@@ -556,6 +563,16 @@ def animal_claws(sprites: Path) -> Image.Image:
     return image
 
 
+def stone_fists(sprites: Path) -> Image.Image:
+    """Upside down: they point at the ground on the sheet, and the cards are uppercuts."""
+    sheet, background = Image.open(sprites / BODIES["stone"]["sheet"]).convert("RGBA"), BODIES["stone"]["background"]
+    image = Image.new("RGBA", (STONE_CELL * len(STONE_FISTS), STONE_CELL))
+    for column, rect in enumerate(STONE_FISTS):
+        sprite = body_frame(sheet, rect, background).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        image.paste(sprite, (STONE_CELL * column + (STONE_CELL - sprite.width) // 2, (STONE_CELL - sprite.height) // 2))
+    return image
+
+
 def orb(size: int) -> Image.Image:
     """Energy orb, drawn 8 times bigger then shrunk to smooth it."""
     big = 512
@@ -627,10 +644,15 @@ def main() -> None:
     mouthful = body_frame(sheet, plain["animations"]["full"][0], plain["background"])
     save(power_icon(mouthful, 64), "powers", "inhaled_power.png")
     save(power_icon(mouthful, 256), "powers", "big", "inhaled_power.png")
+    stone = BODIES["stone"]
+    rock = body_frame(Image.open(project / "sprites" / stone["sheet"]).convert("RGBA"), STONE_ROCK, stone["background"])
+    save(power_icon(rock, 64), "powers", "hard_as_stone_power.png")
+    save(power_icon(rock, 256), "powers", "big", "hard_as_stone_power.png")
     save(paint_splats(project / "sprites"), "vfx", "paint_splats.png")
     save(cutter_blade(project / "sprites"), "vfx", "cutter_blade.png")
     save(fighter_fire(project / "sprites"), "vfx", "fighter_fire.png")
     save(animal_claws(project / "sprites"), "vfx", "animal_claws.png")
+    save(stone_fists(project / "sprites"), "vfx", "stone_fist.png")
     save(Image.open(project / "hud" / "ouch.png").convert("RGBA"), "ui", "ouch.png")
     print(f"{len(CARDS)} cards, {len(icons)} ability icons, {bodies} bodies and UI images written to {OUT}")
 
