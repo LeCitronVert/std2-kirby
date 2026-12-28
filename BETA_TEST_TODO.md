@@ -24,7 +24,7 @@ It compiles (0 errors, 0 warnings, every localization key present). First in-gam
 - [ ] Swallowing an enemy gives "(name) Ability" with its icon. An enemy without one of its own ("?") gives a random one, never the one Kirby has.
 - [ ] Unblocked attack damage with an ability: +1 Ouch! per hit. Without one: none.
 - [ ] At 3 Ouch!: the ability, Ouch! and the cards all go back to normal.
-- [ ] The ability and Ouch! are still there in the next fight, and after Save & Quit then Continue.
+- [ ] The ability and Ouch! are gone after the fight: the next one starts without them. The card reward still comes, also after Save & Quit on the rewards then Continue. An Ability Star used between fights gives its ability in the next one.
 - [ ] **Wrap Star**: every 3 instances of unblocked damage, removes 1 Ouch!. **Star Warrior Ship** removes all.
 - [ ] Next to an unknown modded character: Strike, Defend and Inhale become cards of that character, and change back when the ability is lost. Upgrades are kept.
 - [ ] End a fight with such an ability: one more card reward, with that character's cards.
@@ -45,7 +45,7 @@ It compiles (0 errors, 0 warnings, every localization key present). First in-gam
 - [ ] **Inhale**: streaks of air, the enemy shrinks into Kirby's mouth, and he stays puffed up while he holds it. Its health bar and intent stay visible. Try small, huge and multi-part enemies.
 - [ ] **Swallow**: he gulps, the enemy comes back to its exact place and size, then he changes body. **Star Bullet** and the end of the turn: he spits it out.
 - [ ] Inhaling again right after freeing, dying with an enemy in his mouth, and fast mode: the enemy always comes back.
-- [ ] Every ability changes Kirby's body, with its own idle, attack, skill, hit and death; back to pink when it's lost. Still there at the start of the next fight.
+- [ ] Every ability changes Kirby's body, with its own idle, attack, skill, hit and death; back to pink when it's lost and at the end of the fight.
 - [ ] Character abilities are recoloured (Demon Sword red, Poison Ninja lime green...) with the palettes of the Super Star Ultra sheet: hats keep their colours, feet match. Error Beam can be told apart from Beam. Characters from unknown mods: Copy's body.
 - [ ] Multiplayer: the other players see all of it. Kirby gets up when revived.
 - [ ] Kirby at the shop and rest site, pink energy counter, Kirby's face as map marker.
@@ -91,7 +91,7 @@ It compiles (0 errors, 0 warnings, every localization key present). First in-gam
 - [ ] Dragon Fighter, Azure Plasma, Cyborg Metal and Dragon Sword (`ability DRAGON_FIGHTER`...): the ten slots become the sheet's cards, in the fight and in the preview.
 - [ ] Azure Plasma: 100 EP at once; EP cards spend them; Overheating loses the ability, and the card that caused it changes back once played (Ability Attack / Skill leave the fight).
 - [ ] Azure Plasma: Hypernova Inhale becomes Lock-On Flashfield Lv.5 (Lv.6 if upgraded). Losing the ability gives back a Hypernova Inhale with its own upgrades only.
-- [ ] Cyborg Metal: the Kudos display shows, capped at 300, from the first turn of the next fights too. Gone with the ability.
+- [ ] Cyborg Metal: the Kudos display shows, capped at 300, also from the first turn (Ability Star used before the fight). Gone with the ability.
 - [ ] Dragon Sword: 50% gauge with Midgardsormr, plus Midgardsormr Zero with a Hypernova Inhale. Shapeshift, revert, and lose the ability while shapeshifted.
 - [ ] Dragon Sword: Dark Dementia then an Attack reveals the enemy's Overdrive Gauge and drains it. Then Break, and the gauge coming back.
 - [ ] Another character with Gauge Shredder (e.g. Dark Dementia from another source) reveals the gauge too; without any, they don't.
@@ -115,7 +115,6 @@ It compiles (0 errors, 0 warnings, every localization key present). First in-gam
 - [ ] The count is still there in the next fight and after Save & Quit. It drops by 1 at the start of each Elite and Boss fight, and after 8 fights in a row without using it (6 with an upgraded copy in the deck, which also takes 1 off at the end of Elite and Boss fights).
 - [ ] Multiplayer: two Kirbys have separate counts. Everyone sees the sequence, nobody desyncs.
 - [ ] **Ouchie Ouch!**: the counter shows "n/5" (6 if upgraded), and the ability is lost at that number. Two copies add up.
-- [ ] Ending a fight above 2 Ouch! with it: the next fight starts at 2, not at a lost ability.
 - [ ] **Tough Guard**: 4 (5) Block, +3 (4) per Ouch!; the number shown in combat is right.
 - [ ] Kirby's death jingle plays when he dies, in place of the game over sound. In multiplayer, everyone hears it.
 - [ ] The game's log has no interop error about `ShionTheBruiser` at startup.
@@ -158,7 +157,7 @@ Needs a Deploy to game: the new images are in the .pck. None of this has been ru
 
 Needs a Deploy to game: new images. Each one can be tried with `ability DEMON_SWORD`, `POISON_NINJA`, `STARRY_UFO`, `ERROR_BEAM`, `BONE_SUPLEX`, `FOOLISH_CUPID` or `PAINT`.
 
-- [ ] All seven: the ten slots become the sheet's cards, in the fight and in the preview. Also when the ability carries over to the next fight.
+- [ ] All seven: the ten slots become the sheet's cards, in the fight and in the preview. Also with an Ability Star used before the fight.
 - [ ] **Starry U.F.O.**: 1 Star per card played (The Sealed Throne). It stops when the ability is lost, but a played Sealed Throne stays.
 - [ ] **Error Beam**: 3 Orb Slots and a Lightning Orb, shown above Kirby in the right place. Also at the very start of a fight.
 - [ ] **Bone Suplex**: Osty comes with 6 HP, well placed next to Kirby, also at the very start of a fight and with a friend from Call Friend! there.
@@ -179,7 +178,33 @@ Needs a Deploy to game: new images. `ability NEEDLE`, or inhale a Toadpole or a 
 - [ ] **Wall Stick**: an enemy's attack uses up all the Thorns and gives it as much Poison. On a multi-hit attack, only the first hit does. If its Block stops the Thorns' damage, or if they kill it, they're kept.
 - [ ] Multiplayer: same Thorns, Poison and Strength for everyone.
 
+## 12. Abilities end with the fight, and Cutter, 2026-12-28
+
+Needs a Deploy to game: new images. `ability CUTTER`, or inhale an Axe Ruby Raider, Exoskeleton, Kin Follower, Nibbit or Scroll of Biting.
+
+- [ ] Win with an ability: he's pink again, the additional card reward is from that ability, and the next fight starts without it. Also with Wheelie Rider (the previous ability's reward) and in multiplayer.
+- [ ] Save & Quit on the rewards, then Continue: the reward is still there.
+- [ ] An Ability Star used between fights works in the next one, and only there. A banked ability (Bubble Stash) is still kept.
+- [ ] Cutter: nine slots become the sheet's cards; Defend stays the same, also in the preview.
+- [ ] **Boomerang**: the cards say Weak first, then switch at each card played (any card), and apply what they say. "Boomerang 2" outside of a fight.
+- [ ] **Cutter Boomerang** and **Hyper Boomerang**: 2 hits on ALL enemies, Boomerang once at the end. The blade flies out and back, for each hit.
+- [ ] **Sweep Cutter**: 1 more hit on Cutter Strike too. **Cleaving Cutter**: the Boomerang number goes up on the cards.
+- [ ] **Revv Up**: the next Attack hits 2 (4) more times, then it's gone. Two of them add up. With Rolling Needle or another X card.
+- [ ] **Cutter Dash**: Block equal to the Weak, which goes. Also if the attack kills.
+- [ ] **Sharp Cutter**: the number shown goes up when aiming at a Vulnerable enemy.
+- [ ] **Mince Meat**: the Strength is back after 2 (3) of the enemy's turns. The Vulnerable stays. Two of them end separately.
+- [ ] Multiplayer: each Kirby's Boomerang follows their own cards, and everyone sees the same debuffs.
+
 ## Decisions I made
+
+### Abilities end with the fight, and Cutter, 2026-12-28
+
+- The Ouch! count ends with the ability. The card reward stays. Bubble Stash's banked ability is still kept between fights, as you chose for that card.
+- Boomerang starts with Weak in each fight, and is applied once per card, not per hit. It counts cards played by effects too.
+- Sweep Cutter upgraded costs 1 ("-1" in the sheet).
+- Cutter Dash's Block counts Dexterity, as other cards' do. It's gained even if the attack kills the enemy.
+- Revv Up is for the whole next Attack card, and is used up by it even if it doesn't hit.
+- Mince Meat uses the Vulnerable it has when played.
 
 ### Needle, 2026-12-28
 
@@ -190,7 +215,7 @@ Needs a Deploy to game: new images. `ability NEEDLE`, or inhale a Toadpole or a 
 
 ### New Copy Abilities, 2026-12-28
 
-- Error Beam's slots and orb, Bone Suplex's Osty and Foolish Cupid's Arrow come each time he gains the ability (carrying it into a fight included), and stay if he loses it, like Spire U.F.O.'s Stars. The Sealed Throne only lasts as long as Starry U.F.O.
+- Error Beam's slots and orb, Bone Suplex's Osty and Foolish Cupid's Arrow come each time he gains the ability (also at the start of a fight), and stay if he loses it, like Spire U.F.O.'s Stars. The Sealed Throne only lasts as long as Starry U.F.O.
 - Sheet's "Thunder orb" is a Lightning Orb.
 - Paint Charge and Paint Blast cost 1, whatever card they replace. For free, a hand of Paint Charges would draw the whole deck. Paint Charge is a Skill, Paint Blast an Attack.
 - Paint Blast doesn't use up the Paint Charge: it stays until the end of the fight. With Power Combo, it loses both abilities, as any loss does.
@@ -225,8 +250,7 @@ Needs a Deploy to game: new images. `ability NEEDLE`, or inhale a Toadpole or a 
 - The fatal use fires the beam, but kills before dealing damage: enemies only take it if Kirby is revived. It's a normal death, so revives work.
 - A card played twice by an effect counts as one use.
 - The sequence can't be skipped (about 20 s), and every player sees it.
-- Novel and the 3 Stars are given again at each fight's start, but not when getting off Wheelie Rider.
-- Ouch! carried over to the next fight is capped at 1 below the normal maximum.
+- Novel and the 3 Stars are given each time he gains the ability, but not when getting off Wheelie Rider.
 - The texts about losing the ability now say "At the maximum Ouch! (normally 3)".
 - "Kirby was gotten, this time." replaces the line about what killed him, not the banner or the first random quote. The run history still shows the encounter's line.
 - "Call Helper!" isn't made: the sheet only has its name.
@@ -276,7 +300,7 @@ Needs a Deploy to game: new images. `ability NEEDLE`, or inhale a Toadpole or a 
 - Air Drop: a card counts as one attack, all its hits get the bonus. Playing it twice affects the next 2, not one twice as much.
 - Landia repeats the damage each hit really dealt (Block included). The turn she's summoned counts. It counts as Kirby's damage for Wrap Star.
 - Wheelie Rider: Ouch! comes after the enemies' turn, and unblocked hits still give some too. Works without an ability. Gaining an ability gets him off.
-- Power Combo: half is rounded up, even for the first ability. Both abilities share Ouch! and are lost together, Normal Beam included. Only the newest one carries over and gives the reward. His body shows the newest one.
+- Power Combo: half is rounded up, even for the first ability. Both abilities share Ouch! and are lost together, Normal Beam included. Only the newest one gives the reward. His body shows the newest one.
 - Ability Attack and co.: starting a fight with an ability, they are in the draw pile from the start.
 - Hyper Bullet: all enemies come out, then each one hits the frontmost other one (itself when it's alone).
 - Mix never offers characters' abilities, nor the one Kirby has. Hyper Swallow rolls "?" enemies before the choice.

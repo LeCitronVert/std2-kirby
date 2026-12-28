@@ -141,8 +141,8 @@ public static class CopyAbilityCmd
     }
 
     /// <summary>
-    /// Start of a fight: brings back the ability and the Ouch! Kirby had at the end of the previous one. Without an
-    /// ability, the cards that wait for one leave the fight.
+    /// Start of a fight: puts on the ability that he gained since the previous one, if any. Without an ability,
+    /// the cards that wait for one leave the fight.
     /// </summary>
     public static async Task Restore(PlayerChoiceContext choiceContext, Player player)
     {

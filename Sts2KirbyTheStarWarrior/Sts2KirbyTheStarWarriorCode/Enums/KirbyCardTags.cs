@@ -8,4 +8,8 @@ public static class KirbyCardTags
     /// <summary>The card's attacks are Spitting ones: Air Drop makes them stronger, Landia copies them.</summary>
     [CustomEnum]
     public static CardTag Spitting;
+
+    /// <summary>The card applies Boomerang (<see cref="Abilities.BoomerangCmd"/>).</summary>
+    [CustomEnum]
+    public static CardTag Boomerang;
 }

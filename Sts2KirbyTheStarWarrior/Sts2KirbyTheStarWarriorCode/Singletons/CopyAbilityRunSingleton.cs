@@ -10,7 +10,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Singletons;
 
-/// <summary>What the carried over ability does around fights: it comes back at the start, and gives a card reward at the end.</summary>
+/// <summary>What happens around fights: an ability gained since the last one starts, and the one he has at the end is lost for a card reward.</summary>
 public class CopyAbilityRunSingleton() : CustomSingletonModel(HookType.Run)
 {
     private const int RewardCards = 3;
@@ -23,6 +23,13 @@ public class CopyAbilityRunSingleton() : CustomSingletonModel(HookType.Run)
         }
     }
 
+    /// <summary>Before the game saves the run.</summary>
+    public override Task AfterCombatEnd(CombatRoom room)
+    {
+        foreach (var player in room.CombatState.Players) CopyAbilityState.OnFightEnd(player);
+        return Task.CompletedTask;
+    }
+
     /// <summary>
     /// The additional card reward, with the ability's cards only, or the ones it takes random cards from when it
     /// has none. Added here rather than at the end of the combat because
@@ -30,7 +37,7 @@ public class CopyAbilityRunSingleton() : CustomSingletonModel(HookType.Run)
     /// </summary>
     public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom? room)
     {
-        if (room is not CombatRoom || rewards.Count == 0 || CopyAbilityState.Saved(player) is not { } ability) return false;
+        if (room is not CombatRoom || rewards.Count == 0 || CopyAbilityState.ForReward(player) is not { } ability) return false;
 
         var roomOptions = CardCreationOptions.ForRoom(player, room.RoomType);
         var cards = new List<CardModel>();

@@ -24,6 +24,7 @@ public record AbilityForecast(CardModel Card, int Count, IReadOnlyList<CardModel
             .Select(copies =>
             {
                 var slot = AbilitySlots.Of(copies.First());
+                if (ability.Unchanged.Contains(slot)) return new AbilityForecast(copies.First(), copies.Count(), [], false, 0);
                 var options = ability.ReplacementsFor(slot, player);
                 var isRandom = options.Count == 0;
                 return new AbilityForecast(copies.First(), copies.Count(),

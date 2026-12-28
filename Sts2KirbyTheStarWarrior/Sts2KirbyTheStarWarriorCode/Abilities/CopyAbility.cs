@@ -22,6 +22,9 @@ public class CopyAbility(string id, CopyAbility? basedOn = null, string? charact
     /// </summary>
     public Dictionary<AbilitySlot, string> Cards { get; init; } = [];
 
+    /// <summary>The slots whose cards stay the same.</summary>
+    public HashSet<AbilitySlot> Unchanged { get; init; } = [];
+
     /// <summary>Slot -> upgrades its replacement gets on top of the ones of the card it replaces.</summary>
     public Dictionary<AbilitySlot, int> ExtraUpgrades { get; init; } = [];
 

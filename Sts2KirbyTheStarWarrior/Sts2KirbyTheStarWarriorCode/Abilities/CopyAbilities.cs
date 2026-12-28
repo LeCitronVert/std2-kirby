@@ -22,7 +22,22 @@ public static class CopyAbilities
     public static readonly CopyAbility Copy = new("COPY");
     public static readonly CopyAbility Crash = new("CRASH");
     public static readonly CopyAbility Cupid = new("CUPID");
-    public static readonly CopyAbility Cutter = new("CUTTER");
+    public static readonly CopyAbility Cutter = new("CUTTER")
+    {
+        Unchanged = [AbilitySlot.Defend],
+        Cards =
+        {
+            [AbilitySlot.Strike] = "STS2KIRBYTHESTARWARRIOR-CUTTER_STRIKE",
+            [AbilitySlot.Inhale] = "STS2KIRBYTHESTARWARRIOR-CUTTER_BOOMERANG",
+            [AbilitySlot.HypernovaInhale] = "STS2KIRBYTHESTARWARRIOR-HYPER_BOOMERANG",
+            [AbilitySlot.AbilityAttack] = "STS2KIRBYTHESTARWARRIOR-CUTTER_DASH",
+            [AbilitySlot.AbilitySkill] = "STS2KIRBYTHESTARWARRIOR-REVV_UP",
+            [AbilitySlot.AbilityPower] = "STS2KIRBYTHESTARWARRIOR-SWEEP_CUTTER",
+            [AbilitySlot.OtherAttack] = "STS2KIRBYTHESTARWARRIOR-SHARP_CUTTER",
+            [AbilitySlot.OtherSkill] = "STS2KIRBYTHESTARWARRIOR-MINCE_MEAT",
+            [AbilitySlot.OtherPower] = "STS2KIRBYTHESTARWARRIOR-CLEAVING_CUTTER",
+        },
+    };
     public static readonly CopyAbility Fighter = new("FIGHTER");
     public static readonly CopyAbility Fire = new("FIRE");
     public static readonly CopyAbility Ghost = new("GHOST");

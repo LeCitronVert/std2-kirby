@@ -1,6 +1,6 @@
 {
   "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY.title": "Copy Ability",
-  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY.description": "While Kirby has a Copy Ability, his [gold]Ability[/gold] cards change into that ability's cards.\nHe loses it at the maximum [gold]Ouch![/gold] (normally 3). It carries over between fights.",
+  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY.description": "While Kirby has a Copy Ability, his [gold]Ability[/gold] cards change into that ability's cards.\nHe loses it at the maximum [gold]Ouch![/gold] (normally 3), or at the end of the fight.",
   "STS2KIRBYTHESTARWARRIOR-ABILITY_ANIMAL.title": "Animal",
   "STS2KIRBYTHESTARWARRIOR-ABILITY_BEAM.title": "Beam",
   "STS2KIRBYTHESTARWARRIOR-ABILITY_BOMB.title": "Bomb",
@@ -60,5 +60,7 @@
   "STS2KIRBYTHESTARWARRIOR-ABILITY_WHEELIE_RIDER.title": "Wheelie Rider",
   "STS2KIRBYTHESTARWARRIOR-SPITTING.title": "Spitting",
   "STS2KIRBYTHESTARWARRIOR-SPITTING.description": "An attack that shoots something out of Kirby's mouth. Some cards only affect these attacks.",
-  "STS2KIRBYTHESTARWARRIOR-CHOOSE_ABILITY.title": "Choose a Copy Ability"
+  "STS2KIRBYTHESTARWARRIOR-CHOOSE_ABILITY.title": "Choose a Copy Ability",
+  "STS2KIRBYTHESTARWARRIOR-BOOMERANG.title": "Boomerang",
+  "STS2KIRBYTHESTARWARRIOR-BOOMERANG.description": "All your [gold]Boomerang[/gold] cards alternate between applying [gold]Weak[/gold] and [gold]Vulnerable[/gold] each time you play any card."
 }

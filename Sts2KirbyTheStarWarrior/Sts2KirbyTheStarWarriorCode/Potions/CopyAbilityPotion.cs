@@ -9,7 +9,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Potions;
 
-/// <summary>A potion that gives a Copy Ability and resets Ouch!. Also outside of fights, as both carry over.</summary>
+/// <summary>A potion that gives a Copy Ability and resets Ouch!. Outside of a fight, he has it for the next one.</summary>
 public abstract class CopyAbilityPotion : Sts2KirbyTheStarWarriorPotion
 {
     public override PotionUsage Usage => PotionUsage.AnyTime;

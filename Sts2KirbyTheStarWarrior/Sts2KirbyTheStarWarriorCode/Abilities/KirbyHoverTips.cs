@@ -15,6 +15,11 @@ public static class KirbyHoverTips
         new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-SPITTING.title"),
         new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-SPITTING.description"));
 
+    /// <summary>What Boomerang does.</summary>
+    public static IHoverTip Boomerang => new HoverTip(
+        new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-BOOMERANG.title"),
+        new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-BOOMERANG.description"));
+
     /// <summary>Which ability a creature gives, on the icon above it.</summary>
     public static IHoverTip Gives(CopyAbility? ability)
     {

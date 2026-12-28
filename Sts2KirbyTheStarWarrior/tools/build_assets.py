@@ -15,7 +15,10 @@ from PIL import Image, ImageColor, ImageDraw
 OUT = Path(__file__).resolve().parent.parent / "Sts2KirbyTheStarWarrior" / "images"
 
 # Parts of the arts to use, when the middle isn't the right one
-CARD_CROPS = {"hyper_needle": (24, 283, 357, 536)}
+CARD_CROPS = {
+    "hyper_needle": (24, 283, 357, 536), "cutter_strike": (172, 0, 624, 344), "hyper_boomerang": (0, 55, 268, 259),
+    "mince_meat": (645, 0, 1380, 558),
+}
 
 # Art file name -> card ID (without the mod prefix)
 CARDS = {
@@ -35,6 +38,8 @@ CARDS = {
     "paint_charge", "paint_blast",
     "needle_charge", "needle_defend", "hyper_needle", "needle_burst", "rolling_needle", "needle_guard",
     "counting_needles", "falling_spine", "wall_stick",
+    "cutter_strike", "cutter_boomerang", "hyper_boomerang", "cutter_dash", "revv_up", "sweep_cutter", "sharp_cutter",
+    "mince_meat", "cleaving_cutter",
 )}
 
 # Super Star Ultra "General Rips": large icons (centre of the first one, then the pitch between them)
@@ -125,6 +130,11 @@ LINES, CHEEKS = "#ffe1f0", "#ff5fae"
 PAINT_DROPS = [(x, 732, x + 14, 746) for x in (4, 54, 104, 154, 204)]
 PAINT_SPLATS = [(21, 723, 51, 755), (75, 727, 97, 751), (121, 723, 151, 755), (175, 727, 197, 751), (225, 727, 247, 751)]
 PAINT_CELL = 32
+
+# Cutter's own sheet: the thrown blade's spin, yellow and orange in turn (Visuals/CutterBlade.cs relies on the layout: a row)
+CUTTER_BLADES = [(823, 9, 854, 32), (860, 36, 891, 58), (895, 10, 926, 32), (933, 35, 964, 57),
+                 (825, 36, 856, 58), (860, 9, 891, 32), (895, 36, 926, 58), (931, 11, 962, 33)]
+CUTTER_CELL = 32
 
 PINK, DARK_PINK = "#d74894", "#5c1038"  # Sts2KirbyTheStarWarrior.Color, and its outline
 SCENES = OUT.parent / "scenes"
@@ -500,6 +510,15 @@ def paint_splats(sprites: Path) -> Image.Image:
     return image
 
 
+def cutter_blade(sprites: Path) -> Image.Image:
+    sheet, background = find(sprites / "super_star_ultra", "Cutter Kirby"), BODIES["cutter"]["background"]
+    image = Image.new("RGBA", (CUTTER_CELL * len(CUTTER_BLADES), CUTTER_CELL))
+    for column, rect in enumerate(CUTTER_BLADES):
+        sprite = body_frame(sheet, rect, background)
+        image.paste(sprite, (CUTTER_CELL * column + (CUTTER_CELL - sprite.width) // 2, (CUTTER_CELL - sprite.height) // 2))
+    return image
+
+
 def orb(size: int) -> Image.Image:
     """Energy orb, drawn 8 times bigger then shrunk to smooth it."""
     big = 512
@@ -572,6 +591,7 @@ def main() -> None:
     save(power_icon(mouthful, 64), "powers", "inhaled_power.png")
     save(power_icon(mouthful, 256), "powers", "big", "inhaled_power.png")
     save(paint_splats(project / "sprites"), "vfx", "paint_splats.png")
+    save(cutter_blade(project / "sprites"), "vfx", "cutter_blade.png")
     save(Image.open(project / "hud" / "ouch.png").convert("RGBA"), "ui", "ouch.png")
     print(f"{len(CARDS)} cards, {len(icons)} ability icons, {bodies} bodies and UI images written to {OUT}")
 

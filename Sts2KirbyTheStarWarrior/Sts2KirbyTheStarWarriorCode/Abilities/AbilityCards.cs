@@ -36,7 +36,7 @@ public static class AbilityCards
         var rng = player.RunState.Rng.CombatCardGeneration; // Shared: same cards for every player
         var waiting = Waiting[combat]!;
         var cards = Changeable(player).Where(c => Original[c] != null || c.Keywords.Contains(KirbyKeywords.Ability))
-            .Concat(waiting).ToList();
+            .Concat(waiting).Where(c => !ability.Unchanged.Contains(AbilitySlots.Of(Original[c] ?? c))).ToList();
         if (player.Creature.HasPower<PowerComboPower>()) cards = PickHalf(cards, rng);
 
         var changes = new List<CardTransformation>();
