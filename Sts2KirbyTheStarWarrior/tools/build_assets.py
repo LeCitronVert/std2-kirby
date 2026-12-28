@@ -17,14 +17,15 @@ OUT = Path(__file__).resolve().parent.parent / "Sts2KirbyTheStarWarrior" / "imag
 # Parts of the arts to use, when the middle isn't the right one
 CARD_CROPS = {
     "hyper_needle": (24, 283, 357, 536), "cutter_strike": (172, 0, 624, 344), "hyper_boomerang": (0, 55, 268, 259),
-    "mince_meat": (645, 0, 1380, 558),
+    "mince_meat": (645, 0, 1380, 558), "smash_punch": (130, 0, 727, 454), "force_blast": (120, 0, 717, 454),
+    "giga_force_blast": (185, 0, 974, 600), "mega_force_blast": (330, 0, 893, 428),
 }
 
 # Art file name -> card ID (without the mod prefix)
 CARDS = {
     "strike": "strike_kirby", "defend": "defend_kirby", "inhale": "inhale",
     "bEaM_AtTaCk_0": "beam_attack", "bEaM_AtTaCk_1": "beam_attack_1", "bEaM_AtTaCk_2": "beam_attack_2",
-    "hover": "float",
+    "hover": "float", "sommersault_kick": "somersault_kick",
 } | {name: name for name in (
     "slide_kick", "swallow", "star_bullet", "landia", "wheelie_rider", "final_cutter", "vulcan_jab", "smash_kick",
     "twinkle_star", "hammer_flip", "giant_swing", "ultra_giant_swing", "stone_smash", "air_drop", "smash_shield",
@@ -40,6 +41,8 @@ CARDS = {
     "counting_needles", "falling_spine", "wall_stick",
     "cutter_strike", "cutter_boomerang", "hyper_boomerang", "cutter_dash", "revv_up", "sweep_cutter", "sharp_cutter",
     "mince_meat", "cleaving_cutter",
+    "smash_punch", "foe_grab", "force_blast", "giga_force_blast", "mega_force_blast", "fighters_grit", "rising_break",
+    "judo_throw", "star_power",
 )}
 
 # Super Star Ultra "General Rips": large icons (centre of the first one, then the pitch between them)
@@ -135,6 +138,11 @@ PAINT_CELL = 32
 CUTTER_BLADES = [(823, 9, 854, 32), (860, 36, 891, 58), (895, 10, 926, 32), (933, 35, 964, 57),
                  (825, 36, 856, 58), (860, 9, 891, 32), (895, 36, 926, 58), (931, 11, 962, 33)]
 CUTTER_CELL = 32
+
+# Fighter's own sheet: the fire shot, then the rising flames, each going out (Visuals/FighterFire.cs relies on the layout)
+FIGHTER_FIRE = [[(835, 51, 890, 83), (898, 52, 928, 82), (941, 53, 957, 81)],
+                [(825, 297, 852, 351), (863, 297, 888, 344), (901, 297, 921, 312)]]
+FIGHTER_CELL = 56
 
 PINK, DARK_PINK = "#d74894", "#5c1038"  # Sts2KirbyTheStarWarrior.Color, and its outline
 SCENES = OUT.parent / "scenes"
@@ -519,6 +527,17 @@ def cutter_blade(sprites: Path) -> Image.Image:
     return image
 
 
+def fighter_fire(sprites: Path) -> Image.Image:
+    sheet, background = find(sprites / "super_star_ultra", "Fighter Kirby"), BODIES["fighter"]["background"]
+    image = Image.new("RGBA", (FIGHTER_CELL * len(FIGHTER_FIRE[0]), FIGHTER_CELL * len(FIGHTER_FIRE)))
+    for row, rects in enumerate(FIGHTER_FIRE):
+        for column, rect in enumerate(rects):
+            sprite = body_frame(sheet, rect, background)
+            image.paste(sprite, (FIGHTER_CELL * column + (FIGHTER_CELL - sprite.width) // 2,
+                                 FIGHTER_CELL * row + (FIGHTER_CELL - sprite.height) // 2))
+    return image
+
+
 def orb(size: int) -> Image.Image:
     """Energy orb, drawn 8 times bigger then shrunk to smooth it."""
     big = 512
@@ -592,6 +611,7 @@ def main() -> None:
     save(power_icon(mouthful, 256), "powers", "big", "inhaled_power.png")
     save(paint_splats(project / "sprites"), "vfx", "paint_splats.png")
     save(cutter_blade(project / "sprites"), "vfx", "cutter_blade.png")
+    save(fighter_fire(project / "sprites"), "vfx", "fighter_fire.png")
     save(Image.open(project / "hud" / "ouch.png").convert("RGBA"), "ui", "ouch.png")
     print(f"{len(CARDS)} cards, {len(icons)} ability icons, {bodies} bodies and UI images written to {OUT}")
 

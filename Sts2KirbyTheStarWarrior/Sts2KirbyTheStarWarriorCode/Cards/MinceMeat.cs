@@ -3,7 +3,6 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 
@@ -21,10 +20,7 @@ public class MinceMeat() : Sts2KirbyTheStarWarriorCard(2, CardType.Skill, CardRa
         ArgumentNullException.ThrowIfNull(play.Target);
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         var vulnerable = play.Target.GetPowerAmount<VulnerablePower>();
-        if (vulnerable <= 0) return;
-        var power = (MinceMeatPower)ModelDb.Power<MinceMeatPower>().ToMutable();
-        power.Turns = DynamicVars["Turns"].IntValue;
-        await PowerCmd.Apply(choiceContext, power, play.Target, vulnerable, Owner.Creature, this);
+        await MinceMeatPower.Apply(choiceContext, play.Target, vulnerable, DynamicVars["Turns"].IntValue, this);
     }
 
     protected override void OnUpgrade() => DynamicVars["Turns"].UpgradeValueBy(1M);

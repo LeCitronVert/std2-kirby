@@ -1,4 +1,6 @@
 {
   "STS2KIRBYTHESTARWARRIOR-ABILITY.title": "Ability",
-  "STS2KIRBYTHESTARWARRIOR-ABILITY.description": "In battle, this card transforms into another when Kirby gets a Copy Ability."
+  "STS2KIRBYTHESTARWARRIOR-ABILITY.description": "In battle, this card transforms into another when Kirby gets a Copy Ability.",
+  "STS2KIRBYTHESTARWARRIOR-MIGHTY.title": "Mighty",
+  "STS2KIRBYTHESTARWARRIOR-MIGHTY.description": "Deals additional damage equal to your [gold]Strength[/gold] and [gold]Vigor[/gold]."
 }

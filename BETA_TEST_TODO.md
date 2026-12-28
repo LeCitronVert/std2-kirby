@@ -196,7 +196,29 @@ Needs a Deploy to game: new images. `ability CUTTER`, or inhale an Axe Ruby Raid
 - [ ] **Mince Meat**: the Strength is back after 2 (3) of the enemy's turns. The Vulnerable stays. Two of them end separately.
 - [ ] Multiplayer: each Kirby's Boomerang follows their own cards, and everyone sees the same debuffs.
 
+## 13. Fighter, 2026-12-28
+
+Needs a Deploy to game: new images. `ability FIGHTER`, or inhale a Brute Ruby Raider, Punch Construct or Seapunk.
+
+- [ ] The ten slots become the sheet's cards, in the fight and in the preview.
+- [ ] **Mighty**: with 2 Strength, Smash Punch deals 9 + 4; with 3 Vigor as well, 9 + 10. The number on the card is the damage dealt. The keyword is shown once, with its tooltip. Every hit of Mega Force Blast and Rising Break gets it, and the Vigor is gone after the card.
+- [ ] **Force Blast**, **Giga Force Blast**: one hit of 7 (8) or 10 (12) per energy. The "Deals" number follows the energy, also with Chemical X.
+- [ ] **Foe Grab**, **Judo Throw**: the Strength is back after the enemy's turn (2 turns upgraded). Two of them end separately. Judo Throw: nothing if it's all blocked.
+- [ ] **Mince Meat** (Cutter) still works: its power now shares its code with these two.
+- [ ] **Somersault Kick**: the enemy loses 1 (2) Strength and Kirby gains it, for good.
+- [ ] **Fighter's Grit**, **Star Power**: each turn's Strength and Vigor.
+- [ ] The fire shots fly to the enemy and go out; Rising Break's flames rise on it, 3 times.
+- [ ] Multiplayer: same damage and Strength for everyone.
+
 ## Decisions I made
+
+### Fighter, 2026-12-28
+
+- Mighty counts the Strength and Vigor a second time, on top of their usual bonus, for each hit. Negative Strength only counts once.
+- Force Blast's Mighty is added once, not for each energy: it's one hit.
+- Judo Throw is an Attack, since it deals damage, though it's in the "Other Skills" slot.
+- Somersault Kick gives Kirby the Strength even if the enemy's Artifact stops the loss.
+- Sheet's "Sommersault Kick" is spelled "Somersault Kick" in the game.
 
 ### Abilities end with the fight, and Cutter, 2026-12-28
 

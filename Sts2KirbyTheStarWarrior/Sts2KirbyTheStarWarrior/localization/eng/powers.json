@@ -95,5 +95,11 @@
   "STS2KIRBYTHESTARWARRIOR-SWEEP_CUTTER_POWER.smartDescription": "Your [gold]Boomerang[/gold] attacks hit [blue]{Amount}[/blue] additional {Amount:plural:time|times}.",
   "STS2KIRBYTHESTARWARRIOR-CLEAVING_CUTTER_POWER.title": "Cleaving Cutter",
   "STS2KIRBYTHESTARWARRIOR-CLEAVING_CUTTER_POWER.description": "Your [gold]Boomerang[/gold] effects apply more.",
-  "STS2KIRBYTHESTARWARRIOR-CLEAVING_CUTTER_POWER.smartDescription": "Your [gold]Boomerang[/gold] effects apply [blue]{Amount}[/blue] more."
+  "STS2KIRBYTHESTARWARRIOR-CLEAVING_CUTTER_POWER.smartDescription": "Your [gold]Boomerang[/gold] effects apply [blue]{Amount}[/blue] more.",
+  "STS2KIRBYTHESTARWARRIOR-FIGHTERS_GRIT_POWER.title": "Fighter's Grit",
+  "STS2KIRBYTHESTARWARRIOR-FIGHTERS_GRIT_POWER.description": "At the start of your turn, gain [gold]Strength[/gold].",
+  "STS2KIRBYTHESTARWARRIOR-FIGHTERS_GRIT_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Strength[/gold].",
+  "STS2KIRBYTHESTARWARRIOR-STAR_POWER_POWER.title": "Star Power",
+  "STS2KIRBYTHESTARWARRIOR-STAR_POWER_POWER.description": "At the start of your turn, gain [gold]Vigor[/gold].",
+  "STS2KIRBYTHESTARWARRIOR-STAR_POWER_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Vigor[/gold]."
 }

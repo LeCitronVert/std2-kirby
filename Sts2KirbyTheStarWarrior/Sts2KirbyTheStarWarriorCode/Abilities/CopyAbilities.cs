@@ -38,7 +38,22 @@ public static class CopyAbilities
             [AbilitySlot.OtherPower] = "STS2KIRBYTHESTARWARRIOR-CLEAVING_CUTTER",
         },
     };
-    public static readonly CopyAbility Fighter = new("FIGHTER");
+    public static readonly CopyAbility Fighter = new("FIGHTER")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "STS2KIRBYTHESTARWARRIOR-SMASH_PUNCH",
+            [AbilitySlot.Defend] = "STS2KIRBYTHESTARWARRIOR-FOE_GRAB",
+            [AbilitySlot.Inhale] = "STS2KIRBYTHESTARWARRIOR-FORCE_BLAST",
+            [AbilitySlot.HypernovaInhale] = "STS2KIRBYTHESTARWARRIOR-GIGA_FORCE_BLAST",
+            [AbilitySlot.AbilityAttack] = "STS2KIRBYTHESTARWARRIOR-MEGA_FORCE_BLAST",
+            [AbilitySlot.AbilitySkill] = "STS2KIRBYTHESTARWARRIOR-SOMERSAULT_KICK",
+            [AbilitySlot.AbilityPower] = "STS2KIRBYTHESTARWARRIOR-FIGHTERS_GRIT",
+            [AbilitySlot.OtherAttack] = "STS2KIRBYTHESTARWARRIOR-RISING_BREAK",
+            [AbilitySlot.OtherSkill] = "STS2KIRBYTHESTARWARRIOR-JUDO_THROW",
+            [AbilitySlot.OtherPower] = "STS2KIRBYTHESTARWARRIOR-STAR_POWER",
+        },
+    };
     public static readonly CopyAbility Fire = new("FIRE");
     public static readonly CopyAbility Ghost = new("GHOST");
     public static readonly CopyAbility Hammer = new("HAMMER");
