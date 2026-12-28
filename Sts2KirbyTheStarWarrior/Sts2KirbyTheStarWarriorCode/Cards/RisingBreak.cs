@@ -11,7 +11,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Visuals;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Fighter's: deal 4 (5) damage 3 times. Mighty.</summary>
-public class RisingBreak() : Sts2KirbyTheStarWarriorCard(2, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
+public class RisingBreak() : AbilityReplacementCard(2, CardType.Attack, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [KirbyKeywords.Mighty];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4M, ValueProp.Move), new HitCountVar(3)];

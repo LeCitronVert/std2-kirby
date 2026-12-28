@@ -14,7 +14,7 @@ namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Fighter's X cards: one hit that deals an amount of damage for each energy. Mighty.</summary>
 public abstract class ForceBlastCard(decimal damagePerEnergy, decimal upgrade, float shotScale) :
-    Sts2KirbyTheStarWarriorCard(0, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
+    AbilityReplacementCard(0, CardType.Attack, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [KirbyKeywords.Mighty];
     protected override bool HasEnergyCostX => true;

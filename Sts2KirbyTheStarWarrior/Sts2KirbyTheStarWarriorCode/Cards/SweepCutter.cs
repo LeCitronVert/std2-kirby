@@ -9,7 +9,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Cutter's: Boomerang attacks hit an additional time. Costs 1 less upgraded.</summary>
-public class SweepCutter() : Sts2KirbyTheStarWarriorCard(2, CardType.Power, CardRarity.Token, TargetType.Self)
+public class SweepCutter() : AbilityReplacementCard(2, CardType.Power, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SweepCutterPower>(1M)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [KirbyHoverTips.Boomerang];

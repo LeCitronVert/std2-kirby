@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Fighter's: steal 1 (2) Strength from the enemy.</summary>
-public class SomersaultKick() : Sts2KirbyTheStarWarriorCard(2, CardType.Skill, CardRarity.Token, TargetType.AnyEnemy)
+public class SomersaultKick() : AbilityReplacementCard(2, CardType.Skill, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(1M)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];

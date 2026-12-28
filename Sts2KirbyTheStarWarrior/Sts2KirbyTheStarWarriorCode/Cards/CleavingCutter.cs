@@ -9,7 +9,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Cutter's: adds 1 (2) to the Boomerang effects.</summary>
-public class CleavingCutter() : Sts2KirbyTheStarWarriorCard(1, CardType.Power, CardRarity.Token, TargetType.Self)
+public class CleavingCutter() : AbilityReplacementCard(1, CardType.Power, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<CleavingCutterPower>(1M)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [KirbyHoverTips.Boomerang];

@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Cutter's: deal 4 (6) damage. Gain Block equal to the enemy's Weak, then remove it.</summary>
-public class CutterDash() : Sts2KirbyTheStarWarriorCard(1, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
+public class CutterDash() : AbilityReplacementCard(1, CardType.Attack, TargetType.AnyEnemy)
 {
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4M, ValueProp.Move)];

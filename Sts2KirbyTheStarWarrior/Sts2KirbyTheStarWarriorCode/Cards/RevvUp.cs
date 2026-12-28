@@ -8,7 +8,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Cutter's: the next Attack hits 2 (4) additional times.</summary>
-public class RevvUp() : Sts2KirbyTheStarWarriorCard(2, CardType.Skill, CardRarity.Token, TargetType.Self)
+public class RevvUp() : AbilityReplacementCard(2, CardType.Skill, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<RevvUpPower>(2M)];
 

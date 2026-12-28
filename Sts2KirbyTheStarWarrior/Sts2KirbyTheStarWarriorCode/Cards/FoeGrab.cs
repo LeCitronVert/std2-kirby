@@ -9,7 +9,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Fighter's: the enemy loses 2 Strength this turn (for 2 turns).</summary>
-public class FoeGrab() : Sts2KirbyTheStarWarriorCard(1, CardType.Skill, CardRarity.Token, TargetType.AnyEnemy)
+public class FoeGrab() : AbilityReplacementCard(1, CardType.Skill, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("StrengthLoss", 2M), new DynamicVar("Turns", 1M)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];

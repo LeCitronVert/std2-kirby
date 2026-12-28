@@ -11,7 +11,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Visuals;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Fighter's: deal 8 (9) damage twice. Mighty.</summary>
-public class MegaForceBlast() : Sts2KirbyTheStarWarriorCard(2, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
+public class MegaForceBlast() : AbilityReplacementCard(2, CardType.Attack, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [KirbyKeywords.Mighty];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8M, ValueProp.Move), new HitCountVar(2)];

@@ -13,7 +13,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Visuals;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Cutter's: deal 9 (11) damage. Boomerang 2.</summary>
-public class CutterStrike() : Sts2KirbyTheStarWarriorCard(1, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
+public class CutterStrike() : AbilityReplacementCard(1, CardType.Attack, TargetType.AnyEnemy)
 {
     protected override HashSet<CardTag> CanonicalTags => [KirbyCardTags.Boomerang];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

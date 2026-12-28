@@ -8,7 +8,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Visuals;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Animal's: deal 2 damage 3 (4) times.</summary>
-public class AnimalStrike() : Sts2KirbyTheStarWarriorCard(1, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
+public class AnimalStrike() : AbilityReplacementCard(1, CardType.Attack, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(2M, ValueProp.Move), new HitCountVar(3)];
 

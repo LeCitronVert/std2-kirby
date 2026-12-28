@@ -9,7 +9,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Fighter's: gain 2 Strength at the start of each turn. Costs 1 less upgraded.</summary>
-public class FightersGrit() : Sts2KirbyTheStarWarriorCard(2, CardType.Power, CardRarity.Token, TargetType.Self)
+public class FightersGrit() : AbilityReplacementCard(2, CardType.Power, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FightersGritPower>(2M)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];

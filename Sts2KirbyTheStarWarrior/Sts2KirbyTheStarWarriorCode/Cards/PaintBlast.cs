@@ -12,7 +12,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Visuals;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Paint's: (double the Paint Charge,) deal 10 damage to ALL enemies plus the Paint Charge, and lose Paint.</summary>
-public class PaintBlast() : Sts2KirbyTheStarWarriorCard(1, CardType.Attack, CardRarity.Token, TargetType.AllEnemies)
+public class PaintBlast() : AbilityReplacementCard(1, CardType.Attack, TargetType.AllEnemies)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<PaintChargePower>(), KirbyHoverTips.CopyAbility];

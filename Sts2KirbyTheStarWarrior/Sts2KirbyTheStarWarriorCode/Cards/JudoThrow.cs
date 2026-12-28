@@ -11,7 +11,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Fighter's: deal 1 damage. The enemy loses as much Strength as the unblocked damage, this turn (for 2 turns). Mighty.</summary>
-public class JudoThrow() : Sts2KirbyTheStarWarriorCard(2, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
+public class JudoThrow() : AbilityReplacementCard(2, CardType.Attack, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [KirbyKeywords.Mighty];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(1M, ValueProp.Move), new DynamicVar("Turns", 1M)];

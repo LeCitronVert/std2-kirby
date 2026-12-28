@@ -10,7 +10,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Needle's: deal 9 (12) damage. The enemy loses Strength equal to the Thorns until the end of its turn.</summary>
-public class FallingSpine() : Sts2KirbyTheStarWarriorCard(2, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
+public class FallingSpine() : AbilityReplacementCard(2, CardType.Attack, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9M, ValueProp.Move)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

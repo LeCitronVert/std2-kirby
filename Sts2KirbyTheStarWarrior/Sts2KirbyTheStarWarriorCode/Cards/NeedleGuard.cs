@@ -10,7 +10,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Needle's: gain Block equal to the Thorns.</summary>
-public class NeedleGuard() : Sts2KirbyTheStarWarriorCard(1, CardType.Skill, CardRarity.Token, TargetType.Self)
+public class NeedleGuard() : AbilityReplacementCard(1, CardType.Skill, TargetType.Self)
 {
     /// <summary>The sheet gives it no upgrade.</summary>
     public override int MaxUpgradeLevel => 0;

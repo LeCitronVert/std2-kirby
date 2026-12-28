@@ -11,7 +11,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Visuals;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Animal's: deal 1 damage, and 14 (17) more with at least 5 Strength.</summary>
-public class Scratch() : Sts2KirbyTheStarWarriorCard(1, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
+public class Scratch() : AbilityReplacementCard(1, CardType.Attack, TargetType.AnyEnemy)
 {
     private const int StrengthNeeded = 5;
 

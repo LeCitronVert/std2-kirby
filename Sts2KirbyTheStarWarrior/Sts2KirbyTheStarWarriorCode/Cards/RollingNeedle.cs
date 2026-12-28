@@ -10,7 +10,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Needle's: deal damage equal to the Thorns X times.</summary>
-public class RollingNeedle() : Sts2KirbyTheStarWarriorCard(0, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
+public class RollingNeedle() : AbilityReplacementCard(0, CardType.Attack, TargetType.AnyEnemy)
 {
     /// <summary>The sheet gives it no upgrade.</summary>
     public override int MaxUpgradeLevel => 0;

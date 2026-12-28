@@ -53,7 +53,8 @@ public class AutomaticAbility(CharacterModel character) : CopyAbility(IdPrefix +
                 Ancients(character.StartingDeck.OfType<ITranscendenceCard>().Select(c => c.GetTranscendenceTransformedCard())),
                 Ancients(pool),
                 Ancients(ModelDb.CardPool<EventCardPool>().AllCards),
-                Ancients(ModelDb.AllCharacterCardPools.SelectMany(p => p.AllCards)).Where(c => c is not HypernovaInhale),
+                Ancients(ModelDb.AllCharacterCardPools.SelectMany(p => p.AllCards))
+                    .Where(c => c is not (HypernovaInhale or AbilityReplacementCard)),
             ],
             AbilitySlot.AbilityAttack => [Always(pool, CardType.Attack, CardRarity.Rare)],
             AbilitySlot.AbilitySkill => [Always(pool, CardType.Skill, CardRarity.Rare)],

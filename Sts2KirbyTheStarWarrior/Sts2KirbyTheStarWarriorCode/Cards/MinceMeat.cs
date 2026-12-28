@@ -9,7 +9,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Cutter's: the enemy loses Strength equal to its Vulnerable for 2 (3) turns.</summary>
-public class MinceMeat() : Sts2KirbyTheStarWarriorCard(2, CardType.Skill, CardRarity.Token, TargetType.AnyEnemy)
+public class MinceMeat() : AbilityReplacementCard(2, CardType.Skill, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Turns", 2M)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

@@ -1,6 +1,9 @@
 ﻿using BaseLib.Abstracts;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Extensions;
 using Godot;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Unlocks;
+using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Character;
 
@@ -20,4 +23,8 @@ public class Sts2KirbyTheStarWarriorCardPool : CustomCardPoolModel
     public override Color EnergyOutlineColor => Sts2KirbyTheStarWarrior.OutlineColor;
 
     public override bool IsColorless => false;
+
+    /// <summary>What rewards, shops and random cards pick from: not the abilities' cards, which have normal rarities.</summary>
+    protected override IEnumerable<CardModel> FilterThroughEpochs(UnlockState unlockState, IEnumerable<CardModel> cards) =>
+        base.FilterThroughEpochs(unlockState, cards).Where(c => c is not AbilityReplacementCard);
 }

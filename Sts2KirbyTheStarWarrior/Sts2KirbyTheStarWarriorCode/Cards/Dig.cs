@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Animal's: gain 2 Block 3 (4) times.</summary>
-public class Dig() : Sts2KirbyTheStarWarriorCard(1, CardType.Skill, CardRarity.Token, TargetType.Self)
+public class Dig() : AbilityReplacementCard(1, CardType.Skill, TargetType.Self)
 {
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(2M, ValueProp.Move), new RepeatVar(3)];

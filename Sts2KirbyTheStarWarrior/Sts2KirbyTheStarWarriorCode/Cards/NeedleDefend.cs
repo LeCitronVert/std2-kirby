@@ -10,7 +10,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Needle's: gain 6 (8) Block, and 3 more with at least 5 Thorns.</summary>
-public class NeedleDefend() : Sts2KirbyTheStarWarriorCard(1, CardType.Skill, CardRarity.Token, TargetType.Self)
+public class NeedleDefend() : AbilityReplacementCard(1, CardType.Skill, TargetType.Self)
 {
     private const int ThornsNeeded = 5;
 

@@ -10,7 +10,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Needle's: deal damage equal to the Thorns to ALL enemies.</summary>
-public class NeedleBurst() : Sts2KirbyTheStarWarriorCard(2, CardType.Attack, CardRarity.Token, TargetType.AllEnemies)
+public class NeedleBurst() : AbilityReplacementCard(2, CardType.Attack, TargetType.AllEnemies)
 {
     /// <summary>The sheet gives it no upgrade.</summary>
     public override int MaxUpgradeLevel => 0;

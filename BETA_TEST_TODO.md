@@ -224,7 +224,18 @@ Needs a Deploy to game: new images. `ability ANIMAL`, or inhale a Mawler, Test S
 - [ ] **Scratch**: 1 damage, or 15 (18) with 5 Strength or more, plus the Strength. It glows gold then, and the "Deals" number is right.
 - [ ] **Animal Strength**: 3 (5) Strength, gone at the end of the third turn. Two of them end separately.
 
+## 16. Rarities of the abilities' cards, 2026-12-28
+
+- [ ] In the compendium, each ability's cards have the rarity of what they replace: Strike, Defend and Inhale Common, Hypernova Inhale Ancient, "Other" ones Uncommon, Ability Attack / Skill / Power Rare.
+- [ ] The Ancient ones (Giga Force Blast, Hyper Boomerang, Hyper Drill, Needle Burst) look right in the Ancient frame, like Hypernova Inhale: their art is the normal size.
+- [ ] They still never show up in card rewards, shops, Dusty Tome or random card effects. Only in the ability's own reward after a fight.
+
 ## Decisions I made
+
+### Rarities of the abilities' cards, 2026-12-28
+
+- A card with several slots takes the rarity of the first one in the tab: Animal Strength is Rare, Needle Charge, Paint Charge and Paint Blast are Common.
+- Cards of the game and of other mods keep their own rarity.
 
 ### Animal, 2026-12-28
 

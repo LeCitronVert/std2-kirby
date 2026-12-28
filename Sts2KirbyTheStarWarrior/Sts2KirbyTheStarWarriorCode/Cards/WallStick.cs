@@ -9,7 +9,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
 /// <summary>Needle's: when an enemy takes damage from the Thorns, they're all turned into Poison on it.</summary>
-public class WallStick() : Sts2KirbyTheStarWarriorCard(2, CardType.Power, CardRarity.Token, TargetType.Self)
+public class WallStick() : AbilityReplacementCard(2, CardType.Power, TargetType.Self)
 {
     /// <summary>The sheet gives it no upgrade.</summary>
     public override int MaxUpgradeLevel => 0;
