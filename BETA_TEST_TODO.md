@@ -83,6 +83,7 @@ It compiles (0 errors, 0 warnings, every localization key present). First in-gam
 - [ ] Multiplayer: one Kirby dies, the others play on; he comes back at his place if revived.
 - [ ] `ability BEAM` in a fight gives the ability at once; Tab completes the IDs. A typo says it's not found.
 - [ ] `ability BEAM` outside of a fight: he has it at the start of the next one.
+- [ ] `ability NONE` in a fight: the ability, its Ouch! and its cards go, Wheelie Rider too. Outside of a fight, the next one starts without the ability. Without an ability, it says so.
 - [ ] Multiplayer: `ability` gives it to the player who typed it, on every screen.
 
 ## 6. Characters' replacements and gauges, 2026-12-27
