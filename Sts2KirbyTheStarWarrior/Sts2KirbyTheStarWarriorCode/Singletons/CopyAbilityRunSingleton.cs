@@ -8,10 +8,11 @@ using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
+using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Potions;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Singletons;
 
-/// <summary>What happens around fights: an ability gained since the last one starts, and the one he has at the end is lost for a card reward.</summary>
+/// <summary>What happens around fights: an ability gained since the last one starts, and the one he has at the end is lost for a card reward and its potion.</summary>
 public class CopyAbilityRunSingleton() : CustomSingletonModel(HookType.Run)
 {
     private const int RewardCards = 3;
@@ -33,7 +34,7 @@ public class CopyAbilityRunSingleton() : CustomSingletonModel(HookType.Run)
 
     /// <summary>
     /// The additional card reward, with the ability's cards only, or the ones it takes random cards from when it
-    /// has none. Added here rather than at the end of the combat because
+    /// has none, and the potion that gives the ability back. Added here rather than at the end of the combat because
     /// the game can't save a reward made of a list of cards: this also runs when continuing a run on its rewards.
     /// </summary>
     public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom? room)
@@ -47,6 +48,7 @@ public class CopyAbilityRunSingleton() : CustomSingletonModel(HookType.Run)
             ? new CardReward(cards, CardCreationSource.Encounter, player, roomOptions)
             : new CardReward(new CardCreationOptions(ability.RandomPools, roomOptions.Source, roomOptions.RarityOdds),
                 RewardCards, player));
+        if (AbilityStars.Of(ability) is { } star) rewards.Add(new PotionReward(star.ToMutable(), player));
         return true;
     }
 

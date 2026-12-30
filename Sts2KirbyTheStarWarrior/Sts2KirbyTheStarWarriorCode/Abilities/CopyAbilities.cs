@@ -47,8 +47,35 @@ public static class CopyAbilities
             [AbilitySlot.OtherPower] = "STS2KIRBYTHESTARWARRIOR-BEAM_WHIP",
         },
     };
-    public static readonly CopyAbility Bomb = new("BOMB");
-    public static readonly CopyAbility Cook = new("COOK");
+    public static readonly CopyAbility Bomb = new("BOMB")
+    {
+        Unchanged = [AbilitySlot.Defend],
+        Cards =
+        {
+            [AbilitySlot.Strike] = "STS2KIRBYTHESTARWARRIOR-BOMB_THROW",
+            [AbilitySlot.Inhale] = "STS2KIRBYTHESTARWARRIOR-STOCK_UP",
+            [AbilitySlot.HypernovaInhale] = "STS2KIRBYTHESTARWARRIOR-BONUS_BOMBS",
+            [AbilitySlot.AbilityAttack] = "STS2KIRBYTHESTARWARRIOR-BOMB_BOWL",
+            [AbilitySlot.AbilitySkill] = "STS2KIRBYTHESTARWARRIOR-BOMBS_AWAY",
+            [AbilitySlot.AbilityPower] = "STS2KIRBYTHESTARWARRIOR-LONGER_FUSE",
+            [AbilitySlot.OtherAttack] = "STS2KIRBYTHESTARWARRIOR-CHAIN_BOMB",
+            [AbilitySlot.OtherSkill] = "STS2KIRBYTHESTARWARRIOR-STOCK_UP",
+            [AbilitySlot.OtherPower] = "STS2KIRBYTHESTARWARRIOR-BEAUTIFUL_FIREWORKS",
+        },
+    };
+    public static readonly CopyAbility Cook = new("COOK")
+    {
+        Unchanged =
+        [
+            AbilitySlot.Strike, AbilitySlot.Defend, AbilitySlot.AbilityAttack, AbilitySlot.AbilitySkill, AbilitySlot.AbilityPower,
+            AbilitySlot.OtherAttack, AbilitySlot.OtherSkill, AbilitySlot.OtherPower,
+        ],
+        Cards =
+        {
+            [AbilitySlot.Inhale] = "STS2KIRBYTHESTARWARRIOR-COOK",
+            [AbilitySlot.HypernovaInhale] = "STS2KIRBYTHESTARWARRIOR-COOK_AND_TAKEOUT",
+        },
+    };
     public static readonly CopyAbility Copy = new("COPY");
     public static readonly CopyAbility Crash = new("CRASH");
     public static readonly CopyAbility Cupid = new("CUPID");

@@ -1,5 +1,6 @@
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
+using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Powers;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 
@@ -19,6 +20,21 @@ public static class KirbyHoverTips
     public static IHoverTip Boomerang => new HoverTip(
         new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-BOOMERANG.title"),
         new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-BOOMERANG.description"));
+
+    /// <summary>What "Bomb X" and unused Bombs do.</summary>
+    public static IHoverTip Bomb => new HoverTip(
+        new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-BOMB.title"),
+        new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-BOMB.description"));
+
+    /// <summary>What a bundle of bombs is about to do, on its icon.</summary>
+    public static IHoverTip BombBundle(BombPower bundle)
+    {
+        var description = new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-BOMB_BUNDLE.description");
+        description.Add("Bombs", bundle.Amount);
+        description.Add("Turns", bundle.TurnsLeft);
+        description.Add("Damage", bundle.ExplosionDamage);
+        return new HoverTip(new LocString("static_hover_tips", "STS2KIRBYTHESTARWARRIOR-BOMB_BUNDLE.title"), description);
+    }
 
     /// <summary>Which ability a creature gives, on the icon above it.</summary>
     public static IHoverTip Gives(CopyAbility? ability)

@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Models;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Potions;
@@ -8,6 +9,10 @@ namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Potions;
 /// </summary>
 public static class AbilityStars
 {
+    /// <summary>The potion that gives that ability.</summary>
+    public static AbilityStarPotion? Of(CopyAbility ability) =>
+        ModelDb.AllPotions.OfType<AbilityStarPotion>().FirstOrDefault(star => star.Ability == ability);
+
     public sealed class AnimalAbilityStar() : AbilityStarPotion(CopyAbilities.Animal);
     public sealed class BeamAbilityStar() : AbilityStarPotion(CopyAbilities.Beam);
     public sealed class BombAbilityStar() : AbilityStarPotion(CopyAbilities.Bomb);

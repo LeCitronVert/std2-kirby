@@ -86,5 +86,7 @@
   "STS2KIRBYTHESTARWARRIOR-MIX_ABILITY_STAR.title": "Mix Ability Star",
   "STS2KIRBYTHESTARWARRIOR-MIX_ABILITY_STAR.description": "Choose 1 of 3 random [gold]Copy Abilities[/gold] to gain, and reset your [gold]Ouch![/gold]",
   "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_ESSENCE.title": "Copy Ability Essence",
-  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_ESSENCE.description": "Choose a [gold]Copy Ability[/gold] to gain, and reset your [gold]Ouch![/gold]"
+  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_ESSENCE.description": "Choose a [gold]Copy Ability[/gold] to gain, and reset your [gold]Ouch![/gold]",
+  "STS2KIRBYTHESTARWARRIOR-LEFTOVERS.title": "Leftovers",
+  "STS2KIRBYTHESTARWARRIOR-LEFTOVERS.description": "Give a player [blue]{Amount}[/blue] [gold]Block[/gold]."
 }

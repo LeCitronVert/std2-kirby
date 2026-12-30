@@ -62,5 +62,9 @@
   "STS2KIRBYTHESTARWARRIOR-SPITTING.description": "An attack that shoots something out of Kirby's mouth. Some cards only affect these attacks.",
   "STS2KIRBYTHESTARWARRIOR-CHOOSE_ABILITY.title": "Choose a Copy Ability",
   "STS2KIRBYTHESTARWARRIOR-BOOMERANG.title": "Boomerang",
-  "STS2KIRBYTHESTARWARRIOR-BOOMERANG.description": "All your [gold]Boomerang[/gold] cards alternate between applying [gold]Weak[/gold] and [gold]Vulnerable[/gold] each time you play any card."
+  "STS2KIRBYTHESTARWARRIOR-BOOMERANG.description": "All your [gold]Boomerang[/gold] cards alternate between applying [gold]Weak[/gold] and [gold]Vulnerable[/gold] each time you play any card.",
+  "STS2KIRBYTHESTARWARRIOR-BOMB.title": "Bomb",
+  "STS2KIRBYTHESTARWARRIOR-BOMB.description": "[gold]Bomb X[/gold]: Needs and uses X of your [gold]Bombs[/gold], the oldest first.\nUnused [gold]Bombs[/gold] explode after 2 turns, dealing 2 damage and applying 1 [gold]Burnt[/gold] each to whoever holds them.",
+  "STS2KIRBYTHESTARWARRIOR-BOMB_BUNDLE.title": "Bombs",
+  "STS2KIRBYTHESTARWARRIOR-BOMB_BUNDLE.description": "[blue]{Bombs}[/blue] {Bombs:plural:Bomb|Bombs}. {Turns:plural:Explode at the end of their holder's turn|Explode in [blue]{}[/blue] turns}, dealing [blue]{Damage}[/blue] damage and applying [blue]{Bombs}[/blue] [gold]Burnt[/gold] to the holder."
 }

@@ -3,8 +3,8 @@
   "STS2KIRBYTHESTARWARRIOR-OUCH_POWER.description": "Taking unblocked attack damage while having a [gold]Copy Ability[/gold] gives 1 [gold]Ouch![/gold]\nAt the maximum (normally 3), Kirby loses his [gold]Copy Ability[/gold].\nResets when the [gold]Copy Ability[/gold] is lost.",
   "STS2KIRBYTHESTARWARRIOR-OUCH_POWER.smartDescription": "Taking unblocked attack damage while having a [gold]Copy Ability[/gold] gives 1 [gold]Ouch![/gold]\nAt the maximum (normally 3), Kirby loses his [gold]Copy Ability[/gold].\nResets when the [gold]Copy Ability[/gold] is lost.",
   "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_POWER.title": "{Ability} Ability",
-  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_POWER.description": "Kirby has copied an ability that changes all of his [gold]Ability[/gold] cards!\nAt the maximum [gold]Ouch![/gold] (normally 3), he loses it and the cards change back. It also ends with the fight.\nIf you end the fight with this ability, get an additional card reward with cards from that ability only: you keep them in your deck even without the ability!",
-  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_POWER.smartDescription": "Kirby has copied an ability that changes all of his [gold]Ability[/gold] cards!\nAt the maximum [gold]Ouch![/gold] (normally 3), he loses it and the cards change back. It also ends with the fight.\nIf you end the fight with this ability, get an additional card reward with cards from that ability only: you keep them in your deck even without the ability!",
+  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_POWER.description": "Kirby has copied an ability that changes all of his [gold]Ability[/gold] cards!\nAt the maximum [gold]Ouch![/gold] (normally 3), he loses it and the cards change back. It also ends with the fight.\nIf you end the fight with this ability, get its [gold]Ability Star[/gold] and an additional card reward with cards from that ability only: you keep them in your deck even without the ability!",
+  "STS2KIRBYTHESTARWARRIOR-COPY_ABILITY_POWER.smartDescription": "Kirby has copied an ability that changes all of his [gold]Ability[/gold] cards!\nAt the maximum [gold]Ouch![/gold] (normally 3), he loses it and the cards change back. It also ends with the fight.\nIf you end the fight with this ability, get its [gold]Ability Star[/gold] and an additional card reward with cards from that ability only: you keep them in your deck even without the ability!",
   "STS2KIRBYTHESTARWARRIOR-INHALED_POWER.title": "Inhaled",
   "STS2KIRBYTHESTARWARRIOR-INHALED_POWER.description": "In Kirby's mouth. Can't be targeted or hit.\nFreed at the end of Kirby's turn.",
   "STS2KIRBYTHESTARWARRIOR-INHALED_POWER.smartDescription": "In Kirby's mouth. {OnPlayer:You can still play cards.|Can't be targeted or hit.}\nFreed at the end of Kirby's turn.",
@@ -125,5 +125,14 @@
   "STS2KIRBYTHESTARWARRIOR-WAVE_BEAM_POWER.smartDescription": "Your Attacks deal [blue]{Amount}[/blue] additional damage for [blue]{Turns}[/blue] {Turns:plural:turn|turns}.",
   "STS2KIRBYTHESTARWARRIOR-BEAM_WHIP_POWER.title": "Beam Whip",
   "STS2KIRBYTHESTARWARRIOR-BEAM_WHIP_POWER.description": "Whenever you attack an enemy, remove random buffs from it.",
-  "STS2KIRBYTHESTARWARRIOR-BEAM_WHIP_POWER.smartDescription": "Whenever you attack an enemy, remove [blue]{Amount}[/blue] random {Amount:plural:buff|buffs} from it."
+  "STS2KIRBYTHESTARWARRIOR-BEAM_WHIP_POWER.smartDescription": "Whenever you attack an enemy, remove [blue]{Amount}[/blue] random {Amount:plural:buff|buffs} from it.",
+  "STS2KIRBYTHESTARWARRIOR-BOMB_POWER.title": "Bomb",
+  "STS2KIRBYTHESTARWARRIOR-BOMB_POWER.description": "Explode after 2 turns, dealing 2 damage and applying 1 [gold]Burnt[/gold] each to whoever holds them.",
+  "STS2KIRBYTHESTARWARRIOR-BOMB_POWER.smartDescription": "Explode after 2 turns, dealing 2 damage and applying 1 [gold]Burnt[/gold] each to whoever holds them.",
+  "STS2KIRBYTHESTARWARRIOR-LONGER_FUSE_POWER.title": "Longer Fuse",
+  "STS2KIRBYTHESTARWARRIOR-LONGER_FUSE_POWER.description": "[gold]Bombs[/gold] you gain take more turns to explode.",
+  "STS2KIRBYTHESTARWARRIOR-LONGER_FUSE_POWER.smartDescription": "[gold]Bombs[/gold] you gain take [blue]{Amount}[/blue] more {Amount:plural:turn|turns} to explode.",
+  "STS2KIRBYTHESTARWARRIOR-BEAUTIFUL_FIREWORKS_POWER.title": "Beautiful Fireworks",
+  "STS2KIRBYTHESTARWARRIOR-BEAUTIFUL_FIREWORKS_POWER.description": "[gold]Bombs[/gold] you gain or apply deal double damage when they explode.",
+  "STS2KIRBYTHESTARWARRIOR-BEAUTIFUL_FIREWORKS_POWER.smartDescription": "[gold]Bombs[/gold] you gain or apply deal double damage when they explode."
 }

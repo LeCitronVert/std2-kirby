@@ -268,7 +268,69 @@ Needs a Deploy to game: new images. `ability BEAM`, or inhale a Shrinker Beetle,
 - [ ] Enemies' attacks still hit an inhaled player (Hey, Buddy!).
 - [ ] With the Shion mod: Abby gives Cutter in Shadow Resurgence. Trixie gives Mirror in the Author Trial: only Super Inhale and Hypernova Inhale should reach her. She comes back in place, and the fight still ends when the hats are gone.
 
+## 21. Bomb, 2026-12-30
+
+Needs a Deploy to game: new images. `ability BOMB`, or inhale a Gas Bomb, Living Fog or Magi Knight.
+
+- [ ] The slots become the sheet's cards, Defend stays, in the fight and in the preview.
+- [ ] **Bomb list**: over Kirby's head, one bomb per bundle, the countdown on it and "x3" above. Red at 1. Readable, nothing under it is hard to click, and hovering it tells the damage. With 5 bundles or more: a second row. While riding, and with Kirby's mouth full.
+- [ ] Enemies' bombs show at their feet, on small and tall enemies, without hiding their health bar.
+- [ ] Bombs gained this turn explode at the end of the next one: 2 damage and 1 Burnt each. Block stops the damage, not the Burnt. No Ouch!.
+- [ ] Two bundles that explode on the same turn, the first one killing the enemy, then Kirby.
+- [ ] **Bomb Throw** with older bombs: uses the oldest bundle, and leaves the new one.
+- [ ] **Bomb Bowl** can't be played with fewer than 3 Bombs. **Bombs Away!** can't without any.
+- [ ] **Bombs Away!**: every enemy gets as many as Kirby had, and he gets them back with a new countdown (not when upgraded). In multiplayer, allies get none.
+- [ ] **Chain Bomb** with X = 0, and upgraded.
+- [ ] **Longer Fuse**: the next Bombs start at 3 (4). **Beautiful Fireworks**: 4 per Bomb, on Kirby too.
+- [ ] Losing the ability keeps the Bombs. The explosion's sound and size are fine.
+- [ ] Multiplayer: everyone sees the same bombs and countdowns.
+
+## 22. Cook, 2026-12-30
+
+Needs a Deploy to game: new images. `ability COOK`, or inhale a Bowlbug (Egg or Nectar), Snapping Jaxfruit, Tough Egg or The Insatiable.
+
+- [ ] Inhale becomes **Cook**, Hypernova Inhale **Cook and a takeout!**. Every other card stays, in the fight and in the preview.
+- [ ] The damage and heal on the card go up by 1 with each card Kirby plays, wherever the card is. Other players' cards don't count.
+- [ ] Strength raises the damage, not the heal. Upgraded: Retain.
+- [ ] Both Exhaust, then the ability is gone: Kirby is back to normal, and his other Cook cards are Inhale again. Without an ability (card kept in the deck): they work and only Exhaust.
+- [ ] Kept in the deck as a reward: the count starts from 0 in each fight.
+- [ ] The pot is in the middle of the enemies, with the right size and speed, with 1 and with 4 enemies.
+- [ ] Killing the last enemy with it still heals, and still gives Leftovers.
+- [ ] **Leftovers**: right amount of Block, on Kirby and on an ally. X in the potion lab. Full potion slots: nothing is given, no error.
+- [ ] Save & Quit with one or two Leftovers of different amounts, then Continue: same amounts. In multiplayer too, for every player.
+
+## 23. Ability Star at the end of a fight, 2026-12-30
+
+- [ ] Ending a fight with an ability: its card reward, and its Ability Star as a potion reward, next to the fight's own potion if there's one. Also with a character's ability.
+- [ ] Without an ability at the end (lost to Ouch!, discarded, Cook as the last blow): neither.
+- [ ] Full potion slots: it stays on the rewards screen until a slot is freed, or can be skipped.
+- [ ] Save & Quit on the rewards, then Continue: it's there once.
+
 ## Decisions I made
+
+### Ability Star at the end of a fight, 2026-12-30
+
+- "That ability's copy essence" is its Ability Star: Copy Ability Essence lets you choose any ability.
+- With Power Combo, only the newest ability gives one, like the card reward.
+
+### Cook, 2026-12-30
+
+- The card counts all plays of its owner's cards since it's in the fight, also while it's in the draw or discard pile. Playing it twice (a replay): the second one counts the first.
+- Both cards Exhaust and discard the ability, asked on 2026-12-30. They can be played without an ability. As with Normal Beam, ending the fight with them loses the ability's card reward.
+- The card that gave the ability (Swallow...) already counts as 1.
+- The heal isn't raised by Strength and the like, only the damage. It's the same whatever the number of enemies.
+- Leftovers has the whole heal as Block, even when Kirby was almost at full HP. Players who are knocked out don't get one. With a count of 0, nobody does.
+- Leftovers can be used on any player, in combat only. It's a Token: never in rewards or the shop.
+
+### Bomb, 2026-12-30
+
+- The Bombs of a bundle explode as one hit, so flat reductions count once per bundle.
+- Bombs are neither a buff nor a debuff: Artifact doesn't block them, Beam Whip doesn't remove them. They aren't in the usual row of icons: the bomb list replaces it.
+- Burnt from an explosion doesn't go down at the end of that same turn. Otherwise 1 Bomb would give none.
+- Longer Fuse only changes the Bombs gained after it, and only Kirby's own. Two of them add up. Two Beautiful Fireworks don't.
+- Chain Bomb applies its Bombs as one bundle, after its hits.
+- The damage of his own Bombs doesn't count for Wrap Star.
+- The sheet's "BOMB!" token isn't a card: the bomb list and the explosion do its job.
 
 ### Beam, 2026-12-30
 

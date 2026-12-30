@@ -10,7 +10,7 @@ import math
 from itertools import groupby
 from pathlib import Path
 
-from PIL import Image, ImageColor, ImageDraw
+from PIL import Image, ImageColor, ImageDraw, ImageFilter
 
 OUT = Path(__file__).resolve().parent.parent / "Sts2KirbyTheStarWarrior" / "images"
 
@@ -22,13 +22,16 @@ CARD_CROPS = {
     "stone_sculpture": (0, 2, 336, 257),
     "cycle_beam": (130, 0, 977, 644), "flare_beam": (0, 90, 734, 648), "beam_blast": (0, 0, 1326, 1008),
     "wave_beam": (290, 0, 1056, 582), "beam_whip": (0, 122, 276, 332),
+    "stocks_up": (0, 95, 538, 504), "chain_bomb": (0, 40, 890, 716), "longer_fuse": (141, 0, 1036, 680),
+    "cook": (274, 0, 1256, 746), "cook_and_a-takeout": (0, 60, 624, 534),
 }
 
 # Art file name -> card ID (without the mod prefix)
 CARDS = {
     "strike": "strike_kirby", "defend": "defend_kirby", "inhale": "inhale",
     "bEaM_AtTaCk_0": "beam_attack", "bEaM_AtTaCk_1": "beam_attack_1", "bEaM_AtTaCk_2": "beam_attack_2",
-    "hover": "float", "sommersault_kick": "somersault_kick",
+    "hover": "float", "sommersault_kick": "somersault_kick", "stocks_up": "stock_up",
+    "cook_and_a-takeout": "cook_and_takeout",
 } | {name: name for name in (
     "slide_kick", "swallow", "star_bullet", "landia", "wheelie_rider", "final_cutter", "vulcan_jab", "smash_kick",
     "twinkle_star", "hammer_flip", "giant_swing", "ultra_giant_swing", "stone_smash", "air_drop", "smash_shield",
@@ -50,6 +53,8 @@ CARDS = {
     "stone_defend", "stone_uppercut", "mighty_uppercut", "stone_sculpture", "hard_as_stone", "turbo_stone",
     "beam_strike", "capture_beam", "beam_charge", "ultra_charge", "beam_revolution", "cycle_beam", "flare_beam",
     "beam_blast", "wave_beam", "beam_whip",
+    "bomb_throw", "bonus_bombs", "bomb_bowl", "bombs_away", "longer_fuse", "chain_bomb", "beautiful_fireworks",
+    "cook",
 )}
 
 # Super Star Ultra "General Rips": large icons (centre of the first one, then the pitch between them)
@@ -172,6 +177,20 @@ BEAM_ICONS = {
     "beam_charge_power": BEAM_ORBS[0], "ultra_charge_power": BEAM_ORBS[3], "wave_beam_power": BEAM_SHOT,
     "capture_beam_power": BEAM_LIGHTNING[1], "flare_beam_power": (320, 717, 340, 734), "beam_whip_power": (360, 766, 378, 784),
 }
+
+# Bomb's own sheet: the bomb with its fuse burning, above the explosion (Visuals/BombEffects.cs relies on the layout)
+BOMB_FUSES = [(5, 399, 27, 425), (30, 395, 56, 425), (61, 392, 89, 425), (94, 390, 122, 425)]
+BOMB_EXPLOSION = [(45, 442, 55, 452), (62, 440, 76, 454), (84, 438, 100, 454), (107, 438, 123, 454)]
+BOMB_CELL = 40
+BOMB_RIGHT, BOMB_BOTTOM = 29, 38  # Of the bomb in its cell: the fuses don't all have the same size
+# Its powers' icons
+BOMB_ICONS = {
+    "bomb_power": BOMB_FUSES[1], "longer_fuse_power": (9, 435, 27, 458), "beautiful_fireworks_power": BOMB_EXPLOSION[2],
+}
+
+# Cook's sheet: the pot on the fire (Visuals/CookingPot.cs relies on the layout), and off it for the Leftovers potion
+COOK_POTS = [(312, 111, 360, 149), (364, 111, 412, 149), (416, 111, 464, 149), (468, 111, 516, 149)]
+COOK_LEFTOVERS = (180, 160, 228, 189)
 
 PINK, DARK_PINK = "#d74894", "#5c1038"  # Sts2KirbyTheStarWarrior.Color, and its outline
 SCENES = OUT.parent / "scenes"
@@ -599,6 +618,32 @@ def beam_effects(sheet: Image.Image) -> Image.Image:
     return image
 
 
+def bomb_effects(sheet: Image.Image) -> Image.Image:
+    image = Image.new("RGBA", (BOMB_CELL * len(BOMB_FUSES), BOMB_CELL * 2))
+    for column, (fuse, explosion) in enumerate(zip(BOMB_FUSES, BOMB_EXPLOSION)):
+        sprite = body_frame(sheet, fuse, BODIES["bomb"]["background"])
+        image.paste(sprite, (BOMB_CELL * column + BOMB_RIGHT - sprite.width, BOMB_BOTTOM - sprite.height))
+        sprite = body_frame(sheet, explosion, BODIES["bomb"]["background"])
+        image.paste(sprite, (BOMB_CELL * column + (BOMB_CELL - sprite.width) // 2,
+                             BOMB_CELL + (BOMB_CELL - sprite.height) // 2))
+    return image
+
+
+def cooking_pot(sheet: Image.Image) -> Image.Image:
+    width, height = COOK_POTS[0][2] - COOK_POTS[0][0], COOK_POTS[0][3] - COOK_POTS[0][1]
+    image = Image.new("RGBA", (width * len(COOK_POTS), height))
+    for column, rect in enumerate(COOK_POTS):
+        image.paste(body_frame(sheet, rect, BODIES["cook"]["background"]), (width * column, 0))
+    return image
+
+
+def outline_of(icon: Image.Image) -> Image.Image:
+    """The icon's shape in white, 2 pixels bigger."""
+    image = Image.new("RGBA", icon.size, "#ffffff")
+    image.putalpha(icon.getchannel("A").filter(ImageFilter.MaxFilter(5)))
+    return image
+
+
 def orb(size: int) -> Image.Image:
     """Energy orb, drawn 8 times bigger then shrunk to smooth it."""
     big = 512
@@ -685,6 +730,18 @@ def main() -> None:
         icon = body_frame(beam, rect, BODIES["beam"]["background"])
         save(power_icon(icon, 64), "powers", f"{name}.png")
         save(power_icon(icon, 256), "powers", "big", f"{name}.png")
+    bomb = Image.open(project / "sprites" / BODIES["bomb"]["sheet"]).convert("RGBA")
+    save(bomb_effects(bomb), "vfx", "bomb_effects.png")
+    for name, rect in BOMB_ICONS.items():
+        icon = body_frame(bomb, rect, BODIES["bomb"]["background"])
+        save(power_icon(icon, 64), "powers", f"{name}.png")
+        save(power_icon(icon, 256), "powers", "big", f"{name}.png")
+    cook = Image.open(project / "sprites" / BODIES["cook"]["sheet"]).convert("RGBA")
+    save(cooking_pot(cook), "vfx", "cooking_pot.png")
+    leftovers = body_frame(cook, COOK_LEFTOVERS, BODIES["cook"]["background"])
+    save(power_icon(leftovers, 64), "potions", "leftovers.png")
+    save(power_icon(leftovers, 256), "potions", "big", "leftovers.png")
+    save(outline_of(power_icon(leftovers, 64)), "potions", "leftovers_outline.png")
     save(Image.open(project / "hud" / "ouch.png").convert("RGBA"), "ui", "ouch.png")
     print(f"{len(CARDS)} cards, {len(icons)} ability icons, {bodies} bodies and UI images written to {OUT}")
 

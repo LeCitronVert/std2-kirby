@@ -6,7 +6,8 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Potions;
 
-/// <summary>"(ability) Ability Star": gain that Copy Ability, and reset Ouch!. Only sold by the shop (<see cref="ShopAbilityStars"/>).</summary>
+/// <summary>"(ability) Ability Star": gain that Copy Ability, and reset Ouch!. Only sold by the shop
+/// (<see cref="ShopAbilityStars"/>), or given at the end of a fight with that ability.</summary>
 public abstract class AbilityStarPotion(CopyAbility ability) : CopyAbilityPotion
 {
     public CopyAbility Ability { get; } = ability;
