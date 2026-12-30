@@ -1,5 +1,6 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -40,17 +41,41 @@ public class CopyAbilityRunSingleton() : CustomSingletonModel(HookType.Run)
         if (room is not CombatRoom || rewards.Count == 0 || CopyAbilityState.ForReward(player) is not { } ability) return false;
 
         var roomOptions = CardCreationOptions.ForRoom(player, room.RoomType);
-        var cards = new List<CardModel>();
-        var pool = ability.AllCards().ToList();
-        while (cards.Count < RewardCards && player.PlayerRng.Rewards.NextItem(pool) is { } card)
-        {
-            pool.Remove(card);
-            cards.Add(player.RunState.CreateCard(card, player));
-        }
+        var cards = PickCards(player, ability, roomOptions.RarityOdds)
+            .Select(card => player.RunState.CreateCard(card, player)).ToList();
         rewards.Add(cards.Count > 0
             ? new CardReward(cards, CardCreationSource.Encounter, player, roomOptions)
             : new CardReward(new CardCreationOptions(ability.RandomPools, roomOptions.Source, roomOptions.RarityOdds),
                 RewardCards, player));
         return true;
     }
+
+    /// <summary>
+    /// Different cards of the ability, with the rarity odds of a normal reward of that fight. The rarity is the one of the
+    /// slot, also for the characters' cards (some are Basic). Never the Ancient one: that needs Hypernova Inhale.
+    /// </summary>
+    private static List<CardModel> PickCards(Player player, CopyAbility ability, CardRarityOddsType odds)
+    {
+        var rng = player.PlayerRng.Rewards;
+        var pool = ability.AllCards().Where(c => AbilityRarities.Of(c.Id.Entry) != CardRarity.Ancient).ToList();
+        var picked = new List<CardModel>();
+        while (picked.Count < RewardCards && pool.Count > 0)
+        {
+            // The base odds: this reward doesn't use up the bad luck protection of the normal ones
+            var rolled = player.PlayerOdds.CardRarity.RollWithBaseOdds(odds, rng);
+            var rarity = FallbackOrder(rolled).First(r => pool.Any(c => AbilityRarities.Of(c.Id.Entry) == r));
+            var card = rng.NextItem(pool.Where(c => AbilityRarities.Of(c.Id.Entry) == rarity).ToList())!;
+            pool.Remove(card);
+            picked.Add(card);
+        }
+        return picked;
+    }
+
+    /// <summary>An ability has few cards: when none is left of the rolled rarity, the closest lower one, then the higher ones.</summary>
+    private static CardRarity[] FallbackOrder(CardRarity rolled) => rolled switch
+    {
+        CardRarity.Rare => [CardRarity.Rare, CardRarity.Uncommon, CardRarity.Common],
+        CardRarity.Uncommon => [CardRarity.Uncommon, CardRarity.Common, CardRarity.Rare],
+        _ => [CardRarity.Common, CardRarity.Uncommon, CardRarity.Rare],
+    };
 }

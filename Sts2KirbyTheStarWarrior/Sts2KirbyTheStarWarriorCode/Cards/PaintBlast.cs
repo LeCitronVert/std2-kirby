@@ -11,7 +11,7 @@ using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Visuals;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Cards;
 
-/// <summary>Paint's: (double the Paint Charge,) deal 10 damage to ALL enemies plus the Paint Charge, and lose Paint.</summary>
+/// <summary>Paint's: deal 10 damage to ALL enemies plus the Paint Charge (twice), then lose all of it and Paint.</summary>
 public class PaintBlast() : AbilityReplacementCard(1, CardType.Attack, TargetType.AllEnemies)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -31,9 +31,8 @@ public class PaintBlast() : AbilityReplacementCard(1, CardType.Attack, TargetTyp
         await DamageCmd.Attack(DynamicVars.CalculatedDamage).FromCard(this, play).TargetingAllOpponents(combatState)
             .BeforeDamage(() => PaintSplats.Throw(Owner.Creature, Enemies))
             .WithHitFx(null, null, "blunt_attack.mp3").Execute(choiceContext);
-        // After the damage, which already counts it twice: the number on the card is then the one that's dealt
-        if (IsUpgraded && Owner.Creature.GetPowerAmount<PaintChargePower>() is > 0 and var charge)
-            await PowerCmd.Apply<PaintChargePower>(choiceContext, Owner.Creature, charge, Owner.Creature, this);
+        // Losing Paint costs nothing once the card is in the deck: spending the charge is what keeps it in check there
+        await PowerCmd.Remove<PaintChargePower>(Owner.Creature);
         // The card can be played without Paint, once taken as a reward
         if (AbilityGauges.Has(Owner, CopyAbilities.Paint)) await CopyAbilityCmd.Lose(Owner);
     }

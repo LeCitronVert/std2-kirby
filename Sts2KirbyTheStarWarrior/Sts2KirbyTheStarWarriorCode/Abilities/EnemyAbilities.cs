@@ -141,5 +141,8 @@ public static class EnemyAbilities
         // Copen and Gunvolt's superbosses (sheet "Character Abilities")
         ["STSGUNVOLTCOPEN-ASIMOV"] = CopyAbilities.AzurePlasma,
         ["STSGUNVOLTCOPEN-NOVA"] = CopyAbilities.AzurePlasma,
+        // Shion the Bruiser's enemies: Abby in Shadow Resurgence (not the pet), and the Procuror
+        ["SHIONTHEBRUISER-SHADOW_ABBY"] = CopyAbilities.Cutter,
+        ["SHIONTHEBRUISER-TRIXIE"] = CopyAbilities.Mirror,
     };
 }

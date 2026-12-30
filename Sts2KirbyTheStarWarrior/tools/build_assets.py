@@ -20,6 +20,8 @@ CARD_CROPS = {
     "mince_meat": (645, 0, 1380, 558), "smash_punch": (130, 0, 727, 454), "force_blast": (120, 0, 717, 454),
     "giga_force_blast": (185, 0, 974, 600), "mega_force_blast": (330, 0, 893, 428),
     "stone_sculpture": (0, 2, 336, 257),
+    "cycle_beam": (130, 0, 977, 644), "flare_beam": (0, 90, 734, 648), "beam_blast": (0, 0, 1326, 1008),
+    "wave_beam": (290, 0, 1056, 582), "beam_whip": (0, 122, 276, 332),
 }
 
 # Art file name -> card ID (without the mod prefix)
@@ -46,6 +48,8 @@ CARDS = {
     "judo_throw", "star_power",
     "animal_strike", "dig", "drill_attack", "hyper_drill", "scratch", "animal_strength",
     "stone_defend", "stone_uppercut", "mighty_uppercut", "stone_sculpture", "hard_as_stone", "turbo_stone",
+    "beam_strike", "capture_beam", "beam_charge", "ultra_charge", "beam_revolution", "cycle_beam", "flare_beam",
+    "beam_blast", "wave_beam", "beam_whip",
 )}
 
 # Super Star Ultra "General Rips": large icons (centre of the first one, then the pitch between them)
@@ -56,8 +60,8 @@ BIG_ICONS = [
 ]
 BIG_CENTER, BIG_PITCH = (760, 53), (65, 80)
 
-# Same sheet, small HUD icons: second row (index in the row)
-SMALL_ICONS = {"cook": 1, "crash": 2, "mike": 3, "paint": 6, "sleep": 7}
+# Same sheet, small HUD icons: second row (index in the row). Mix isn't an ability: it's for its potion
+SMALL_ICONS = {"mix": 0, "cook": 1, "crash": 2, "mike": 3, "paint": 6, "sleep": 7}
 SMALL_CENTER, SMALL_PITCH = (17, 75), 33
 
 # Wheelie Rider's own sheet: top-left corner of its emblem (32 px)
@@ -157,6 +161,17 @@ ANIMAL_CELL = 40
 STONE_ROCK = (253, 1727, 278, 1747)
 STONE_FISTS = [(176, 1880, 198, 1909), (335, 1880, 357, 1909)]
 STONE_CELL = 32
+
+# Beam's own sheet: the orb's sizes, above the shot and the lightning (Visuals/BeamEffects.cs relies on the layout)
+BEAM_ORBS = [(343, 717, 359, 733), (360, 716, 378, 734), (379, 715, 399, 735), (400, 714, 422, 736)]
+BEAM_SHOT = (426, 713, 454, 738)
+BEAM_LIGHTNING = [(357, 744, 373, 757), (375, 742, 391, 757), (393, 742, 409, 754)]
+BEAM_CELL = 32
+# Its powers' icons
+BEAM_ICONS = {
+    "beam_charge_power": BEAM_ORBS[0], "ultra_charge_power": BEAM_ORBS[3], "wave_beam_power": BEAM_SHOT,
+    "capture_beam_power": BEAM_LIGHTNING[1], "flare_beam_power": (320, 717, 340, 734), "beam_whip_power": (360, 766, 378, 784),
+}
 
 PINK, DARK_PINK = "#d74894", "#5c1038"  # Sts2KirbyTheStarWarrior.Color, and its outline
 SCENES = OUT.parent / "scenes"
@@ -573,6 +588,17 @@ def stone_fists(sprites: Path) -> Image.Image:
     return image
 
 
+def beam_effects(sheet: Image.Image) -> Image.Image:
+    rows = (BEAM_ORBS, [BEAM_SHOT, *BEAM_LIGHTNING])
+    image = Image.new("RGBA", (BEAM_CELL * len(BEAM_ORBS), BEAM_CELL * len(rows)))
+    for row, rects in enumerate(rows):
+        for column, rect in enumerate(rects):
+            sprite = body_frame(sheet, rect, BODIES["beam"]["background"])
+            image.paste(sprite, (BEAM_CELL * column + (BEAM_CELL - sprite.width) // 2,
+                                 BEAM_CELL * row + (BEAM_CELL - sprite.height) // 2))
+    return image
+
+
 def orb(size: int) -> Image.Image:
     """Energy orb, drawn 8 times bigger then shrunk to smooth it."""
     big = 512
@@ -653,6 +679,12 @@ def main() -> None:
     save(fighter_fire(project / "sprites"), "vfx", "fighter_fire.png")
     save(animal_claws(project / "sprites"), "vfx", "animal_claws.png")
     save(stone_fists(project / "sprites"), "vfx", "stone_fist.png")
+    beam = Image.open(project / "sprites" / BODIES["beam"]["sheet"]).convert("RGBA")
+    save(beam_effects(beam), "vfx", "beam_effects.png")
+    for name, rect in BEAM_ICONS.items():
+        icon = body_frame(beam, rect, BODIES["beam"]["background"])
+        save(power_icon(icon, 64), "powers", f"{name}.png")
+        save(power_icon(icon, 256), "powers", "big", f"{name}.png")
     save(Image.open(project / "hud" / "ouch.png").convert("RGBA"), "ui", "ouch.png")
     print(f"{len(CARDS)} cards, {len(icons)} ability icons, {bodies} bodies and UI images written to {OUT}")
 

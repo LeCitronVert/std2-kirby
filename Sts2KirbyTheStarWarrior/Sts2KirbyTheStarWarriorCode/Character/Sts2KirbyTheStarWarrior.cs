@@ -26,7 +26,7 @@ public class Sts2KirbyTheStarWarrior : PlaceholderCharacterModel
 
     public override Color NameColor => Color;
     public override CharacterGender Gender => CharacterGender.Neutral;
-    public override int StartingHp => 50;
+    public override int StartingHp => 60;
 
     public override IEnumerable<CardModel> StartingDeck =>
     [

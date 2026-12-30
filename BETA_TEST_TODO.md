@@ -5,7 +5,7 @@ It compiles (0 errors, 0 warnings, every localization key present). First in-gam
 ## 0. Setup
 
 - [ ] Run the **Deploy to game** config in Rider: it builds, exports the `.pck` with MegaDot and installs both.
-- [ ] Kirby shows up on character select: 50 HP, pink name. His button and the screen show him with his bindle in front of the lake, clear of the info panel and the buttons.
+- [ ] Kirby shows up on character select: 60 HP, pink name. His button and the screen show him with his bindle in front of the lake, clear of the info panel and the buttons.
 - [ ] Starting deck: 4 Strike, 4 Defend, 1 Inhale, 1 Slide Kick. Starting relic: Wrap Star.
 
 ## 1. Cards
@@ -149,7 +149,7 @@ Needs a Deploy to game: the new images are in the .pck. None of this has been ru
 - [ ] **Call Friend!**: another Kirby in front, dressed as the ability, in a colour nobody has, facing right, with Kirby's current and maximum HP. He takes attack damage left after Block (what's too much for him goes through), and plays a card of the ability after each of yours. Two friends at once don't make each other play.
 - [ ] **Call Friend!**: out of the next 5 (3) fights, with the count on the deck's card; after Save & Quit too.
 - [ ] **Shop**: 3 Ability Stars on a second row, 2 of enemies' abilities and 1 of a character's; nothing overlaps; buying them, controller navigation, The Courier's refill. Other characters' shops are unchanged.
-- [ ] **Ability Stars, Mix Ability Star, Copy Ability Essence**: in a fight and outside of one, with and without Ouch!, and on Wheelie Rider. The choice screens open outside of fights too.
+- [ ] **Ability Stars, Mix Ability Star, Copy Ability Essence**: in a fight and outside of one, with and without Ouch!, and on Wheelie Rider. The choice screens open outside of fights too. Mix Ability Star is a magenta and yellow swirl.
 - [ ] Multiplayer, **Hey, Buddy!**: the player flies into Kirby's mouth and he puffs up; they can still play cards, Powers included. Back at the end of the turn, or with **Copy Buddy** (their character's ability, 10 (15) Block each) or **Buddy Bullet** (3 (5) damage to the first enemy, 1 more to each next one). Two Kirbys on the same player; the inhaled player dying.
 - [ ] **Enchanted Ability cards**: changed by a Copy Ability, they keep their enchantment (and upgrades), also from one ability to another, and in the preview screen. Swift used up on the changed card is still used up once it changes back.
 - [ ] Multiplayer: random enchantments, debuffs, friend's cards and Friend of Darkness's cards are the same for everyone; the friend's place and colour.
@@ -163,7 +163,7 @@ Needs a Deploy to game: new images. Each one can be tried with `ability DEMON_SW
 - [ ] **Error Beam**: 3 Orb Slots and a Lightning Orb, shown above Kirby in the right place. Also at the very start of a fight.
 - [ ] **Bone Suplex**: Osty comes with 6 HP, well placed next to Kirby, also at the very start of a fight and with a friend from Call Friend! there.
 - [ ] **Foolish Cupid**: the Arrow is shown; Foolish Shot, Divine Shot and Repeat Shot use it, and it comes back as it does for the Fool.
-- [ ] **Paint Charge**: 5 (8) Paint Charge, 3 (5) Block, 1 card. **Paint Blast**: 10 plus the Paint Charge to ALL enemies, twice the Paint Charge if upgraded; the number shown is right. The drops and splats look good.
+- [ ] **Paint Charge**: 5 (8) Paint Charge, 3 (5) Block, 1 card. **Paint Blast**: 10 plus the Paint Charge to ALL enemies, twice the Paint Charge if upgraded; the number shown is right. The Paint Charge is gone afterwards, also when the card is played without Paint. The drops and splats look good.
 - [ ] **Paint Blast**: Paint is lost and the cards change back, that one included. Not lost when he has another ability.
 - [ ] Multiplayer: same orbs, Osty, arrows and Stars for everyone.
 
@@ -240,7 +240,50 @@ Needs a Deploy to game: new images. `ability STONE`, or inhale a Bowlbug (Rock),
 - [ ] **Hard as Stone**: each hit deals 1 (2) less, stacks, never below 0. Its icon is Kirby as a rock.
 - [ ] **Turbo Stone**: the Block is gone, and gives as much Vigor. Upgraded: no Exhaust.
 
+## 18. Balance pass, 2026-12-30
+
+- [ ] **Foe Grab**: 4 Strength this turn (for 2 turns). **Fighter's Grit**: costs 2, gives 2 (3) Strength each turn.
+- [ ] Ability's own reward: mostly Commons after a normal fight, Rares first after a Boss, never the Hypernova Inhale replacement. Try Paint (only 2 cards), Stone, and a character's ability.
+- [ ] Save & Quit on that reward, then Continue: same cards.
+
+## 19. Beam, 2026-12-30
+
+Needs a Deploy to game: new images. `ability BEAM`, or inhale a Shrinker Beetle, Cubex Construct, Kin Priest, Fabricator, The Lost or Turret Operator.
+
+- [ ] The ten slots become the sheet's cards, in the fight and in the preview. Error Beam (the Defect's) uses them too.
+- [ ] **Beam Strike**, **Beam Blast**, **Cycle Beam**, **Beam Revolution**: the effects land with the damage, face the right way, and aren't too big or slow (9 hits for Beam Blast).
+- [ ] **Capture Beam**: the enemy can't be picked, with the mouse and with a controller, its intent shows half the damage, and it's over after the enemies' turn. On the only enemy: targeted cards can't be played, without getting stuck.
+- [ ] **Beam Charge**, **Ultra Charge**: the numbers on Attacks go up, and only the next one uses it.
+- [ ] **Ultra Charge** on a normal attack, a random one (Beam Blast, Star Barrage), Cycle Beam, and Beam Strike (Burnt on everyone).
+- [ ] **Beam Revolution**: X = 3 deals 9, 10, 11 (9, 11, 13) and gives 1, 2, 3 (1, 3, 5) Burnt, plus the 1 damage of Burnt from the second hit. Also X = 0, and with Vigor.
+- [ ] **Cycle Beam**: the enemies behind take each hit's unblocked damage. Upgraded: also what Block stopped.
+- [ ] **Flare Beam**: the next Attack is played twice. Two of them: the next 2 Attacks.
+- [ ] **Wave Beam**: 5 turns, the one it's played in included. Two of them add up.
+- [ ] **Beam Whip**: Strength, Artifact, Thorns, Plating... go away. Against Phantasmal Gardeners, The Insatiable, Lagavulin Matriarch and minions, their special buffs stay and the fight works as usual. In multiplayer, everyone sees the same buff go.
+
+## 20. Inhaled enemies and area attacks, 2026-12-30
+
+- [ ] With an enemy in Kirby's mouth, attacks on ALL enemies (Final Cutter, Star Spit) and random ones (Star Barrage) only hit the others. With no other enemy: the card is played, hits nothing, and the fight goes on.
+- [ ] **Star Bullet**, **Blaster Bullet**, **Hyper Bullet** and **Team Attack** still hit the enemies they let out.
+- [ ] Enemies' attacks still hit an inhaled player (Hey, Buddy!).
+- [ ] With the Shion mod: Abby gives Cutter in Shadow Resurgence. Trixie gives Mirror in the Author Trial: only Super Inhale and Hypernova Inhale should reach her. She comes back in place, and the fight still ends when the hats are gone.
+
 ## Decisions I made
+
+### Beam, 2026-12-30
+
+- "Next attack" is the next Attack card, without a time limit. With Flare Beam, only the first of the two plays gets Beam Charge or Ultra Charge.
+- Beam Charge and Ultra Charge: two of the same add up (60%), one of each multiply.
+- Ultra Charge changes who takes the damage. What the card does besides (a debuff on its target) stays on its target, except for Beam's own cards. Each hit of a random attack hits everyone. Omnislice and the few cards that don't use the game's usual attack aren't changed.
+- Capture Beam lasts through the enemies' coming turn. "Can't be targeted" is the game's own rule: attacks on all, random or the frontmost enemies still hit it. Artifact blocks it.
+- Cycle Beam is an Attack, since it deals damage, though the sheet says Skill. The echo comes after each hit, and isn't raised again by Strength, Vulnerable...
+- Beam Blast and Beam Revolution apply Burnt after each hit, so the next hits already get its 1 damage.
+- Beam Whip works on every enemy the attack hits, once per attack, and takes the whole stack. It never removes the buffs that the enemies' own logic needs (list in `BeamWhipPower.cs`), such as Minion, Sandpit, Skittish, Asleep or a stolen card.
+
+### Balance pass, 2026-12-30
+
+- The ability's reward uses the rarity odds of the fight's normal reward, without changing the luck of the normal ones. Rarities are those of the slots, for the characters' cards too. When none is left of the rolled rarity: a lower one first, then a higher one.
+- Friend of Darkness, Call Friend! and the compendium still include the Ancient ones.
 
 ### Stone, 2026-12-28
 
@@ -289,7 +332,7 @@ Needs a Deploy to game: new images. `ability STONE`, or inhale a Bowlbug (Rock),
 - Error Beam's slots and orb, Bone Suplex's Osty and Foolish Cupid's Arrow come each time he gains the ability (also at the start of a fight), and stay if he loses it, like Spire U.F.O.'s Stars. The Sealed Throne only lasts as long as Starry U.F.O.
 - Sheet's "Thunder orb" is a Lightning Orb.
 - Paint Charge and Paint Blast cost 1, whatever card they replace. For free, a hand of Paint Charges would draw the whole deck. Paint Charge is a Skill, Paint Blast an Attack.
-- Paint Blast doesn't use up the Paint Charge: it stays until the end of the fight. With Power Combo, it loses both abilities, as any loss does.
+- Paint Blast uses up all the Paint Charge (balance pass, 2026-12-30). With Power Combo, it loses both abilities, as any loss does.
 - In the sheet, a green tab is an ability that's in the mod.
 
 ### New cards and potions, 2026-12-28

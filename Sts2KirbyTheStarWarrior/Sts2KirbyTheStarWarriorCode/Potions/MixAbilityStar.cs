@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Potions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Abilities;
+using Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Extensions;
 
 namespace Sts2KirbyTheStarWarrior.Sts2KirbyTheStarWarriorCode.Potions;
 
@@ -11,9 +12,8 @@ public class MixAbilityStar : CopyAbilityPotion
 {
     public override PotionRarity Rarity => PotionRarity.Uncommon;
 
-    // No art yet
-    public override string CustomPackedImagePath => CopyAbilities.Random.IconPath;
-    public override string CustomLargeImagePath => CopyAbilities.Random.BigIconPath;
+    public override string CustomPackedImagePath => "abilities/mix.png".ImagePath();
+    public override string CustomLargeImagePath => "abilities/big/mix.png".ImagePath();
 
     protected override async Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
     {

@@ -31,7 +31,22 @@ public static class CopyAbilities
             [AbilitySlot.OtherPower] = "STS2KIRBYTHESTARWARRIOR-ANIMAL_STRENGTH",
         },
     };
-    public static readonly CopyAbility Beam = new("BEAM");
+    public static readonly CopyAbility Beam = new("BEAM")
+    {
+        Cards =
+        {
+            [AbilitySlot.Strike] = "STS2KIRBYTHESTARWARRIOR-BEAM_STRIKE",
+            [AbilitySlot.Defend] = "STS2KIRBYTHESTARWARRIOR-CAPTURE_BEAM",
+            [AbilitySlot.Inhale] = "STS2KIRBYTHESTARWARRIOR-BEAM_CHARGE",
+            [AbilitySlot.HypernovaInhale] = "STS2KIRBYTHESTARWARRIOR-ULTRA_CHARGE",
+            [AbilitySlot.AbilityAttack] = "STS2KIRBYTHESTARWARRIOR-BEAM_REVOLUTION",
+            [AbilitySlot.AbilitySkill] = "STS2KIRBYTHESTARWARRIOR-CYCLE_BEAM",
+            [AbilitySlot.AbilityPower] = "STS2KIRBYTHESTARWARRIOR-FLARE_BEAM",
+            [AbilitySlot.OtherAttack] = "STS2KIRBYTHESTARWARRIOR-BEAM_BLAST",
+            [AbilitySlot.OtherSkill] = "STS2KIRBYTHESTARWARRIOR-WAVE_BEAM",
+            [AbilitySlot.OtherPower] = "STS2KIRBYTHESTARWARRIOR-BEAM_WHIP",
+        },
+    };
     public static readonly CopyAbility Bomb = new("BOMB");
     public static readonly CopyAbility Cook = new("COOK");
     public static readonly CopyAbility Copy = new("COPY");
